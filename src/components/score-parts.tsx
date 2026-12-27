@@ -9,7 +9,7 @@ import { priceSource, useWords } from "./words";
 
 export function Score({ value, size = "text-4xl" }: { value: number; size?: string }) {
   const { t, f } = useWords();
-  return <p className="leading-none"><span className="sr-only">{t("common.score")}: </span><span className={`font-extrabold tracking-tight ${size}`}>{f.score(value)}</span><span className="text-muted"> / 100</span></p>;
+  return <p className="leading-none"><span className="sr-only">{t("common.score")}: </span><span className={`wide ${size}`}>{f.score(value)}</span><span className="text-muted"> / 100</span></p>;
 }
 
 export function PriceLine({ car, small }: { car: Car; small?: boolean }) {

@@ -117,7 +117,7 @@ export function Compare({ catalog }: { catalog: Catalog }) {
                 <th role="columnheader" scope="col" className="hidden w-[22%] md:table-cell"><span className="sr-only">{t("compare.feature")}</span></th>
                 {columns.map(({ car }) => (
                   <th key={car.id} role="columnheader" scope="col" className="pb-3 pt-2 text-left align-bottom md:pr-4">
-                    <span data-fuel={car.powertrain} className="tint mb-3 hidden rounded-field px-3 pb-3 pt-4 md:block"><CarPhoto car={car} className="mx-auto w-full max-w-56" sizes="14rem" /></span>
+                    <span data-fuel={car.powertrain} className="tint mb-3 hidden rounded-field px-3 pb-3 pt-4 md:block"><CarPhoto car={car} className="mx-auto h-32 w-full max-w-56" sizes="14rem" /></span>
                     <Link href={{ pathname: "/cars/[slug]", params: { slug: car.slug }, query: carry }} className="tap text-base font-bold leading-tight underline-offset-4 hover:underline md:text-lg">{carName(car)}</Link>
                     <span className="block font-normal leading-tight text-muted max-md:text-sm">{car.trim}</span>
                   </th>

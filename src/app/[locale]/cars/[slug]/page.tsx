@@ -38,15 +38,14 @@ export default async function Page({ params }: Props) {
       <div data-fuel={car.powertrain} className="stage overflow-hidden">
         <div className="wrap pt-4"><Suspense fallback={<Link href="/cars" className="link tap">{t("detail.back")}</Link>}><BackToCars /></Suspense></div>
         <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-x-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
-          <header className="py-6 lg:pb-16 lg:pt-10">
+          <header className="py-6 lg:self-center lg:pb-16 lg:pt-8">
             <p className="flex items-center gap-3 font-semibold"><BrandMark make={car.make} className="h-9 w-11" /><span className="flex flex-wrap gap-x-3 text-muted"><span>{t(car.mildHybrid ? "fuel.mildHybrid" : `fuel.${car.powertrain}`)}</span><span>{t(`body.${car.bodyType}`)}</span><span>{t(`gear.${car.transmission}`)}</span></span></p>
             <h1 className="mt-4">{carName(car)}</h1>
             <p className="mb-6 mt-3 text-xl">{car.trim}, {car.modelYear}</p>
             <PriceLine car={car} />
           </header>
-          <div className="arrive relative z-[1] -mb-10 flex items-end"><CarPhoto car={car} eager className="w-full" sizes="(min-width: 64rem) 44rem, 95vw" /></div>
+          <div className="arrive flex items-end pb-6"><CarPhoto car={car} eager className="w-full" sizes="(min-width: 64rem) 44rem, 95vw" /></div>
         </div>
-        <div className="road pt-12"><div aria-hidden="true" className="lane" /></div>
       </div>
       <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-12 pt-8">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-14">

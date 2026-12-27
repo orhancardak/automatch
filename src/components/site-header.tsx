@@ -30,8 +30,8 @@ function Bar({ carry, all }: { carry: Query; all: Query }) {
   return (
     <header className="relative z-[2] bg-bg">
       <div className="wrap flex flex-wrap items-center gap-x-4">
-        <Link href={{ pathname: "/", query: carry }} className="tap mr-auto min-h-16 wide text-xl font-extrabold tracking-tight" onClick={() => setOpen(false)}>
-          <svg viewBox="0 0 32 32" aria-hidden="true" className="size-8 flex-none"><rect width="32" height="32" rx="8" className="fill-ink" /><path d="M6 25L12.500 7M26 25L19.500 7" stroke="var(--bg)" strokeWidth="3" /><path d="M16 25v-5M16 16v-3.500M16 9.500V7" stroke="#ffd60a" strokeWidth="3" /></svg>
+        <Link href={{ pathname: "/", query: carry }} className="tap wide mr-auto min-h-[4.5rem] gap-3 text-[1.45rem] tracking-wide" onClick={() => setOpen(false)}>
+          <svg viewBox="0 0 32 32" aria-hidden="true" className="size-8 flex-none" fill="none" stroke="currentColor"><circle cx="16" cy="16" r="14.500" strokeWidth="1" /><circle cx="16" cy="16" r="11" strokeWidth="3" strokeDasharray="0.700 5.060" /><path d="M16 16L22 8.500" className="text-gold" strokeWidth="1.800" /><circle cx="16" cy="16" r="1.600" className="fill-gold" stroke="none" /></svg>
           {t("common.siteName")}
         </Link>
         <nav aria-label={t("nav.label")} id="site-nav" className={`order-last w-full pb-3 lg:order-none lg:block lg:w-auto lg:pb-0 ${open ? "" : "hidden"}`}>
@@ -41,8 +41,8 @@ function Bar({ carry, all }: { carry: Query; all: Query }) {
               return (
                 <li key={p} className="border-t border-line lg:border-0">
                   <Link href={{ pathname: p, query: carry }} aria-current={current ? "page" : undefined} onClick={() => setOpen(false)}
-                    className={`tap w-full px-2 font-semibold lg:px-3`}>
-                    <span className={`underline-offset-[6px] hover:underline ${current ? "underline decoration-lane decoration-4" : ""}`}>{t(`nav.${p.slice(1) as "results" | "cars" | "compare" | "scenario" | "method"}`)}</span>
+                    className={`tap w-full px-2 lg:px-3`}>
+                    <span className={`underline-offset-8 hover:underline ${current ? "underline decoration-gold decoration-1" : ""}`}>{t(`nav.${p.slice(1) as "results" | "cars" | "compare" | "scenario" | "method"}`)}</span>
                     {p === "/compare" && compared > 0 && <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-accent px-1.5 text-sm font-bold text-on-accent">{compared}<span className="sr-only"> {t("nav.selected")}</span></span>}
                   </Link>
                 </li>
@@ -73,6 +73,6 @@ function FooterWithAddress() { return <FooterLists carry={carryFrom(useLiveParam
 function FooterLists({ carry }: { carry: Query }) {
   const t = useTranslations();
   return FOOTER.map(([title, links]) => (
-    <nav key={title} aria-label={t(title)}><p className="font-bold">{t(title)}</p><ul className="mt-1">{links.map(([pathname, name]) => <li key={pathname}><Link href={{ pathname, query: carry }} className="tap text-[#dde1e8] underline-offset-4 hover:underline">{t(name)}</Link></li>)}</ul></nav>
+    <nav key={title} aria-label={t(title)}><p className="wide text-lg">{t(title)}</p><ul className="mt-1">{links.map(([pathname, name]) => <li key={pathname}><Link href={{ pathname, query: carry }} className="tap text-muted hover:text-ink underline-offset-4 hover:underline">{t(name)}</Link></li>)}</ul></nav>
   ));
 }

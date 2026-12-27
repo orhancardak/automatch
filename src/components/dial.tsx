@@ -1,29 +1,38 @@
 "use client";
+import { useId } from "react";
 import { CRITERIA } from "@/lib/engine/domain";
 import type { RankedCar } from "@/lib/engine/types";
 import { useWords } from "./words";
 
-/** An instrument dial from 0 to 100. The hand and the arc repeat the number written in the middle. */
-const SWEEP = 240, START = -SWEEP / 2;
-const angle = (v: number) => START + (v / 100) * SWEEP;
-const at = (v: number, r: number) => { const a = ((angle(v) - 90) * Math.PI) / 180; return `${(100 + r * Math.cos(a)).toFixed(2)} ${(100 + r * Math.sin(a)).toFixed(2)}`; };
-const ARC = `M${at(0, 88)}A88 88 0 1 1 ${at(100, 88)}`;
-const TICKS = Array.from({ length: 21 }, (_, i) => i * 5);
+/** The bezel of a watch from 0 to 100: one tick per point, lit up to the score. The number itself is always written next to it. */
+const SWEEP = 300, START = -SWEEP / 2;
+const at = (v: number, r: number) => { const a = ((START + (v / 100) * SWEEP - 90) * Math.PI) / 180; return `${(100 + r * Math.cos(a)).toFixed(2)} ${(100 + r * Math.sin(a)).toFixed(2)}`; };
+const ring = (r: number) => `M${at(0, r)}A${r} ${r} 0 1 1 ${at(100, r)}`;
+const lines = (step: number, from: number) => Array.from({ length: 100 / step + 1 }, (_, i) => `M${at(i * step, from)}L${at(i * step, 97)}`).join("");
+const POINTS = lines(1, 92.5), TENS = lines(10, 88);
+
+export function Bezel({ value, className = "" }: { value: number; className?: string }) {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 200 200" aria-hidden="true" className={`block ${className}`} fill="none" stroke="currentColor">
+      <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path d={ring(92)} pathLength={100} className="dial-arc" stroke="#fff" strokeWidth="16" style={{ strokeDasharray: `${value + 0.3} 101` }} /></mask>
+      <path d={ring(99.4)} className="text-edge" strokeWidth="0.35" />
+      <g className="text-edge" opacity="0.6"><path d={POINTS} strokeWidth="0.45" /><path d={TENS} strokeWidth="0.8" /></g>
+      <g className="text-gold" mask={`url(#${id})`}><path d={POINTS} strokeWidth="0.7" /><path d={TENS} strokeWidth="1.3" /></g>
+      <g className="dial-hand text-gold" style={{ transform: `rotate(${START + (value / 100) * SWEEP}deg)` }}><path d="M100 1.500L102.300 7H97.700z" fill="currentColor" stroke="none" /><path d="M100 7V21" strokeWidth="0.9" /></g>
+    </svg>
+  );
+}
 
 export function Dial({ value, className = "" }: { value: number; className?: string }) {
   const { t, f } = useWords();
   return (
     <div className={`relative ${className}`}>
-      <svg viewBox="0 0 200 152" aria-hidden="true" className="block w-full" fill="none" stroke="currentColor">
-        <path d={ARC} className="text-line" strokeWidth="13" />
-        <path d={ARC} pathLength={100} className="dial-arc text-accent" strokeWidth="13" style={{ strokeDasharray: `${value} 101` }} />
-        {TICKS.map((v) => <path key={v} d={`M${at(v, 77)}L${at(v, v % 25 ? 73 : 68)}`} className="text-muted" strokeWidth={v % 25 ? 1.5 : 2.5} />)}
-        <g className="dial-hand text-ink" style={{ transform: `rotate(${angle(value)}deg)` }}><path d="M100 26L94.500 40H105.500z" fill="currentColor" stroke="none" /></g>
-      </svg>
-      <p className="absolute inset-x-0 top-[38%] text-center leading-none">
+      <Bezel value={value} className="w-full" />
+      <p className="absolute inset-0 grid content-center text-center leading-none">
         <span className="sr-only">{t("common.score")}: </span>
-        <span className="block text-5xl font-extrabold tracking-tight">{f.score(value)}</span>
-        <span className="mt-1 block text-muted">/ 100</span>
+        <span className="wide block text-5xl">{f.score(value)}</span>
+        <span className="mt-2 block text-[0.9375rem] text-muted">/ 100</span>
       </p>
     </div>
   );

@@ -11,7 +11,7 @@ import "@/styles/globals.css";
 
 type Props = { children: ReactNode; params: Promise<{ locale: string }> };
 export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }));
-export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#0d1016" }] };
+export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#fafaf7" }, { media: "(prefers-color-scheme: dark)", color: "#0c1110" }] };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -35,10 +35,9 @@ export default async function Layout({ children, params }: Props) {
           <a href="#main" className="btn btn-main absolute left-3 top-[-6rem] z-20 focus:top-3">{t("nav.skip")}</a>
           <SiteHeader />
           <main id="main" tabIndex={-1} className="flex-1 outline-none">{children}</main>
-          <footer className="road mt-20 text-white">
-            <div aria-hidden="true" className="lane" />
-            <div className="wrap grid gap-x-12 gap-y-8 py-12 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
-              <div><p className="wide text-2xl font-extrabold tracking-tight">{t("common.siteName")}</p><p className="mt-3 max-w-[46ch] text-[#b9c0cc]">{t("nav.footer")}</p><p className="mt-3 max-w-[46ch] text-[#b9c0cc]">{t("nav.footerMarks")}</p></div>
+          <footer data-fuel="bev" className="stage mt-24">
+            <div className="wrap grid gap-x-12 gap-y-8 py-16 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+              <div><p className="wide text-3xl">{t("common.siteName")}</p><p className="mt-3 max-w-[46ch] text-muted">{t("nav.footer")}</p><p className="mt-3 max-w-[46ch] text-muted">{t("nav.footerMarks")}</p></div>
               <FooterLinks />
             </div>
           </footer>

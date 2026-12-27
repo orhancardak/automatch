@@ -6,6 +6,7 @@ import type { AssumptionsFile, Car } from "@/lib/engine/types";
 import { parseText } from "@/lib/text/parse";
 import { READERS, type ParseResponse, type Reader } from "@/server/parse/contract";
 import { CarPhoto } from "./car-photo";
+import { Bezel } from "./dial";
 import { BudgetField } from "./fields/number-field";
 import { Opt } from "./fields/options";
 import { Icon } from "./icons";
@@ -99,51 +100,51 @@ export function Hero({ cars, assumptions }: { cars: Car[]; assumptions: Assumpti
   return (
     <>
       <section aria-labelledby={`${id}-t`} data-fuel={first?.car.powertrain} className="stage overflow-hidden">
-        <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-x-10 lg:min-h-[39rem] lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)]">
-          <div className="self-center py-8 lg:py-9">
+        <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-x-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
+          <div className="self-center py-10 lg:py-14">
             <h1 id={`${id}-t`}>{t("home.title")}</h1>
-            <p className="mb-6 mt-3 max-w-[44ch] text-lg leading-snug text-muted">{t("home.lead")}</p>
+            <p className="mb-8 mt-4 max-w-[42ch] text-lg leading-snug text-muted">{t("home.lead")}</p>
             <form onSubmit={(e) => { e.preventDefault(); if (!busy) void submit(); }}>
-              <div className="paper p-2 shadow-[0_1.25rem_3rem_-1rem_#00000073] has-[textarea:focus-visible]:outline-3 has-[textarea:focus-visible]:outline-offset-3 has-[textarea:focus-visible]:outline-lane">
-                <label htmlFor={id} className="block px-3 pt-2.5 font-bold">{t("home.label")}</label>
+              <div className="paper p-2.5 shadow-[0_2rem_4rem_-1.5rem_#000000b3] has-[textarea:focus-visible]:outline-1 has-[textarea:focus-visible]:outline-offset-5 has-[textarea:focus-visible]:outline-[#dcc392]">
+                <label htmlFor={id} className="block px-3 pt-2.5 text-muted">{t("home.label")}</label>
                 <textarea id={id} ref={box} rows={2} maxLength={MAX_TEXT} value={text} placeholder={words} aria-invalid={empty || undefined} aria-describedby={`${id}-e`}
                   onChange={(e) => { setText(e.target.value); setEmpty(false); setReading(null); }}
                   onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }}
-                  className="block w-full resize-none bg-transparent px-3 py-1.5 text-xl leading-snug outline-none placeholder:text-muted" />
+                  className="block w-full resize-none bg-transparent px-3 py-1.5 font-show text-2xl leading-snug outline-none placeholder:text-muted" />
                 <p id={`${id}-e`} role="alert" className="px-3 pb-2 font-semibold text-bad empty:hidden">{empty ? t("home.empty") : ""}</p>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <fieldset className="flex min-w-0 rounded-field bg-soft p-1">
                     <legend className="sr-only">{t("home.reader.legend")}</legend>
                     {READERS.map((r) => (
-                      <label key={r} className="relative flex min-h-11 items-center gap-1.5 rounded-[0.45rem] px-3 font-semibold has-checked:bg-bg has-checked:shadow-sm has-focus-visible:outline-3 has-focus-visible:outline-ink">
+                      <label key={r} className="relative flex min-h-11 items-center gap-1.5 rounded-[1px] px-3 has-checked:bg-bg has-checked:shadow-sm has-focus-visible:outline-3 has-focus-visible:outline-ink">
                         <input type="radio" name="reader" value={r} checked={reader === r} onChange={() => void pick(r)} className="absolute inset-0 cursor-pointer opacity-0" />
                         <Icon name={r === "ai" ? "spark" : "check"} className="size-4" />{t(`home.reader.${r}`)}
                       </label>
                     ))}
                   </fieldset>
-                  <button type="submit" className="btn min-h-[3.25rem] !border-lane !bg-lane !px-5 text-lg text-[#10141c] hover:brightness-95 max-sm:w-full" aria-disabled={busy}>{busy ? t("home.reading") : t("common.showCars")}<Icon name="right" /></button>
+                  <button type="submit" className="btn btn-main max-sm:w-full" aria-disabled={busy}>{busy ? t("home.reading") : t("common.showCars")}<Icon name="right" /></button>
                 </div>
               </div>
               <p role="status" className="mt-2.5 text-[0.9375rem] leading-snug text-muted">{t(ai === "asking" ? "home.reader.asking" : ai === "off" ? "home.reader.off" : reader === "ai" ? "home.reader.aiNote" : "home.reader.rulesNote")}</p>
             </form>
 
             {typed ? (
-              <div className="mt-5 min-h-24 lg:min-h-[14.75rem]">
-                <h2 className="wide mb-2 !text-base !tracking-normal">{t("home.live.understood")}</h2>
+              <div className="mt-7 min-h-24 lg:min-h-[9.5rem]">
+                <h2 className="mb-3 !font-sans !text-base !tracking-normal text-muted">{t("home.live.understood")}</h2>
                 {live.known.length > 0 || live.choice.reliability ? (
                   <ul className="flex flex-wrap gap-2">
-                    {live.known.map((k) => { const v = preference(k, values); return <li key={k + v} className="rise rounded-full bg-white px-3 py-1 font-semibold text-[#10141c]"><span className="font-normal">{t(`tag.name.${k}`)}: </span>{v}</li>; })}
-                    {live.choice.reliability && <li className="rise rounded-full bg-white px-3 py-1 font-semibold text-[#10141c]">{t("home.live.reliable")}</li>}
+                    {live.known.map((k) => { const v = preference(k, values); return <li key={k + v} className="rise border border-[#dcc392a6] px-3 py-1.5"><span className="text-muted">{t(`tag.name.${k}`)}: </span>{v}</li>; })}
+                    {live.choice.reliability && <li className="rise border border-[#dcc392a6] px-3 py-1.5">{t("home.live.reliable")}</li>}
                   </ul>
                 ) : <p>{t("home.live.nothing")}</p>}
                 {live.known.length > 0 && !live.scored && <p className="mt-2 font-semibold">{t("home.live.noBudget")}</p>}
               </div>
             ) : (
-              <div className="mt-5 min-h-24">
-                <h2 className="wide mb-2 !text-base !tracking-normal">{t("home.examplesTitle")}</h2>
-                <ul className="flex flex-wrap gap-2">
+              <div className="mt-7 min-h-24 lg:min-h-[9.5rem]">
+                <h2 className="mb-3 !font-sans !text-base !tracking-normal text-muted">{t("home.examplesTitle")}</h2>
+                <ul className="grid gap-x-8 sm:grid-cols-2">
                   {EXAMPLES.map((k, i) => (
-                    <li key={k}><button type="button" onClick={() => type(t(`home.examples.${k}`))} className={`min-h-11 rounded-full border px-3.5 py-1.5 text-left font-semibold leading-tight hover:bg-soft ${i === example ? "border-white bg-soft" : "border-edge"}`}>{t(`home.examples.${k}`)}</button></li>
+                    <li key={k}><button type="button" onClick={() => type(t(`home.examples.${k}`))} className={`flex min-h-14 w-full items-center border-t py-2 text-left leading-snug transition-colors hover:border-gold ${i === example ? "border-gold" : "border-line text-muted"}`}>{t(`home.examples.${k}`)}</button></li>
                   ))}
                 </ul>
               </div>
@@ -151,27 +152,27 @@ export function Hero({ cars, assumptions }: { cars: Car[]; assumptions: Assumpti
           </div>
 
           {first && (
-            <div className="relative flex flex-col justify-end lg:pt-10">
-              <div className="flex items-start justify-between gap-4">
-                <div key={first.car.id} className="rise min-w-0">
-                  <p className="font-semibold text-muted">{t(typed ? "home.live.top" : "home.live.example")}</p>
-                  <p className="wide mt-0.5 text-3xl font-extrabold leading-none tracking-tight sm:text-4xl"><Link href={{ pathname: "/cars/[slug]", params: { slug: first.car.slug }, query }} className="underline-offset-4 hover:underline">{carName(first.car)}</Link></p>
-                  <p className="mt-2 text-lg leading-snug">{first.car.priceTry !== null && f.money(first.car.priceTry)}<span className="block text-base text-muted">{fuelOf(first.car)}{first.cost.yearlyTry !== null && `, ${t("home.live.yearly", { v: f.money(first.cost.yearlyTry) })}`}</span></p>
-                </div>
-                {live.scored && <p className="text-right leading-none"><span className="sr-only">{t("common.score")}: </span><span className="wide text-6xl font-black tracking-tighter sm:text-7xl">{f.score(first.total)}</span><span className="mt-1 block text-muted">/ 100</span></p>}
+            <div className="self-center pb-10 lg:py-8">
+              <div className="relative mx-auto aspect-[1/0.92] w-full max-w-[36rem]">
+                {live.scored && <Bezel value={first.total} className="absolute inset-x-[4%] top-0 w-[92%]" />}
+                {live.scored && <p className="absolute inset-x-0 top-[12%] text-center leading-none"><span className="sr-only">{t("common.score")}: </span><span className="wide text-5xl sm:text-7xl">{f.score(first.total)}</span><span className="mt-1.5 block text-[0.9375rem] text-muted">/ 100</span></p>}
+                <div key={first.car.id} className="arrive absolute inset-x-[-1%] bottom-[2%] h-[62%] lg:inset-x-[-7%]"><CarPhoto car={first.car} eager className="h-full w-full" sizes="(min-width: 64rem) 42rem, 95vw" /></div>
               </div>
-              <div key={`${first.car.id}-p`} className="arrive relative z-[1] -mb-11 mt-4 flex aspect-[2/1] items-end lg:-ml-8 lg:aspect-[1.75/1]"><CarPhoto car={first.car} eager className="max-h-full w-full" sizes="(min-width: 64rem) 42rem, 95vw" /></div>
+              <div key={first.car.id} className="rise mt-3 text-center">
+                <p className="text-[0.9375rem] text-muted">{t(typed ? "home.live.top" : "home.live.example")}</p>
+                <p className="wide mt-1 text-4xl leading-tight"><Link href={{ pathname: "/cars/[slug]", params: { slug: first.car.slug }, query }} className="underline-offset-8 hover:underline hover:decoration-1">{carName(first.car)}</Link></p>
+                <p className="mt-1">{f.list([...(first.car.priceTry === null ? [] : [f.money(first.car.priceTry)]), fuelOf(first.car), ...(first.cost.yearlyTry === null ? [] : [t("home.live.yearly", { v: f.money(first.cost.yearlyTry) })])])}</p>
+              </div>
             </div>
           )}
         </div>
-        <div className="road relative pt-14 text-white">
-          <div key={first?.car.id} aria-hidden="true" className="lane lane-move" />
-          <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4">
-            <p className="font-semibold">{t("home.live.count", { n: live.n, total: cars.length })}</p>
-            <ul className="flex flex-wrap gap-x-6 gap-y-1">
-              {next.map((r, i) => <li key={r.car.id}><Link href={{ pathname: "/cars/[slug]", params: { slug: r.car.slug }, query }} className="tap underline-offset-4 hover:underline"><span className="text-[#b9c0cc]">{i + 2}.</span> <span className="font-semibold">{carName(r.car)}</span>{live.scored && <span className="text-[#b9c0cc]">{f.score(r.total)}</span>}</Link></li>)}
+        <div className="wrap">
+          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 border-t border-line py-4">
+            <p>{t("home.live.count", { n: live.n, total: cars.length })}</p>
+            <ul className="flex flex-wrap gap-x-8 gap-y-1">
+              {next.map((r, i) => <li key={r.car.id}><Link href={{ pathname: "/cars/[slug]", params: { slug: r.car.slug }, query }} className="tap underline-offset-4 hover:underline"><span className="text-muted">{i + 2}.</span> {carName(r.car)}{live.scored && <span className="text-gold">{f.score(r.total)}</span>}</Link></li>)}
             </ul>
-            {!typed && <button type="button" className="tap font-semibold underline-offset-4 hover:underline motion-reduce:hidden" onClick={() => setPaused(!paused)}><Icon name={paused ? "play" : "pause"} className="size-4" />{t(paused ? "home.live.play" : "home.live.pause")}</button>}
+            {!typed && <button type="button" className="tap text-muted underline-offset-4 hover:underline motion-reduce:hidden" onClick={() => setPaused(!paused)}><Icon name={paused ? "play" : "pause"} className="size-4" />{t(paused ? "home.live.play" : "home.live.pause")}</button>}
           </div>
         </div>
       </section>

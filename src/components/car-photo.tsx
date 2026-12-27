@@ -1,18 +1,18 @@
 import type { Car } from "@/lib/engine/types";
-import { CarShape } from "./car-shape";
+import { BrandMark } from "./brand-mark";
 import { PHOTOS } from "./photos";
 import { carName } from "./words";
 
-type Shown = Pick<Car, "make" | "model" | "bodyType">;
+type Shown = Pick<Car, "make" | "model">;
 export const hasPhoto = (c: Pick<Car, "make" | "model">) => carName(c) in PHOTOS;
 
 /**
  * The model, not the exact package: the page says so once, near the photos. Decorative by default, because the name
- * always stands next to it. Without a free photo the outline of the body type is drawn instead.
+ * always stands next to it. Without a free photo the mark of the maker stands in.
  */
 export function CarPhoto({ car, className = "", sizes = "(min-width: 64rem) 22rem, 90vw", eager }: { car: Shown; className?: string; sizes?: string; eager?: boolean }) {
   const p = PHOTOS[carName(car)];
-  if (!p) return <span className={`car-photo flex items-end ${className}`}><CarShape body={car.bodyType} className="relative w-full" /></span>;
+  if (!p) return <span className={`car-photo grid min-h-28 place-items-center opacity-45 ${className}`}><BrandMark make={car.make} className="h-14 w-24" /></span>;
   return (
     <span className={`car-photo ${className}`}>
       {/* Sized and compressed ahead of time, so the site needs no image server. */}

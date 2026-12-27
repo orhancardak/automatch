@@ -158,9 +158,9 @@ function View({ cars, filters, carry, compare }: { cars: Car[]; filters: Filters
                 <Link href={{ pathname: "/cars/[slug]", params: { slug: c.slug }, query: carry }} className="group grid gap-3 rounded-panel outline-offset-4">
                   <span className="tint relative flex aspect-[1.6/1] items-end justify-center overflow-hidden rounded-panel px-4 pb-5 pt-9">
                     <BrandMark make={c.make} className="absolute left-4 top-3 h-7 w-10 text-muted" />
-                    <CarPhoto car={c} className="max-h-full w-full transition-transform duration-300 group-hover:scale-[1.05]" sizes="(min-width: 80rem) 17rem, (min-width: 40rem) 40vw, 88vw" />
+                    <CarPhoto car={c} className="h-full w-full transition-transform duration-300 group-hover:scale-[1.05]" sizes="(min-width: 80rem) 17rem, (min-width: 40rem) 40vw, 88vw" />
                   </span>
-                  <h3 className="wide text-xl leading-tight underline-offset-4 group-hover:underline">{carName(c)}<span className="block text-base font-normal text-muted">{c.trim}, {c.modelYear}</span></h3>
+                  <h3 className="wide text-2xl leading-tight underline-offset-4 group-hover:underline">{carName(c)}<span className="block font-sans text-base text-muted">{c.trim}, {c.modelYear}</span></h3>
                 </Link>
                 <div><PriceLine car={c} /></div>
                 <p className="flex items-baseline gap-2 leading-snug"><span className="fuel-dot" /><span>{f.list([fuelOf(c), t(`gear.${c.transmission}`), t(`body.${c.bodyType}`), t("catalog.seats", { n: c.seats })])}</span></p>

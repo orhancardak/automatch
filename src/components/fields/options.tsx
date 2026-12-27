@@ -3,7 +3,6 @@ import { useId, type ReactNode } from "react";
 import { MAX_WEIGHT } from "@/lib/engine";
 import { BODY_TYPES, CRITERIA, POWERTRAINS } from "@/lib/engine/domain";
 import type { BodyType, Criterion, Powertrain, Transmission } from "@/lib/engine/types";
-import { CarShape } from "../car-shape";
 import { Icon } from "../icons";
 import { useWords } from "../words";
 
@@ -56,7 +55,7 @@ export function BodyField({ value, onChange, hideLegend }: Many<BodyType>) {
       <Opt type="checkbox" name={name} checked={value?.length === 0} onChange={() => onChange([])}>{t("common.any")}</Opt>
       {BODY_TYPES.map((b) => (
         <Opt key={b} type="checkbox" name={name} checked={!!value?.includes(b)} onChange={() => onChange(toggle(BODY_TYPES, value, b))}>
-          <CarShape small body={b} className="w-12 !text-current" />{t(`body.${b}`)}
+          {t(`body.${b}`)}
         </Opt>
       ))}
     </Group>

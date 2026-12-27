@@ -57,7 +57,7 @@ export function Duel({ cars, assumptions }: { cars: Car[]; assumptions: Assumpti
   const top = groups[0]?.best, floor = Math.ceil(Math.min(...cars.map((c) => c.priceTry ?? Infinity)) / BUDGET.step) * BUDGET.step;
 
   return (
-    <section aria-labelledby="duel" className="wrap mt-16 sm:mt-24">
+    <section aria-labelledby="duel" className="wrap mt-20 sm:mt-32">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div><h2 id="duel">{t("duel.title")}</h2><p className="mt-2 max-w-[56ch] text-lg text-muted">{t("duel.lead")}</p></div>
         <div className="flex items-center gap-3">
@@ -67,14 +67,14 @@ export function Duel({ cars, assumptions }: { cars: Car[]; assumptions: Assumpti
       </div>
       {pair ? (
         <div key={pair.round} className="rise mt-7">
-          <h3 className="mb-4 text-xl">{t(`duel.${pair.round}.ask`)}</h3>
+          <h3 className="wide mb-4 text-2xl">{t(`duel.${pair.round}.ask`)}</h3>
           <div className="relative grid gap-4 sm:grid-cols-2">
             {SIDES.map((side, i) => {
               const car = pair[side];
               return (
-                <button key={side} type="button" onClick={() => setPicks([...picks, side])} data-fuel={car?.powertrain} className="tint group grid content-between gap-4 rounded-panel p-5 text-left outline-offset-4 transition-shadow hover:shadow-[inset_0_0_0_3px_var(--hue)] sm:p-7">
-                  <span><span className="wide block text-xl font-extrabold leading-tight sm:text-2xl">{t(`duel.${pair.round}.${side}`)}</span><span className="mt-1 block text-muted">{t(`duel.${pair.round}.${side}Text`)}</span></span>
-                  {car && <CarPhoto car={car} className="mx-auto w-[92%] transition-transform duration-300 group-hover:scale-[1.03]" sizes="(min-width: 40rem) 34rem, 85vw" />}
+                <button key={side} type="button" onClick={() => setPicks([...picks, side])} data-fuel={car?.powertrain} className="tint group grid content-between gap-4 rounded-panel p-5 text-left outline-offset-4 transition-shadow hover:shadow-[inset_0_0_0_1px_var(--gold)] sm:p-7">
+                  <span><span className="wide block text-2xl leading-tight sm:text-3xl">{t(`duel.${pair.round}.${side}`)}</span><span className="mt-1 block text-muted">{t(`duel.${pair.round}.${side}Text`)}</span></span>
+                  {car && <CarPhoto car={car} className="mx-auto h-52 w-[92%] sm:h-72 transition-transform duration-300 group-hover:scale-[1.03]" sizes="(min-width: 40rem) 34rem, 85vw" />}
                   {car && <span><span className="font-bold">{carName(car)}</span><span className="block text-muted">{pair.says[i]!(car)}</span></span>}
                 </button>
               );
@@ -85,7 +85,7 @@ export function Duel({ cars, assumptions }: { cars: Car[]; assumptions: Assumpti
       ) : (
         <div data-fuel={top?.car.powertrain} className="stage rise mt-7 grid items-center gap-8 overflow-hidden rounded-panel p-6 sm:p-10 lg:grid-cols-2">
           <div className="grid gap-6">
-            {top ? <div><p className="font-semibold text-muted">{t("duel.result")}</p><p className="wide mt-1 text-4xl font-extrabold leading-none tracking-tight">{carName(top.car)}</p><p className="mt-2 text-lg">{top.car.trim}, {f.money(top.car.priceTry!)}. {t("scenario.points", { v: f.score(top.total) })}.</p></div> : <p className="text-xl font-semibold">{t("duel.none")}</p>}
+            {top ? <div><p className="font-semibold text-muted">{t("duel.result")}</p><p className="wide mt-1 text-5xl leading-none">{carName(top.car)}</p><p className="mt-2 text-lg">{top.car.trim}, {f.money(top.car.priceTry!)}. {t("scenario.points", { v: f.score(top.total) })}.</p></div> : <p className="text-xl font-semibold">{t("duel.none")}</p>}
             <RangeField label={t("duel.budget")} value={budget} min={floor} max={BUDGET.max} step={BUDGET.step} show={f.money} onCommit={setBudget} />
             <div className="flex flex-wrap gap-3"><Link href={{ pathname: "/results", query: compact(writeChoice(choice)) }} className="btn btn-main">{t("duel.all", { n: groups.length })}<Icon name="right" /></Link><button type="button" className="btn min-h-[3.125rem]" onClick={() => setPicks([])}>{t("duel.again")}</button></div>
           </div>

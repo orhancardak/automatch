@@ -1,16 +1,16 @@
 import localFont from "next/font/local";
 
 /**
- * Archivo (SIL Open Font License, public/fonts/OFL.txt), with a width axis: headings are set wide, text normal.
- * Two files: the second one carries ğ, ş, İ. No automatic fallback on either,
+ * Marcellus for headings and numbers on show, with digits from Tenor Sans because a Marcellus 1 reads as an I. Archivo for everything else. All SIL Open Font License (public/fonts/OFL.txt).
+ * Two files each: the second one carries ğ, ş, İ. No automatic fallback on either,
  * otherwise a system font would take those letters before the second file is reached.
  */
-const latin = localFont({
-  src: "../../public/fonts/archivo-latin.woff2", weight: "100 900", variable: "--font-archivo", display: "swap", adjustFontFallback: false,
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+const text = localFont({ src: "../../public/fonts/archivo-latin.woff2", weight: "100 900", variable: "--font-archivo", display: "swap", adjustFontFallback: false });
+const textExt = localFont({ src: "../../public/fonts/archivo-latin-ext.woff2", weight: "100 900", variable: "--font-archivo-ext", display: "swap", adjustFontFallback: false });
+const show = localFont({ src: "../../public/fonts/marcellus-latin.woff2", weight: "400", variable: "--font-marcellus", display: "swap", adjustFontFallback: false });
+const showExt = localFont({ src: "../../public/fonts/marcellus-latin-ext.woff2", weight: "400", variable: "--font-marcellus-ext", display: "swap", adjustFontFallback: false });
+const digits = localFont({
+  src: "../../public/fonts/tenor-digits.woff2", weight: "400", variable: "--font-digits", display: "swap", adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+2C-39" }],
 });
-const latinExt = localFont({
-  src: "../../public/fonts/archivo-latin-ext.woff2", weight: "100 900", variable: "--font-archivo-ext", display: "swap", adjustFontFallback: false,
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
-});
-export const fontClass = `${latin.variable} ${latinExt.variable}`;
+export const fontClass = `${text.variable} ${textExt.variable} ${show.variable} ${showExt.variable} ${digits.variable}`;

@@ -22,12 +22,12 @@ export function BudgetShelf({ cars, assumptions }: { cars: Car[]; assumptions: A
   const top = groups.slice(0, PLACES).map((g) => g.best), list = useReorder<HTMLOListElement>(top.map((r) => r.car.id).join());
   const slider = (name: string, label: string, text: string, value: number, min: number, max: number, step: number, set: (v: number) => void) => (
     <div>
-      <div className="flex items-baseline justify-between gap-3"><label htmlFor={`${id}-${name}`} className="font-semibold">{label}</label><output htmlFor={`${id}-${name}`} className="wide whitespace-nowrap text-2xl font-extrabold">{text}</output></div>
+      <div className="flex items-baseline justify-between gap-3"><label htmlFor={`${id}-${name}`} className="font-semibold">{label}</label><output htmlFor={`${id}-${name}`} className="wide whitespace-nowrap text-3xl">{text}</output></div>
       <input id={`${id}-${name}`} type="range" className="range" min={min} max={max} step={step} value={value} aria-valuetext={text} onChange={(e) => set(Number(e.target.value))} />
     </div>
   );
   return (
-    <section aria-labelledby="shelf" className="mt-16 bg-soft py-14 sm:mt-24 sm:py-20">
+    <section aria-labelledby="shelf" className="mt-16 bg-soft py-14 sm:mt-32 sm:py-24">
       <div className="wrap">
         <h2 id="shelf">{t("shelf.title")}</h2>
         <p className="mt-2 max-w-[60ch] text-lg text-muted">{t("shelf.lead")}</p>
@@ -37,11 +37,11 @@ export function BudgetShelf({ cars, assumptions }: { cars: Car[]; assumptions: A
         </div>
         <ol ref={list} className="relative mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {top.map((r, i) => (
-            <li key={r.car.id} data-id={r.car.id} data-fuel={r.car.powertrain} className="group relative grid content-between rounded-panel bg-bg p-4 shadow-[0_1px_0_var(--line)]">
-              <div className="flex items-start justify-between gap-3"><span className="wide text-2xl font-black text-muted">{i + 1}</span><p className="leading-none"><span className="sr-only">{t("common.score")}: </span><span className="wide text-3xl font-black tracking-tight">{f.score(r.total)}</span></p></div>
-              <div className="flex aspect-[1.9/1] items-end py-2"><CarPhoto car={r.car} className="max-h-full w-full transition-transform duration-300 group-hover:scale-[1.04]" sizes="(min-width: 64rem) 18rem, (min-width: 40rem) 45vw, 88vw" /></div>
+            <li key={r.car.id} data-id={r.car.id} data-fuel={r.car.powertrain} className="group relative grid content-between rounded-panel bg-bg p-4 border border-line">
+              <div className="flex items-start justify-between gap-3"><span className="wide text-2xl text-gold">{i + 1}</span><p className="leading-none"><span className="sr-only">{t("common.score")}: </span><span className="wide text-3xl">{f.score(r.total)}</span></p></div>
+              <div className="aspect-[1.7/1] py-2"><CarPhoto car={r.car} className="h-full w-full transition-transform duration-300 group-hover:scale-[1.04]" sizes="(min-width: 64rem) 18rem, (min-width: 40rem) 45vw, 88vw" /></div>
               <div>
-                <h3 className="mt-2"><Link href={{ pathname: "/cars/[slug]", params: { slug: r.car.slug }, query }} className="underline-offset-4 after:absolute after:inset-0 after:rounded-panel hover:underline">{carName(r.car)}</Link></h3>
+                <h3 className="wide mt-2 text-xl"><Link href={{ pathname: "/cars/[slug]", params: { slug: r.car.slug }, query }} className="underline-offset-4 after:absolute after:inset-0 after:rounded-panel hover:underline">{carName(r.car)}</Link></h3>
                 <p className="font-bold">{f.money(r.car.priceTry!)}</p>
                 <p className="mt-1 flex items-center gap-2 text-[0.9375rem] leading-snug text-muted"><span className="fuel-dot" />{fuelOf(r.car)}{r.cost.yearlyTry !== null && `, ${t("home.live.yearly", { v: f.money(r.cost.yearlyTry) })}`}</p>
                 {r.missing.length > 0 && <p className="text-[0.9375rem] text-muted">{t("results.missing")}</p>}

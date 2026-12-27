@@ -79,8 +79,8 @@ function ResultCard({ item, place, others, first, budget, change, models, carry,
   const warnings = <Warnings car={car} warnings={item.warnings} models={models} carry={carry} all={reliability} />;
   const name = (
     <>
-      <h3 className={first ? "wide text-3xl font-extrabold leading-none tracking-tight sm:text-4xl" : "wide text-2xl font-extrabold leading-tight"}><Link href={detail} className="hover:underline">{carName(car)}</Link></h3>
-      <p className={first ? "text-lg" : ""}>{car.trim}</p>
+      <h3 className={first ? "wide text-4xl leading-none sm:text-5xl" : "wide text-3xl leading-tight"}><Link href={detail} className="hover:underline">{carName(car)}</Link></h3>
+      <p className={first ? "mt-2 text-lg" : ""}>{car.trim}</p>
       <p className="text-muted">{f.list([String(car.modelYear), fuelOf(car), t(`gear.${car.transmission}`), t(`body.${car.bodyType}`), ...(car.electricRangeKm === null ? [] : [rangeOf(car)])])}</p>
       {item.missing.length > 0 && <p className="font-semibold">{t("results.missing")}: {f.list(item.missing.map(criterion))}</p>}
       <Movement change={change} />
@@ -124,7 +124,7 @@ function ResultCard({ item, place, others, first, budget, change, models, carry,
         ) : (
           <>
             <div className="grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-start gap-x-3 sm:grid-cols-[2.25rem_13rem_minmax(0,1fr)_auto] sm:gap-x-5">
-              <p className="wide text-3xl font-black leading-none"><span aria-hidden="true">{place}</span><span className="sr-only">{t("results.rank", { n: place })}</span></p>
+              <p className="wide text-3xl leading-none text-gold"><span aria-hidden="true">{place}</span><span className="sr-only">{t("results.rank", { n: place })}</span></p>
               <div className="tint rounded-field px-3 pb-3 pt-4 max-sm:order-last max-sm:col-span-full max-sm:mt-4"><CarPhoto car={car} className="mx-auto w-full max-w-72" sizes="(min-width: 40rem) 13rem, 75vw" /></div>
               <div>{name}</div>
               <Score value={item.total} />
