@@ -1,0 +1,155 @@
+{
+  "generationId": "kia-sorento-mq4",
+  "make": "Kia",
+  "model": "Sorento",
+  "generation": "MQ4",
+  "producedFrom": null,
+  "producedTo": null,
+  "issues": [],
+  "recalls": [
+    {
+      "id": "sorento-mq4-cluster-delay",
+      "market": "DE",
+      "authority": "KBA",
+      "number": "16442R",
+      "date": "2026-04",
+      "title": {
+        "tr": "Gösterge paneli gecikmesi",
+        "en": "Instrument cluster delay"
+      },
+      "risk": {
+        "tr": "Sürüş sırasında hız ve uyarı bilgileri gecikmeli görünebilir.",
+        "en": "Speed and warnings can appear late while driving."
+      },
+      "remedy": {
+        "tr": "Gösterge paneline yazılım güncellemesi yapılır, parça değişmez. Türkiye'deki araç için yetkili servise şasi numarasıyla sorun.",
+        "en": "The instrument cluster gets a software update. No parts are replaced. For a car in Türkiye, ask an authorised dealer to check the VIN."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2025-06-24",
+        "producedTo": "2025-12-18",
+        "markets": [
+          "DE"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.autohaus.de/nachrichten/autohandel/verzoegerte-anzeige-im-kombiinstrument-kia-ruft-zahlreiche-modelle-zurueck-3797535",
+          "title": "Fehlerhafte Anzeige im Kombiinstrument: Kia ruft zahlreiche Modelle zurück",
+          "publisher": "Autohaus",
+          "market": "DE",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2026-04-29"
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "kind": "periodic_service",
+      "grade": "authorised_service",
+      "brand": null,
+      "minTry": 23503,
+      "maxTry": 49668,
+      "per": "service",
+      "powertrains": [
+        "hybrid"
+      ],
+      "engineCodes": [],
+      "note": {
+        "tr": "1.6 T-GDI HEV. 15.000 ile 150.000 km arasındaki bakımların en ucuzu ve en pahalısı. En pahalısı 150.000 km bakımı. Tavsiye fiyatıdır, KDV dahildir, servis farklı fiyat verebilir.",
+        "en": "1.6 T-GDI HEV. The cheapest and dearest service between 15,000 and 150,000 km. The dearest is at 150,000 km. It is a recommended price including VAT, and a dealer may charge differently."
+      },
+      "sources": [
+        {
+          "url": "https://www.kia.com/content/dam/kwcms/tr/tr/files/servis-merkezi/bakim/ICE-Periyodik-Bakim-Fiyat-Tablosu-2026-12-11.pdf",
+          "title": "Tavsiye Edilen Bakım Fiyatları, Aralık 2026 (benzin, dizel, hibrit)",
+          "publisher": "Kia Türkiye",
+          "market": "TR",
+          "retrievedAt": "2026-12-23",
+          "publishedAt": null
+        }
+      ]
+    }
+  ],
+  "reliability": [],
+  "coverage": {
+    "recalls": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "1 çağrı haber ve otomobil kulübü sayfalarından yazıldı. KBA, Safety Gate ve Türkiye kaydı doğrudan açılmadı, liste eksik olabilir."
+    },
+    "engine": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "transmission": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "electrics": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "battery": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "chassis": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "body": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "reliability": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "price": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Fiyat paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "consumption": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Tüketim paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "safety": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Euro NCAP sonucu bazı paketlerde eksik, paket kaydında \"Veri yok\" görünür."
+    },
+    "dimensions": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Uzunluk ve bagaj paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "ownership": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "1 bakım ya da parça fiyatı yazıldı. MTV, kasko değeri ve lastik fiyatı araştırılmadı."
+    },
+    "warranty": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "popularity": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    }
+  }
+}

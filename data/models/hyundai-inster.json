@@ -1,0 +1,155 @@
+{
+  "generationId": "hyundai-inster",
+  "make": "Hyundai",
+  "model": "Inster",
+  "generation": "AX1",
+  "producedFrom": null,
+  "producedTo": null,
+  "issues": [],
+  "recalls": [
+    {
+      "id": "inster-coolant-valve",
+      "market": "DE",
+      "authority": "KBA",
+      "number": null,
+      "date": "2026-07",
+      "title": {
+        "tr": "Soğutma sıvısı vanası",
+        "en": "Coolant valve"
+      },
+      "risk": {
+        "tr": "Üç yollu vana sızdırıp kısa devreye ve yangına yol açabilir.",
+        "en": "The three-way valve can leak, causing a short circuit and a fire."
+      },
+      "remedy": {
+        "tr": "Vana değiştirilir. Kaynaktaki kod 61D127. Türkiye'deki araç için yetkili servise şasi numarasıyla sorun.",
+        "en": "The valve is replaced. The code given in the source is 61D127. For a car in Türkiye, ask an authorised dealer to check the VIN."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2024-02-14",
+        "producedTo": "2026-04-14",
+        "markets": [
+          "DE"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.adac.de/news/auto-rueckrufe-hyundai/",
+          "title": "Rückruf Hyundai: Brandgefahr beim Inster, Softwarefehler bei diversen Modellen",
+          "publisher": "ADAC",
+          "market": "DE",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2026-07-24"
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "kind": "periodic_service",
+      "grade": "authorised_service",
+      "brand": null,
+      "minTry": 5738,
+      "maxTry": 22815,
+      "per": "service",
+      "powertrains": [
+        "bev"
+      ],
+      "engineCodes": [],
+      "note": {
+        "tr": "49 kWh. 15.000 ile 120.000 km arasındaki bakımların en ucuzu ve en pahalısı. En pahalısı 120.000 km bakımı. Tavsiye fiyatıdır, KDV dahildir, servis farklı fiyat verebilir. Tabloda 42 kWh sürümü ayrıca yazmıyor.",
+        "en": "49 kWh. The cheapest and dearest service between 15,000 and 120,000 km. The dearest is at 120,000 km. It is a recommended price including VAT, and a dealer may charge differently. The table does not list the 42 kWh version."
+      },
+      "sources": [
+        {
+          "url": "https://www.hyundai.com/content/dam/hyundai/downloads/tr/tr/periyodik-bakim-fiyatlari/periyodik-bakim-tablosu-eylul-2026.pdf",
+          "title": "Periyodik Bakım Tablosu Eylül 2026",
+          "publisher": "Hyundai Türkiye",
+          "market": "TR",
+          "retrievedAt": "2026-12-26",
+          "publishedAt": null
+        }
+      ]
+    }
+  ],
+  "reliability": [],
+  "coverage": {
+    "recalls": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "1 çağrı haber ve otomobil kulübü sayfalarından yazıldı. KBA, Safety Gate ve Türkiye kaydı doğrudan açılmadı, liste eksik olabilir."
+    },
+    "engine": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "transmission": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "electrics": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "battery": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "chassis": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "body": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "reliability": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "price": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Fiyat paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "consumption": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Tüketim paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "safety": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Euro NCAP sonucu paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "dimensions": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Uzunluk ve bagaj bazı paketlerde eksik, paket kaydında \"Veri yok\" görünür."
+    },
+    "ownership": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "1 bakım ya da parça fiyatı yazıldı. MTV, kasko değeri ve lastik fiyatı araştırılmadı."
+    },
+    "warranty": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "popularity": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    }
+  }
+}

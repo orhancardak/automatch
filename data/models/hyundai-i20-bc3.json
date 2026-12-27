@@ -1,0 +1,155 @@
+{
+  "generationId": "hyundai-i20-bc3",
+  "make": "Hyundai",
+  "model": "i20",
+  "generation": "BC3",
+  "producedFrom": null,
+  "producedTo": null,
+  "issues": [],
+  "recalls": [
+    {
+      "id": "i20-bc3-rear-radar",
+      "market": "AT",
+      "authority": "Hyundai (ÖAMTC)",
+      "number": null,
+      "date": "2025-07",
+      "title": {
+        "tr": "Arka çapraz trafik uyarısı",
+        "en": "Rear cross-traffic warning"
+      },
+      "risk": {
+        "tr": "Arka radar yazılımındaki hata yüzünden, geri çıkarken yandan gelen araç ya da yaya için uyarı verilmeyebilir.",
+        "en": "A rear radar software error can mean no warning about a car or person crossing behind you when reversing."
+      },
+      "remedy": {
+        "tr": "Arka radar sensörüne yazılım güncellemesi yapılır. Tarih, kaynağın güncellenme tarihidir. Türkiye'deki araç için yetkili servise şasi numarasıyla sorun.",
+        "en": "The rear radar sensor gets a software update. The date is when the source was last updated. For a car in Türkiye, ask an authorised dealer to check the VIN."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2023-08-09",
+        "producedTo": "2024-08-16",
+        "markets": [
+          "AT"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.oeamtc.at/rueckrufaktionen/hyundai-i20-bayon-hinterer-querverkehrswarner-kann-ausfallen-80735031",
+          "title": "Hyundai i20, Bayon - Hinterer Querverkehrswarner kann ausfallen",
+          "publisher": "ÖAMTC",
+          "market": "AT",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2025-07-02"
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "kind": "periodic_service",
+      "grade": "authorised_service",
+      "brand": null,
+      "minTry": 13218,
+      "maxTry": 15678,
+      "per": "service",
+      "powertrains": [
+        "petrol"
+      ],
+      "engineCodes": [],
+      "note": {
+        "tr": "1.0 T-GDI 90 PS (2026). 15.000 ile 120.000 km arasındaki bakımların en ucuzu ve en pahalısı. En pahalısı 90.000 ve 120.000 km bakımı. Tavsiye fiyatıdır, KDV dahildir, servis farklı fiyat verebilir. Otomatikte şanzıman yağı değişimi farkı olabilir.",
+        "en": "1.0 T-GDI 90 PS (2026). The cheapest and dearest service between 15,000 and 120,000 km. The dearest is at 90,000 and 120,000 km. It is a recommended price including VAT, and a dealer may charge differently. An automatic may cost more because of the gearbox oil change."
+      },
+      "sources": [
+        {
+          "url": "https://www.hyundai.com/content/dam/hyundai/downloads/tr/tr/periyodik-bakim-fiyatlari/periyodik-bakim-tablosu-eylul-2026.pdf",
+          "title": "Periyodik Bakım Tablosu Eylül 2026",
+          "publisher": "Hyundai Türkiye",
+          "market": "TR",
+          "retrievedAt": "2026-12-26",
+          "publishedAt": null
+        }
+      ]
+    }
+  ],
+  "reliability": [],
+  "coverage": {
+    "recalls": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "1 çağrı haber ve otomobil kulübü sayfalarından yazıldı. KBA, Safety Gate ve Türkiye kaydı doğrudan açılmadı, liste eksik olabilir."
+    },
+    "engine": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "transmission": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "electrics": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "battery": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "chassis": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "body": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "reliability": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "price": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Fiyat paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "consumption": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Tüketim paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "safety": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Euro NCAP sonucu paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "dimensions": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Uzunluk ve bagaj paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "ownership": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "1 bakım ya da parça fiyatı yazıldı. MTV, kasko değeri ve lastik fiyatı araştırılmadı."
+    },
+    "warranty": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "popularity": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    }
+  }
+}

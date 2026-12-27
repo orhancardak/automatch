@@ -1,0 +1,187 @@
+{
+  "generationId": "peugeot-308-iii",
+  "make": "Peugeot",
+  "model": "308",
+  "generation": "III",
+  "producedFrom": null,
+  "producedTo": null,
+  "issues": [
+    {
+      "id": "308-iii-bluehdi-chain-wear",
+      "title": {
+        "tr": "1.5 dizel: eksantrik mili zinciri erken yıpranabilir",
+        "en": "1.5 diesel: the camshaft chain can wear early"
+      },
+      "summary": {
+        "tr": "İlk işaret motordan gelen alışılmadık sestir. Zincir koparsa motor hasar görür. Etkilenen üretim Ekim 2017 ile Ocak 2023 arasıdır, sonrasında daha dayanıklı 8 mm zincir kullanıldı.",
+        "en": "The first sign is an unusual engine noise. If the chain breaks, the engine is damaged. Affected production is October 2017 to January 2023. A stronger 8 mm chain came later."
+      },
+      "component": "engine",
+      "appliesTo": {
+        "engineCodes": [
+          "DV5"
+        ],
+        "transmissionCodes": [],
+        "producedFrom": "2017-10",
+        "producedTo": "2023-01",
+        "markets": [
+          "DE"
+        ]
+      },
+      "severity": "strands",
+      "evidence": "official",
+      "frequency": null,
+      "status": "recall_remedy",
+      "fixedFrom": null,
+      "triggers": [],
+      "remedy": {
+        "tr": "Üretici yazılımı günceller, motor sesini ölçer ve gerekirse zinciri değiştirir. Almanya için koşullu olarak 10 yıl ya da 240.000 km ek garanti açıklandı, Türkiye'de geçerliliği doğrulanmadı.",
+        "en": "The maker updates the software, measures the engine noise and replaces the chain if needed. Extra cover of 10 years or 240,000 km was announced for Germany under conditions. Whether it applies in Türkiye has not been verified."
+      },
+      "buyerCheck": {
+        "tr": "İkinci elde bu işlemin yapıldığını yetkili servise şasi numarasıyla doğrulatın. Motoru soğukken çalıştırıp sesini dinleyin.",
+        "en": "On a used car, have an authorised dealer confirm by VIN that this work was done. Start the engine cold and listen to it."
+      },
+      "repairCost": null,
+      "sources": [
+        {
+          "url": "https://www.auto-motor-und-sport.de/verkehr/rueckruf-bei-opel-peugeot-und-co-drohen-motorschaeden-bei-dieselautos/",
+          "title": "Rückruf: Bei Opel, Peugeot und Co. drohen Motorschäden bei Dieselautos",
+          "publisher": "auto motor und sport",
+          "market": "DE",
+          "retrievedAt": "2026-12-26",
+          "publishedAt": "2025-07-03"
+        },
+        {
+          "url": "https://www.peugeot.co.uk/owners/Peugeot-1-5-blue-hdi-key-information.html",
+          "title": "Peugeot 1.5 BlueHDi key information",
+          "publisher": "Peugeot UK",
+          "market": "GB",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": null
+        }
+      ]
+    }
+  ],
+  "recalls": [
+    {
+      "id": "308-iii-dv5r-fuel-line",
+      "market": "DE",
+      "authority": "ADAC, auto motor und sport",
+      "number": null,
+      "date": "2026-02",
+      "title": {
+        "tr": "1.5 dizel: yakıt hattında sızıntı",
+        "en": "1.5 diesel: leaking fuel line"
+      },
+      "risk": {
+        "tr": "Yakıt hattından sızan dizel sıcak parçalarda tutuşabilir.",
+        "en": "Diesel leaking from the fuel line can ignite on hot parts."
+      },
+      "remedy": {
+        "tr": "Açılan kaynak çözümü yazmıyor. Tarih, haberin yayım tarihidir. Türkiye'deki araç için yetkili servise şasi numarasıyla sorun.",
+        "en": "The source we opened does not state the fix. The date is when the report was published. For a car in Türkiye, ask an authorised dealer to check the VIN."
+      },
+      "appliesTo": {
+        "engineCodes": [
+          "DV5R"
+        ],
+        "transmissionCodes": [],
+        "producedFrom": "2025-07",
+        "producedTo": "2025-10",
+        "markets": [
+          "DE"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.adac.de/news/auto-rueckruf-stellantis-brandgefahr/",
+          "title": "Brandgefahr: Rückruf bei über 85.000 Autos von Stellantis",
+          "publisher": "ADAC",
+          "market": "DE",
+          "retrievedAt": "2026-12-26",
+          "publishedAt": "2026-02-24"
+        }
+      ]
+    }
+  ],
+  "parts": [],
+  "reliability": [],
+  "coverage": {
+    "recalls": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "1 çağrı haber ve otomobil kulübü sayfalarından yazıldı. KBA, Safety Gate ve Türkiye kaydı doğrudan açılmadı, liste eksik olabilir."
+    },
+    "engine": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "1.5 dizelin zincir kaydı yazıldı. Diğer motorlar araştırılmadı."
+    },
+    "transmission": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "electrics": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "battery": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "chassis": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "body": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "reliability": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "price": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Fiyat paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "consumption": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Tüketim paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "safety": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Euro NCAP sonucu paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "dimensions": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Uzunluk ve bagaj bazı paketlerde eksik, paket kaydında \"Veri yok\" görünür."
+    },
+    "ownership": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "Türkiye'den bakım ya da parça fiyatı arandı, bu nesil için açılıp doğrulanan fiyat bulunamadı. MTV ve kasko değeri araştırılmadı."
+    },
+    "warranty": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "popularity": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    }
+  }
+}

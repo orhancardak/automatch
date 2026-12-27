@@ -1,0 +1,130 @@
+{
+  "generationId": "opel-combo-e",
+  "make": "Opel",
+  "model": "Combo",
+  "generation": "E",
+  "producedFrom": null,
+  "producedTo": null,
+  "issues": [],
+  "recalls": [
+    {
+      "id": "combo-e-dv5r-fuel-line",
+      "market": "DE",
+      "authority": "ADAC, auto motor und sport",
+      "number": null,
+      "date": "2026-02",
+      "title": {
+        "tr": "1.5 dizel: yakıt hattında sızıntı",
+        "en": "1.5 diesel: leaking fuel line"
+      },
+      "risk": {
+        "tr": "Yakıt hattından sızan dizel sıcak parçalarda tutuşabilir.",
+        "en": "Diesel leaking from the fuel line can ignite on hot parts."
+      },
+      "remedy": {
+        "tr": "Açılan kaynak çözümü yazmıyor. Tarih, haberin yayım tarihidir. Türkiye'deki araç için yetkili servise şasi numarasıyla sorun.",
+        "en": "The source we opened does not state the fix. The date is when the report was published. For a car in Türkiye, ask an authorised dealer to check the VIN."
+      },
+      "appliesTo": {
+        "engineCodes": [
+          "DV5R"
+        ],
+        "transmissionCodes": [],
+        "producedFrom": "2025-07",
+        "producedTo": "2025-10",
+        "markets": [
+          "DE"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.adac.de/news/auto-rueckruf-stellantis-brandgefahr/",
+          "title": "Brandgefahr: Rückruf bei über 85.000 Autos von Stellantis",
+          "publisher": "ADAC",
+          "market": "DE",
+          "retrievedAt": "2026-12-26",
+          "publishedAt": "2026-02-24"
+        }
+      ]
+    }
+  ],
+  "parts": [],
+  "reliability": [],
+  "coverage": {
+    "recalls": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "1 çağrı haber ve otomobil kulübü sayfalarından yazıldı. KBA, Safety Gate ve Türkiye kaydı doğrudan açılmadı, liste eksik olabilir."
+    },
+    "engine": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "transmission": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "electrics": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "battery": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "chassis": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "body": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "reliability": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "price": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Fiyat paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "consumption": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Tüketim paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "safety": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Euro NCAP sonucu bazı paketlerde eksik, paket kaydında \"Veri yok\" görünür."
+    },
+    "dimensions": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Uzunluk ve bagaj bazı paketlerde eksik, paket kaydında \"Veri yok\" görünür."
+    },
+    "ownership": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "Türkiye'den bakım ya da parça fiyatı arandı, bu nesil için açılıp doğrulanan fiyat bulunamadı. MTV ve kasko değeri araştırılmadı."
+    },
+    "warranty": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "popularity": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    }
+  }
+}

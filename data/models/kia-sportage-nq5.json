@@ -1,0 +1,245 @@
+{
+  "generationId": "kia-sportage-nq5",
+  "make": "Kia",
+  "model": "Sportage",
+  "generation": "NQ5",
+  "producedFrom": null,
+  "producedTo": null,
+  "issues": [],
+  "recalls": [
+    {
+      "id": "sportage-nq5-cluster-delay",
+      "market": "DE",
+      "authority": "KBA",
+      "number": "16442R",
+      "date": "2026-04",
+      "title": {
+        "tr": "Gösterge paneli gecikmesi",
+        "en": "Instrument cluster delay"
+      },
+      "risk": {
+        "tr": "Sürüş sırasında hız ve uyarı bilgileri gecikmeli görünebilir.",
+        "en": "Speed and warnings can appear late while driving."
+      },
+      "remedy": {
+        "tr": "Gösterge paneline yazılım güncellemesi yapılır, parça değişmez. Türkiye'deki araç için yetkili servise şasi numarasıyla sorun.",
+        "en": "The instrument cluster gets a software update. No parts are replaced. For a car in Türkiye, ask an authorised dealer to check the VIN."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2025-06-24",
+        "producedTo": "2025-12-18",
+        "markets": [
+          "DE"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.autohaus.de/nachrichten/autohandel/verzoegerte-anzeige-im-kombiinstrument-kia-ruft-zahlreiche-modelle-zurueck-3797535",
+          "title": "Fehlerhafte Anzeige im Kombiinstrument: Kia ruft zahlreiche Modelle zurück",
+          "publisher": "Autohaus",
+          "market": "DE",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2026-04-29"
+        }
+      ]
+    },
+    {
+      "id": "sportage-nq5-vacuum-pump",
+      "market": "DE",
+      "authority": "KBA",
+      "number": "14840R",
+      "date": "2025-07",
+      "title": {
+        "tr": "Fren destek vakum pompası",
+        "en": "Brake assist vacuum pump"
+      },
+      "risk": {
+        "tr": "Vakum pompası hasar görebilir. Fren pedalına daha fazla kuvvetle basmak gerekir.",
+        "en": "The vacuum pump may be damaged. The brake pedal then needs more force."
+      },
+      "remedy": {
+        "tr": "Motor kontrol ünitesine yazılım güncellemesi yapılır. Yalnızca hafif hibrit (MHEV) sürümü ilgilendirir. Kia'nın kampanya kodu 240S33. Tarih, haberin yayım tarihidir. Türkiye'deki araç için yetkili servise şasi numarasıyla sorun.",
+        "en": "The engine control unit gets a software update. It concerns only the mild hybrid (MHEV) version. Kia's campaign code is 240S33. The date is when the report was published. For a car in Türkiye, ask an authorised dealer to check the VIN."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2022-09-08",
+        "producedTo": "2023-06-14",
+        "markets": [
+          "DE"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.auto-motor-und-sport.de/verkehr/rueckruf-kia-sportage-problem-mit-dem-bremskraftverstaerker/",
+          "title": "Rückruf Kia Sportage: Problem mit dem Bremskraftverstärker",
+          "publisher": "auto motor und sport",
+          "market": "DE",
+          "retrievedAt": "2026-12-26",
+          "publishedAt": "2025-07-17"
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "kind": "periodic_service",
+      "grade": "authorised_service",
+      "brand": null,
+      "minTry": 22449,
+      "maxTry": 45458,
+      "per": "service",
+      "powertrains": [
+        "petrol"
+      ],
+      "engineCodes": [],
+      "note": {
+        "tr": "1.6 T-GDI DCT. 15.000 ile 150.000 km arasındaki bakımların en ucuzu ve en pahalısı. En pahalısı 150.000 km bakımı. Tavsiye fiyatıdır, KDV dahildir, servis farklı fiyat verebilir.",
+        "en": "1.6 T-GDI DCT. The cheapest and dearest service between 15,000 and 150,000 km. The dearest is at 150,000 km. It is a recommended price including VAT, and a dealer may charge differently."
+      },
+      "sources": [
+        {
+          "url": "https://www.kia.com/content/dam/kwcms/tr/tr/files/servis-merkezi/bakim/ICE-Periyodik-Bakim-Fiyat-Tablosu-2026-12-11.pdf",
+          "title": "Tavsiye Edilen Bakım Fiyatları, Aralık 2026 (benzin, dizel, hibrit)",
+          "publisher": "Kia Türkiye",
+          "market": "TR",
+          "retrievedAt": "2026-12-23",
+          "publishedAt": null
+        }
+      ]
+    },
+    {
+      "kind": "periodic_service",
+      "grade": "authorised_service",
+      "brand": null,
+      "minTry": 22434,
+      "maxTry": 48465,
+      "per": "service",
+      "powertrains": [
+        "hybrid"
+      ],
+      "engineCodes": [],
+      "note": {
+        "tr": "1.6 T-GDI HEV. 15.000 ile 150.000 km arasındaki bakımların en ucuzu ve en pahalısı. En pahalısı 150.000 km bakımı. Tavsiye fiyatıdır, KDV dahildir, servis farklı fiyat verebilir.",
+        "en": "1.6 T-GDI HEV. The cheapest and dearest service between 15,000 and 150,000 km. The dearest is at 150,000 km. It is a recommended price including VAT, and a dealer may charge differently."
+      },
+      "sources": [
+        {
+          "url": "https://www.kia.com/content/dam/kwcms/tr/tr/files/servis-merkezi/bakim/ICE-Periyodik-Bakim-Fiyat-Tablosu-2026-12-11.pdf",
+          "title": "Tavsiye Edilen Bakım Fiyatları, Aralık 2026 (benzin, dizel, hibrit)",
+          "publisher": "Kia Türkiye",
+          "market": "TR",
+          "retrievedAt": "2026-12-23",
+          "publishedAt": null
+        }
+      ]
+    },
+    {
+      "kind": "periodic_service",
+      "grade": "authorised_service",
+      "brand": null,
+      "minTry": 21370,
+      "maxTry": 53304,
+      "per": "service",
+      "powertrains": [
+        "diesel"
+      ],
+      "engineCodes": [],
+      "note": {
+        "tr": "1.6 DSL DCT MHEV. 15.000 ile 150.000 km arasındaki bakımların en ucuzu ve en pahalısı. En pahalısı 120.000 km bakımı. Tavsiye fiyatıdır, KDV dahildir, servis farklı fiyat verebilir.",
+        "en": "1.6 DSL DCT MHEV. The cheapest and dearest service between 15,000 and 150,000 km. The dearest is at 120,000 km. It is a recommended price including VAT, and a dealer may charge differently."
+      },
+      "sources": [
+        {
+          "url": "https://www.kia.com/content/dam/kwcms/tr/tr/files/servis-merkezi/bakim/ICE-Periyodik-Bakim-Fiyat-Tablosu-2026-12-11.pdf",
+          "title": "Tavsiye Edilen Bakım Fiyatları, Aralık 2026 (benzin, dizel, hibrit)",
+          "publisher": "Kia Türkiye",
+          "market": "TR",
+          "retrievedAt": "2026-12-23",
+          "publishedAt": null
+        }
+      ]
+    }
+  ],
+  "reliability": [],
+  "coverage": {
+    "recalls": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "2 çağrı haber ve otomobil kulübü sayfalarından yazıldı. KBA, Safety Gate ve Türkiye kaydı doğrudan açılmadı, liste eksik olabilir."
+    },
+    "engine": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "transmission": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "electrics": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "battery": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "chassis": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "body": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "reliability": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "price": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Fiyat paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "consumption": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Tüketim paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "safety": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Euro NCAP sonucu paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "dimensions": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Uzunluk ve bagaj paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "ownership": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "3 bakım ya da parça fiyatı yazıldı. MTV, kasko değeri ve lastik fiyatı araştırılmadı."
+    },
+    "warranty": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "popularity": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "generationId": "nissan-juke-f16",
+  "make": "Nissan",
+  "model": "Juke",
+  "generation": "F16",
+  "producedFrom": null,
+  "producedTo": null,
+  "issues": [],
+  "recalls": [
+    {
+      "id": "juke-f16-seat-belts",
+      "market": "DE",
+      "authority": "KBA",
+      "number": "14963R",
+      "date": "2025-05",
+      "title": {
+        "tr": "Ön emniyet kemerleri",
+        "en": "Front seat belts"
+      },
+      "risk": {
+        "tr": "Ön kemerlerde montajdan önce oluşmuş kesik ya da iz olabilir, kemer kurallara uymaz.",
+        "en": "The front belts may have cuts or grooves from before assembly and then do not meet the rules."
+      },
+      "remedy": {
+        "tr": "Kemerler kontrol edilir, hasarlı olan ücretsiz değiştirilir. Nissan'ın kampanya kodu PG5C2. Türkiye'deki araç için yetkili servise şasi numarasıyla sorun.",
+        "en": "The belts are inspected and damaged ones are replaced free of charge. Nissan's campaign code is PG5C2. For a car in Türkiye, ask an authorised dealer to check the VIN."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2024-04-02",
+        "producedTo": "2024-09-06",
+        "markets": [
+          "DE"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.auto-motor-und-sport.de/verkehr/nissan-juke-rueckruf-sicherheitsgurte-mit-schnitten-und-riefen/",
+          "title": "Nissan Juke Rückruf: Sicherheitsgurte mit Schnitten und Riefen",
+          "publisher": "auto motor und sport",
+          "market": "DE",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2025-05-21"
+        }
+      ]
+    }
+  ],
+  "parts": [],
+  "reliability": [],
+  "coverage": {
+    "recalls": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "1 çağrı haber ve otomobil kulübü sayfalarından yazıldı. KBA, Safety Gate ve Türkiye kaydı doğrudan açılmadı, liste eksik olabilir."
+    },
+    "engine": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "transmission": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "electrics": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "battery": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "chassis": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "body": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "reliability": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "price": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Fiyat paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "consumption": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Tüketim paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "safety": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Euro NCAP sonucu bazı paketlerde eksik, paket kaydında \"Veri yok\" görünür."
+    },
+    "dimensions": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Uzunluk ve bagaj paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "ownership": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "Türkiye'den bakım ya da parça fiyatı arandı, bu nesil için açılıp doğrulanan fiyat bulunamadı. MTV ve kasko değeri araştırılmadı."
+    },
+    "warranty": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "popularity": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    }
+  }
+}

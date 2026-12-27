@@ -31,4 +31,13 @@
 | MTV | Gelir İdaresi Başkanlığı güncel tarifesi | Hayır |
 | Kasko değeri | Türkiye Sigorta Birliği kasko değer listesi | Hayır |
 | Satış adedi, yaygınlık | ODMD ve TÜİK | Hayır |
-| Bakım aralığı ve bakım fiyatı | Kullanım kılavuzu, yetkili servisin yayımladığı fiyat | Hayır |
+| Bakım aralığı ve bakım fiyatı | Kullanım kılavuzu, yetkili servisin yayımladığı fiyat | Hyundai ve Kia: Evet, diğerleri: Hayır |
+| Parça fiyatı | Üreticinin parça listesi, yoksa uyumlu model yılını yazan satıcı sayfası | Evet |
+
+### Bakım ve parça fiyatı, 27.12.2026 notları
+
+- Hyundai Türkiye periyodik bakım tablosu (PDF, Eylül 2026) ve Kia Türkiye tavsiye edilen bakım fiyatları (PDF, Aralık 2026) KDV dahil, tavsiye niteliğindedir. Kia tablosunda Stonic satırı yoktur. Yeni ayın PDF'i kia.com/tr bakım sayfasından bulunur.
+- idefix ve Çiçeksepeti ürün sayfaları açılıyor. Uyum bilgisi satıcının model yılı aralığıdır, motor ve parça numarası çoğunlukla yoktur. Kullanım koşulları incelenmedi, toplu alma yapılmaz.
+- Nissan'ın Aralık 2026 sabit bakım fiyatı eski Qashqai (J11) ve X-Trail (T32) içindir, J12 için kullanılmaz.
+- autopedya.com.tr kopyalamayı yasaklıyor, kaynak olarak kullanılmaz.
+- Geri çağırma için açılan sayfalar: ADAC, ÖAMTC, Autohaus, auto motor und sport. KBA ve Safety Gate kayıtları doğrudan açılmadı.

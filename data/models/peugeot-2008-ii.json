@@ -13,8 +13,8 @@
         "en": "Earlier 1.2 PureTech: the timing belt running in oil can wear early"
       },
       "summary": {
-        "tr": "Kayış beklenenden önce bozulabilir ve yağ basıncı sorununa yol açabilir. Kayıt yalnızca kayışlı eski motoru kapsar, zincirli 1.2 Hybrid'i kapsamaz. Tarihler motorun üretim aralığıdır.",
-        "en": "The belt can degrade sooner than expected and cause an oil pressure problem. This covers only the earlier belt-driven engine, not the chain-driven 1.2 Hybrid. The dates are the engine's production window."
+        "tr": "Kayış beklenenden önce bozulabilir ve yağ basıncı sorununa yol açabilir. Geciken yağ değişimi, yanlış yağ ve yağa karışan yakıt yıpranmayı artırır. Kayıt yalnızca kayışlı eski motoru kapsar, zincirli 1.2 Hybrid'i kapsamaz. Tarihler motorun üretim aralığıdır.",
+        "en": "The belt can degrade sooner than expected and cause an oil pressure problem. Late oil changes, the wrong oil and fuel mixing into the oil make the wear worse. This covers only the earlier belt-driven engine, not the chain-driven 1.2 Hybrid. The dates are the engine's production window."
       },
       "component": "engine",
       "appliesTo": {
@@ -38,8 +38,8 @@
         "en": "The maker announced extra cover in Europe for up to 10 years under certain conditions, with a 112,000-mile limit on the UK page. Whether it applies in Türkiye has not been verified."
       },
       "buyerCheck": {
-        "tr": "Bakım faturalarını, kullanılan yağın türünü ve kayış kontrolünü sorun. Yağ basıncı uyarısı çıktıysa aracı uzman görmeden almayın.",
-        "en": "Ask for service invoices, the oil grade used and proof of a belt inspection. If an oil pressure warning has appeared, have a specialist check the car first."
+        "tr": "Bakım faturalarını, kullanılan yağın türünü ve kayış kontrolünü sorun. Çok kilometre yapan araçta Honest John yağı 6.000 milde (yaklaşık 9.600 km) ya da 6 ayda bir değiştirmeyi öneriyor. Yağ basıncı uyarısı çıktıysa aracı uzman görmeden almayın.",
+        "en": "Ask for service invoices, the oil grade used and proof of a belt inspection. For high-mileage cars, Honest John advises an oil change every 6,000 miles or 6 months. If an oil pressure warning has appeared, have a specialist check the car first."
       },
       "repairCost": null,
       "sources": [
@@ -66,7 +66,18 @@
           "market": "EU",
           "retrievedAt": "2026-12-27",
           "publishedAt": null
+        },
+        {
+          "url": "https://honestjohn.co.uk/advice/owning-advice/wet-belt/",
+          "title": "Wet belt guide 2026: every affected car and how to avoid failure",
+          "publisher": "Honest John",
+          "market": "GB",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2026-03-04"
         }
+      ],
+      "triggers": [
+        "high_mileage"
       ]
     },
     {
@@ -130,7 +141,8 @@
           "retrievedAt": "2026-12-27",
           "publishedAt": null
         }
-      ]
+      ],
+      "triggers": []
     },
     {
       "id": "2008-ii-bluehdi-chain-wear",
@@ -186,7 +198,8 @@
           "retrievedAt": "2026-12-27",
           "publishedAt": "2025-07-31"
         }
-      ]
+      ],
+      "triggers": []
     }
   ],
   "recalls": [
@@ -359,6 +372,7 @@
       ]
     }
   ],
+  "parts": [],
   "reliability": [
     {
       "source": "TUV",
@@ -426,29 +440,29 @@
       "note": "TÜV 2026, 2-3 yaş yazıldı. 4-5 yaş ilk nesille karışabileceği için yazılmadı. ADAC tablosu açılamadı."
     },
     "price": {
-      "status": "blocked",
+      "status": "found",
       "checkedAt": "2026-12-27",
-      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Peugeot Aralık 2026 fiyat listesi haberleri"
+      "note": "Fiyat paket kayıtlarında (cars.json), kaynağıyla."
     },
     "consumption": {
-      "status": "blocked",
+      "status": "found",
       "checkedAt": "2026-12-27",
-      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Stellantis Türkiye 2008 48V Hibrit basın bülteni"
+      "note": "Tüketim paket kayıtlarında (cars.json), kaynağıyla."
     },
     "safety": {
       "status": "blocked",
       "checkedAt": "2026-12-27",
-      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Euro NCAP 2019 Peugeot 2008 PDF raporu"
+      "note": "Euro NCAP sonucu bazı paketlerde eksik, paket kaydında \"Veri yok\" görünür."
     },
     "dimensions": {
       "status": "blocked",
       "checkedAt": "2026-12-27",
-      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Peugeot 2008 teknik katalog"
+      "note": "Uzunluk ve bagaj bazı paketlerde eksik, paket kaydında \"Veri yok\" görünür."
     },
     "ownership": {
-      "status": "blocked",
+      "status": "searched_none",
       "checkedAt": "2026-12-27",
-      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: 2026 MTV tarifesi (Resmi Gazete metni)"
+      "note": "Türkiye'den bakım ya da parça fiyatı arandı, bu nesil için açılıp doğrulanan fiyat bulunamadı. MTV ve kasko değeri araştırılmadı."
     },
     "warranty": {
       "status": "blocked",

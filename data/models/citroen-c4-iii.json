@@ -1,0 +1,136 @@
+{
+  "generationId": "citroen-c4-iii",
+  "make": "Citroën",
+  "model": "C4 / C4 X",
+  "generation": "III",
+  "producedFrom": null,
+  "producedTo": null,
+  "issues": [],
+  "recalls": [
+    {
+      "id": "c4-iii-fuel-rail-connection",
+      "market": "DE",
+      "authority": "KBA",
+      "number": null,
+      "date": "2025-09",
+      "title": {
+        "tr": "1.2 benzinli: yüksek basınçlı yakıt hattı bağlantısı",
+        "en": "1.2 petrol: high-pressure fuel line connection"
+      },
+      "risk": {
+        "tr": "Bağlantı gevşek olabilir. Sızan yakıt sıcak motor parçalarında tutuşabilir.",
+        "en": "The connection may be loose. Leaking fuel can ignite on hot engine parts."
+      },
+      "remedy": {
+        "tr": "Serviste bağlantılar sıkılır. Üretim aralığı markanın etkilenen bütün modelleri içindir. Türkiye'deki araç için yetkili servise şasi numarasıyla sorun.",
+        "en": "A workshop tightens the connections. The production range is for all affected models of the brand. For a car in Türkiye, ask an authorised dealer to check the VIN."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2022-10-27",
+        "producedTo": "2025-05-21",
+        "markets": [
+          "DE"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.adac.de/news/auto-rueckruf-stellantis-brandgefahr/",
+          "title": "Brandgefahr: Rückruf bei über 85.000 Autos von Stellantis",
+          "publisher": "ADAC",
+          "market": "DE",
+          "retrievedAt": "2026-12-26",
+          "publishedAt": "2026-02-24"
+        },
+        {
+          "url": "https://www.fiches-auto.fr/articles-auto/nouveautes-automobiles/s-3717-rappel-12-puretech-gen3-pour-risque-d-incendie.php",
+          "title": "Rappel 1.2 PureTech Gen3 pour risque d'incendie",
+          "publisher": "Fiches-auto",
+          "market": "FR",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": null
+        }
+      ]
+    }
+  ],
+  "parts": [],
+  "reliability": [],
+  "coverage": {
+    "recalls": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "1 çağrı haber ve otomobil kulübü sayfalarından yazıldı. KBA, Safety Gate ve Türkiye kaydı doğrudan açılmadı, liste eksik olabilir."
+    },
+    "engine": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "transmission": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "electrics": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "battery": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "chassis": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "body": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "reliability": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "price": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Fiyat paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "consumption": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Tüketim paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "safety": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Euro NCAP sonucu bazı paketlerde eksik, paket kaydında \"Veri yok\" görünür."
+    },
+    "dimensions": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Uzunluk ve bagaj paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "ownership": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "Türkiye'den bakım ya da parça fiyatı arandı, bu nesil için açılıp doğrulanan fiyat bulunamadı. MTV ve kasko değeri araştırılmadı."
+    },
+    "warranty": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "popularity": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    }
+  }
+}

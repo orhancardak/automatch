@@ -1,0 +1,116 @@
+{
+  "generationId": "kia-picanto-ja",
+  "make": "Kia",
+  "model": "Picanto",
+  "generation": "JA",
+  "producedFrom": null,
+  "producedTo": null,
+  "issues": [],
+  "recalls": [],
+  "parts": [
+    {
+      "kind": "periodic_service",
+      "grade": "authorised_service",
+      "brand": null,
+      "minTry": 17026,
+      "maxTry": 32507,
+      "per": "service",
+      "powertrains": [
+        "petrol"
+      ],
+      "engineCodes": [],
+      "note": {
+        "tr": "1.0. 15.000 ile 150.000 km arasındaki bakımların en ucuzu ve en pahalısı. En pahalısı 150.000 km bakımı. Tavsiye fiyatıdır, KDV dahildir, servis farklı fiyat verebilir.",
+        "en": "1.0. The cheapest and dearest service between 15,000 and 150,000 km. The dearest is at 150,000 km. It is a recommended price including VAT, and a dealer may charge differently."
+      },
+      "sources": [
+        {
+          "url": "https://www.kia.com/content/dam/kwcms/tr/tr/files/servis-merkezi/bakim/ICE-Periyodik-Bakim-Fiyat-Tablosu-2026-12-11.pdf",
+          "title": "Tavsiye Edilen Bakım Fiyatları, Aralık 2026 (benzin, dizel, hibrit)",
+          "publisher": "Kia Türkiye",
+          "market": "TR",
+          "retrievedAt": "2026-12-23",
+          "publishedAt": null
+        }
+      ]
+    }
+  ],
+  "reliability": [],
+  "coverage": {
+    "recalls": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "Tek arama yapıldı, bu nesle ait açılıp doğrulanan çağrı yok. KBA, Safety Gate ve Türkiye kaydı doğrudan açılmadı."
+    },
+    "engine": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "transmission": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "electrics": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "battery": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "chassis": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "body": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "reliability": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "price": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Fiyat paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "consumption": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Tüketim paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "safety": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Euro NCAP sonucu bazı paketlerde eksik, paket kaydında \"Veri yok\" görünür."
+    },
+    "dimensions": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Uzunluk ve bagaj paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "ownership": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "1 bakım ya da parça fiyatı yazıldı. MTV, kasko değeri ve lastik fiyatı araştırılmadı."
+    },
+    "warranty": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "popularity": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    }
+  }
+}

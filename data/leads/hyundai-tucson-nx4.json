@@ -25,7 +25,7 @@
   },
   {
     "title": "Gösterge panelinin koyu modda kapanması",
-    "why": "Sayfa açılamadı, Tucson'un listede olup olmadığı bilinmiyor.",
+    "why": "Sayfa açılamadı. ADAC'taki gösterge çağrısı (30.06.2025-14.11.2025) yayımlandı, bunun aynı çağrı olup olmadığı doğrulanmadı.",
     "needs": "Model listesi",
     "urls": [
       "https://www.autoservicepraxis.de/rueckrufe/artikel/dark-mode-rueckruf-bei-hyundai-kombiinstrument-faellt-waehrend-der-fahrt-aus-3862266"

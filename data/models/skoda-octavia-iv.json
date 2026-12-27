@@ -1,0 +1,153 @@
+{
+  "generationId": "skoda-octavia-iv",
+  "make": "Skoda",
+  "model": "Octavia",
+  "generation": "IV",
+  "producedFrom": null,
+  "producedTo": null,
+  "issues": [],
+  "recalls": [
+    {
+      "id": "octavia-iv-steering-bolt",
+      "market": "DE",
+      "authority": "KBA",
+      "number": "17091R",
+      "date": "2026-10",
+      "title": {
+        "tr": "Direksiyon bağlantı vidası",
+        "en": "Steering gear bolt"
+      },
+      "risk": {
+        "tr": "Vida paslanıp kopabilir ve direksiyon etkisiz kalabilir.",
+        "en": "The bolt can corrode and break, and the steering can fail."
+      },
+      "remedy": {
+        "tr": "Vida paslanmaya daha dayanıklı olanla değiştirilir. Skoda'nın kampanya kodu 48LS. Kaynak bütün modeller için tek üretim aralığı veriyor ve nesil ayırmıyor. Türkiye'deki araç için yetkili servise şasi numarasıyla sorun.",
+        "en": "The bolt is replaced with a more corrosion-resistant one. Skoda's campaign code is 48LS. The source gives one production range for all models and does not split generations. For a car in Türkiye, ask an authorised dealer to check the VIN."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2015-11",
+        "producedTo": "2026-08",
+        "markets": [
+          "DE"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.autohaus.de/automarken/rueckrufe/fehlerhafte-schraube-in-der-lenkung-skoda-ruft-auch-millionenfach-zurueck-3912282",
+          "title": "Fehlerhafte Schraube in der Lenkung: Skoda ruft millionenfach zurück",
+          "publisher": "Autohaus",
+          "market": "DE",
+          "retrievedAt": "2026-12-26",
+          "publishedAt": "2026-10-02"
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "kind": "front_pads",
+      "grade": "aftermarket",
+      "brand": "Ferodo",
+      "minTry": 2619.26,
+      "maxTry": 2619.26,
+      "per": "set",
+      "powertrains": [],
+      "engineCodes": [],
+      "note": {
+        "tr": "Satıcı 2020-2024 Octavia için uyumlu diyor, motoru yazmıyor. İndirimli fiyat, işçilik hariç. Almadan önce şasi numarasıyla doğrulatın.",
+        "en": "The seller lists it for the 2020-2024 Octavia and does not name the engine. Discounted price, labour not included. Check the fit by VIN before buying."
+      },
+      "sources": [
+        {
+          "url": "https://www.idefix.com/ferodo-skoda-octavia-on-fren-balatasi-2020-2024-ferodo-takim-p-17790656",
+          "title": "Skoda Octavia Ön Fren Balatası 2020-2024 Ferodo Takım",
+          "publisher": "idefix",
+          "market": "TR",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": null
+        }
+      ]
+    }
+  ],
+  "reliability": [],
+  "coverage": {
+    "recalls": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "1 çağrı haber ve otomobil kulübü sayfalarından yazıldı. KBA, Safety Gate ve Türkiye kaydı doğrudan açılmadı, liste eksik olabilir."
+    },
+    "engine": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "transmission": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "electrics": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "battery": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "chassis": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "body": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "reliability": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "price": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Fiyat paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "consumption": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Tüketim paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "safety": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Euro NCAP sonucu paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "dimensions": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Uzunluk ve bagaj paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "ownership": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "1 bakım ya da parça fiyatı yazıldı. MTV, kasko değeri ve lastik fiyatı araştırılmadı."
+    },
+    "warranty": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "popularity": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    }
+  }
+}

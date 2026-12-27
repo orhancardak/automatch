@@ -1,0 +1,128 @@
+{
+  "generationId": "nissan-qashqai-j12",
+  "make": "Nissan",
+  "model": "Qashqai",
+  "generation": "J12",
+  "producedFrom": null,
+  "producedTo": null,
+  "issues": [],
+  "recalls": [
+    {
+      "id": "qashqai-j12-fuel-line",
+      "market": "AT",
+      "authority": "Nissan (ÖAMTC)",
+      "number": null,
+      "date": "2025-10",
+      "title": {
+        "tr": "Yakıt hattı aşınması",
+        "en": "Fuel line wear"
+      },
+      "risk": {
+        "tr": "Yakıt hattı motor çalışırken klipsinde oynayıp aşınabilir ve yakıt sızdırabilir.",
+        "en": "The fuel line can move in its clip while the engine runs, wear through and leak fuel."
+      },
+      "remedy": {
+        "tr": "Yakıt hattı kontrol edilir, gerekirse değiştirilir. Tarih, kaynağın güncellenme tarihidir. Kaynak motoru belirtmez. Türkiye'deki araç için yetkili servise şasi numarasıyla sorun.",
+        "en": "The fuel line is checked and replaced if needed. The date is when the source was last updated. The source does not name the engine. For a car in Türkiye, ask an authorised dealer to check the VIN."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2021-05-04",
+        "producedTo": "2024-10-17",
+        "markets": [
+          "AT"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.oeamtc.at/rueckrufaktionen/nissan-qashqai-kraftstoffleitung-wird-ersetzt-83303202",
+          "title": "Nissan Qashqai - Kraftstoffleitung wird ersetzt",
+          "publisher": "ÖAMTC",
+          "market": "AT",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2025-10-24"
+        }
+      ]
+    }
+  ],
+  "parts": [],
+  "reliability": [],
+  "coverage": {
+    "recalls": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "1 çağrı haber ve otomobil kulübü sayfalarından yazıldı. KBA, Safety Gate ve Türkiye kaydı doğrudan açılmadı, liste eksik olabilir."
+    },
+    "engine": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "transmission": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "electrics": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "battery": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "chassis": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "body": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "reliability": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "price": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Fiyat paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "consumption": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Tüketim paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "safety": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Euro NCAP sonucu paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "dimensions": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Uzunluk ve bagaj bazı paketlerde eksik, paket kaydında \"Veri yok\" görünür."
+    },
+    "ownership": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "Türkiye'den bakım ya da parça fiyatı arandı, bu nesil için açılıp doğrulanan fiyat bulunamadı. MTV ve kasko değeri araştırılmadı."
+    },
+    "warranty": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "popularity": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    }
+  }
+}

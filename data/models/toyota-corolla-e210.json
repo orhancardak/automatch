@@ -92,6 +92,32 @@
       ]
     }
   ],
+  "parts": [
+    {
+      "kind": "front_discs",
+      "grade": "aftermarket",
+      "brand": "Bosch",
+      "minTry": 6472.81,
+      "maxTry": 6472.81,
+      "per": "set",
+      "powertrains": [],
+      "engineCodes": [],
+      "note": {
+        "tr": "2 disk, 282 mm. Satıcı 2019-2025 Corolla için uyumlu diyor, motoru yazmıyor. İndirimli fiyat, işçilik hariç. Almadan önce şasi numarasıyla doğrulatın.",
+        "en": "2 discs, 282 mm. The seller lists it for the 2019-2025 Corolla and does not name the engine. Discounted price, labour not included. Check the fit by VIN before buying."
+      },
+      "sources": [
+        {
+          "url": "https://www.idefix.com/bosch-toyota-corolla-e21-on-fren-diski-2019-2025-bosch-takim-2-adet-282mm-p-17401508",
+          "title": "Toyota Corolla E21 Ön Fren Diski 2019-2025 Bosch Takım 2 Adet 282mm",
+          "publisher": "idefix",
+          "market": "TR",
+          "retrievedAt": "2026-10-20",
+          "publishedAt": null
+        }
+      ]
+    }
+  ],
   "reliability": [],
   "coverage": {
     "recalls": {
@@ -135,29 +161,29 @@
       "note": "ADAC tablosu açılamadı. Açılan TÜV 2026 haberinde Corolla için yaşa göre oran yok."
     },
     "price": {
-      "status": "blocked",
+      "status": "found",
       "checkedAt": "2026-12-27",
-      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: toyota.com.tr Corolla Katalog 2026, güncel fiyat haberleri"
+      "note": "Fiyat paket kayıtlarında (cars.json), kaynağıyla."
     },
     "consumption": {
-      "status": "blocked",
+      "status": "found",
       "checkedAt": "2026-12-27",
-      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: toyota.com.tr Corolla Katalog 2026"
+      "note": "Tüketim paket kayıtlarında (cars.json), kaynağıyla."
     },
     "safety": {
       "status": "blocked",
       "checkedAt": "2026-12-27",
-      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Euro NCAP 2019 Toyota Corolla PDF raporu"
+      "note": "Euro NCAP sonucu bazı paketlerde eksik, paket kaydında \"Veri yok\" görünür."
     },
     "dimensions": {
-      "status": "blocked",
+      "status": "found",
       "checkedAt": "2026-12-27",
-      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: toyota.com.tr Corolla Katalog 2026"
+      "note": "Uzunluk ve bagaj paket kayıtlarında (cars.json), kaynağıyla."
     },
     "ownership": {
-      "status": "blocked",
+      "status": "found",
       "checkedAt": "2026-12-27",
-      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: 2026 MTV tarifesi (Resmi Gazete metni)"
+      "note": "1 bakım ya da parça fiyatı yazıldı. MTV, kasko değeri ve lastik fiyatı araştırılmadı."
     },
     "warranty": {
       "status": "blocked",

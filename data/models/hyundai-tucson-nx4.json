@@ -129,6 +129,124 @@
           "publishedAt": "2025-07-11"
         }
       ]
+    },
+    {
+      "id": "tucson-nx4-cluster-restart",
+      "market": "DE",
+      "authority": "KBA",
+      "number": null,
+      "date": "2026-07",
+      "title": {
+        "tr": "Gösterge paneli kararabilir",
+        "en": "Instrument cluster can go black"
+      },
+      "risk": {
+        "tr": "Gösterge paneli sürüş sırasında yeniden başlayabilir. Bu sırada uyarılar görünmez.",
+        "en": "The instrument cluster can restart while driving. Warnings are not shown during that time."
+      },
+      "remedy": {
+        "tr": "Yazılım güncellemesi yapılır. Kaynaktaki kodlar 61DC02 ve 61D052, hangisinin Tucson'a ait olduğu yazmıyor. Türkiye'deki araç için yetkili servise şasi numarasıyla sorun.",
+        "en": "It gets a software update. The source lists the codes 61DC02 and 61D052 without saying which one is for the Tucson. For a car in Türkiye, ask an authorised dealer to check the VIN."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2025-06-30",
+        "producedTo": "2025-11-14",
+        "markets": [
+          "DE"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.adac.de/news/auto-rueckrufe-hyundai/",
+          "title": "Rückruf Hyundai: Brandgefahr beim Inster, Softwarefehler bei diversen Modellen",
+          "publisher": "ADAC",
+          "market": "DE",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2026-07-24"
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "kind": "periodic_service",
+      "grade": "authorised_service",
+      "brand": null,
+      "minTry": 20316,
+      "maxTry": 36130,
+      "per": "service",
+      "powertrains": [
+        "petrol"
+      ],
+      "engineCodes": [],
+      "note": {
+        "tr": "1.6 T-GDI (2021~). 15.000 ile 120.000 km arasındaki bakımların en ucuzu ve en pahalısı. En pahalısı 60.000 ve 120.000 km bakımı. Tavsiye fiyatıdır, KDV dahildir, servis farklı fiyat verebilir. Tabloda 180 PS için ayrı satır yok.",
+        "en": "1.6 T-GDI (2021~). The cheapest and dearest service between 15,000 and 120,000 km. The dearest is at 60,000 and 120,000 km. It is a recommended price including VAT, and a dealer may charge differently. The table has no separate row for the 180 PS engine."
+      },
+      "sources": [
+        {
+          "url": "https://www.hyundai.com/content/dam/hyundai/downloads/tr/tr/periyodik-bakim-fiyatlari/periyodik-bakim-tablosu-eylul-2026.pdf",
+          "title": "Periyodik Bakım Tablosu Eylül 2026",
+          "publisher": "Hyundai Türkiye",
+          "market": "TR",
+          "retrievedAt": "2026-12-26",
+          "publishedAt": null
+        }
+      ]
+    },
+    {
+      "kind": "periodic_service",
+      "grade": "authorised_service",
+      "brand": null,
+      "minTry": 20339,
+      "maxTry": 36153,
+      "per": "service",
+      "powertrains": [
+        "hybrid"
+      ],
+      "engineCodes": [],
+      "note": {
+        "tr": "1.6 T-GDI Hybrid (2022~). 15.000 ile 120.000 km arasındaki bakımların en ucuzu ve en pahalısı. En pahalısı 60.000 ve 120.000 km bakımı. Tavsiye fiyatıdır, KDV dahildir, servis farklı fiyat verebilir.",
+        "en": "1.6 T-GDI Hybrid (2022~). The cheapest and dearest service between 15,000 and 120,000 km. The dearest is at 60,000 and 120,000 km. It is a recommended price including VAT, and a dealer may charge differently."
+      },
+      "sources": [
+        {
+          "url": "https://www.hyundai.com/content/dam/hyundai/downloads/tr/tr/periyodik-bakim-fiyatlari/periyodik-bakim-tablosu-eylul-2026.pdf",
+          "title": "Periyodik Bakım Tablosu Eylül 2026",
+          "publisher": "Hyundai Türkiye",
+          "market": "TR",
+          "retrievedAt": "2026-12-26",
+          "publishedAt": null
+        }
+      ]
+    },
+    {
+      "kind": "periodic_service",
+      "grade": "authorised_service",
+      "brand": null,
+      "minTry": 19746,
+      "maxTry": 38465,
+      "per": "service",
+      "powertrains": [
+        "diesel"
+      ],
+      "engineCodes": [],
+      "note": {
+        "tr": "1.6 CRDi (2021~). 15.000 ile 120.000 km arasındaki bakımların en ucuzu ve en pahalısı. En pahalısı 60.000 ve 120.000 km bakımı. Tavsiye fiyatıdır, KDV dahildir, servis farklı fiyat verebilir.",
+        "en": "1.6 CRDi (2021~). The cheapest and dearest service between 15,000 and 120,000 km. The dearest is at 60,000 and 120,000 km. It is a recommended price including VAT, and a dealer may charge differently."
+      },
+      "sources": [
+        {
+          "url": "https://www.hyundai.com/content/dam/hyundai/downloads/tr/tr/periyodik-bakim-fiyatlari/periyodik-bakim-tablosu-eylul-2026.pdf",
+          "title": "Periyodik Bakım Tablosu Eylül 2026",
+          "publisher": "Hyundai Türkiye",
+          "market": "TR",
+          "retrievedAt": "2026-12-26",
+          "publishedAt": null
+        }
+      ]
     }
   ],
   "reliability": [
@@ -160,7 +278,7 @@
     "recalls": {
       "status": "found",
       "checkedAt": "2026-12-27",
-      "note": "Üç çağrı yazıldı. Perde hava yastığı, immobilizer ve gösterge çağrıları leads içinde. KBA, Safety Gate ve Türkiye kaydı doğrudan açılmadı."
+      "note": "Dört çağrı yazıldı. Perde hava yastığı ve immobilizer çağrıları leads içinde. KBA, Safety Gate ve Türkiye kaydı doğrudan açılmadı."
     },
     "engine": {
       "status": "searched_none",
@@ -198,29 +316,29 @@
       "note": "TÜV 2026, 2-3 yaş yazıldı. 4-5 yaş TL ile karışabileceği için yazılmadı. ADAC tablosu açılamadı."
     },
     "price": {
-      "status": "blocked",
+      "status": "found",
       "checkedAt": "2026-12-27",
-      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: hyundai.com/tr Tucson 2026 teklif sayfası"
+      "note": "Fiyat paket kayıtlarında (cars.json), kaynağıyla."
     },
     "consumption": {
-      "status": "blocked",
+      "status": "found",
       "checkedAt": "2026-12-27",
-      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Hyundai Tucson dijital broşürü"
+      "note": "Tüketim paket kayıtlarında (cars.json), kaynağıyla."
     },
     "safety": {
-      "status": "blocked",
+      "status": "found",
       "checkedAt": "2026-12-27",
-      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Euro NCAP 2021 Hyundai Tucson PDF raporu"
+      "note": "Euro NCAP sonucu paket kayıtlarında (cars.json), kaynağıyla."
     },
     "dimensions": {
       "status": "blocked",
       "checkedAt": "2026-12-27",
-      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Hyundai Tucson dijital broşürü"
+      "note": "Uzunluk ve bagaj bazı paketlerde eksik, paket kaydında \"Veri yok\" görünür."
     },
     "ownership": {
-      "status": "blocked",
+      "status": "found",
       "checkedAt": "2026-12-27",
-      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Hyundai Periyodik Bakım Tablosu Mart 2026, 2026 MTV tarifesi"
+      "note": "3 bakım ya da parça fiyatı yazıldı. MTV, kasko değeri ve lastik fiyatı araştırılmadı."
     },
     "warranty": {
       "status": "blocked",

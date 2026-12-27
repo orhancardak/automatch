@@ -1,0 +1,19 @@
+[
+  {
+    "title": "48 V marş jeneratörü, 1.2 hafif hibrit",
+    "why": "ADAC marka adlarını ve 2023-2026 model yılını veriyor, model listesi ve üretim aralığı yok. Yalnızca Peugeot 2008 için ayrı kayıt var. Opel, Citroën, Fiat ve diğer Peugeot modelleri için yazılamadı.",
+    "needs": "Model listesi ve üretim aralığı",
+    "urls": [
+      "https://www.adac.de/news/auto-rueckruf-stellantis-benziner/"
+    ]
+  },
+  {
+    "title": "1.5 BlueHDi partikül filtresi ve kısa mesafe",
+    "why": "Açılan 208 el kitabı sayfası tıkanma uyarısını ve en az 60 km/sa ile sürüşü anlatıyor, kısa mesafeyi neden olarak yazmıyor. AA sayfasının metni açılmadı.",
+    "needs": "Aynı motor için kısa mesafeyi neden gösteren iki bağımsız kaynak ya da 308, 2008 el kitabı",
+    "urls": [
+      "https://www.manualslib.com/manual/3095038/Peugeot-E-208.html?page=159",
+      "https://www.theaa.com/driving-advice/fuels-environment/diesel-particulate-filters"
+    ]
+  }
+]
