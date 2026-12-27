@@ -80,3 +80,12 @@ Sorun: Şehir içi ve şehir dışı tüketimi ayrı bilinen araç yok (WLTP kar
 - c) WLTP hız bölümlerinin (düşük, orta, yüksek, çok yüksek) tüketimi toplanıp kullanılsın.
 
 Öneri: c, veri gelene kadar a. Etkisi: `veri` işi, SPEC 3'e yeni alan.
+
+### 2026-12-27, bağımsız denetim
+
+**A8. Geçerliliği doğrulanmamış geri çağırma ve sorunlar sonuç kartında görünsün mü?**
+Sorun: Katalogda üretim tarihi ve motor kodu olmadığı için hiçbir kayıt araca kesin bağlanamıyor. Kayıtlar yalnızca araç sayfasında "doğrulanmadı" diye görünüyor, sonuç kartında uyarı çıkmıyor.
+- a) Olduğu gibi kalsın. Sonuç sayfasındaki metin artık bunu söylüyor.
+- b) Kartta "Bu modelin geri çağırma kaydı var, şasi numarasıyla sor" satırı çıksın. Puan değişmez, SPEC 4 güncellenir.
+
+Öneri: b. Etkisi: `motor` ve `frontend` için küçük iş.

@@ -17,7 +17,7 @@
     "showCars": "Arabaları göster",
     "more": "{n} tane daha göster",
     "emptyCatalog": "Katalogda henüz araba yok. Veriler eklenince burada görünecek.",
-    "reliabilityNote": "Sorunsuz bir araba istediğini yazdın. Dayanıklılık puanı değiştirmez, çünkü elimizdeki kayıtlar her modeli aynı ölçüde kapsamıyor. Bunun yerine bilinen sorunları ve geri çağırmaları her araçta öne aldık.",
+    "reliabilityNote": "Sorunsuz bir araba istediğini yazdın. Dayanıklılık puanı değiştirmez, çünkü elimizdeki kayıtlar her modeli aynı ölçüde kapsamıyor. Bulduğumuz sorunlar, geri çağırmalar ve henüz bakamadıklarımız her aracın kendi sayfasında yazıyor. Kartta uyarı görmemen aracın sorunsuz olduğu anlamına gelmez.",
     "newTab": "yeni sekmede açılır",
     "range": "{v} menzil (WLTP)"
   },
@@ -653,7 +653,7 @@
     "warnText": "Uyarılar puanı değiştirmez. Yılda {km} km altında ve {city} üstü şehir içi kullanımda dizel için, şarjın yokken elektrikli ve plug-in için, pakete uyan bilinen sorun ve geri çağırma için, {days} günden eski fiyat için uyarı çıkar.",
     "reliability": "Dayanıklılık ve konfor puana katılmaz. Eldeki kaynaklar farklı şeyleri ölçer ve her modeli kapsamaz.",
     "dataTitle": "Veri nereden gelir",
-    "dataText": "Fiyat ve teknik değerler üreticilerin Türkiye sayfalarından ve resmi kaynaklardan alınır. Her değerin kaynağı ve tarihi araç sayfasındadır. Bulamadığımız değeri tahmin etmeyiz, “Veri yok” yazarız.",
+    "dataText": "Fiyat ve teknik değerler üreticilerin Türkiye sayfalarından, resmi kaynaklardan ve otomobil haberi yayımlayan sitelerden alınır. Fiyatların bir kısmı haber sitelerindeki listelerden geldiği için almadan önce bayiden doğrula. Her değerin kaynağı ve tarihi araç sayfasındadır. Bulamadığımız değeri tahmin etmeyiz, “Veri yok” yazarız.",
     "dataCount": "Katalogda {cars} araç, sorun ve geri çağırma dosyası olan {models} model var.",
     "dataDate": "En yeni fiyatın tarihi: {date}.",
     "aiTitle": "Yapay zeka ne yapar",

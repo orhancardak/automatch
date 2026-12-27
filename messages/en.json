@@ -17,7 +17,7 @@
     "showCars": "Show the cars",
     "more": "Show {n} more",
     "emptyCatalog": "There are no cars in the catalogue yet. They will appear here once the data is added.",
-    "reliabilityNote": "You asked for a trouble-free car. Reliability does not change the score, because the records we have do not cover every model equally. Instead, known issues and recalls come first on every car.",
+    "reliabilityNote": "You asked for a trouble-free car. Reliability does not change the score, because the records we have do not cover every model equally. The issues and recalls we found, and what we have not checked yet, are on each car's own page. No warning on a card does not mean the car is trouble-free.",
     "newTab": "opens in a new tab",
     "range": "{v} range (WLTP)"
   },
@@ -653,7 +653,7 @@
     "warnText": "Warnings do not change the score. They appear for diesels driven under {km} km a year and more than {city} in the city, for electric and plug-in cars when you cannot charge, for known issues and recalls that match the version, and for prices older than {days} days.",
     "reliability": "Reliability and comfort are not part of the score. The available sources measure different things and do not cover every model.",
     "dataTitle": "Where the data comes from",
-    "dataText": "Prices and figures come from manufacturers' pages for Turkey and official sources. Each value's source and date are on the car's page. If we cannot find a value we do not estimate it, we write “No data”.",
+    "dataText": "Prices and figures come from manufacturers' pages for Turkey, official sources and car news sites. Some prices come from lists on news sites, so check with a dealer before you buy. Each value's source and date are on the car's page. If we cannot find a value we do not estimate it, we write “No data”.",
     "dataCount": "The catalogue has {cars, plural, one {# car} other {# cars}}, and {models, plural, one {# model has} other {# models have}} an issue and recall file.",
     "dataDate": "The newest price is from {date}.",
     "aiTitle": "What AI does",
