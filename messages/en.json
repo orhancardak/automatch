@@ -1,1 +1,648 @@
-{}
+{
+  "common": {
+    "siteName": "AutoMatch",
+    "loading": "Loading...",
+    "any": "Any",
+    "yes": "Yes",
+    "no": "No",
+    "done": "Done",
+    "noData": "No data",
+    "score": "Score",
+    "price": "Price",
+    "details": "Details",
+    "priceUnknown": "Price not known",
+    "campaign": "Campaign price",
+    "campaignFrom": "Campaign price, list price {v}",
+    "priceDate": "As of {date}",
+    "showCars": "Show the cars",
+    "more": "Show {n} more",
+    "emptyCatalog": "There are no cars in the catalogue yet. They will appear here once the data is added.",
+    "reliabilityNote": "You asked for a trouble-free car. Reliability does not change the score, because the records we have do not cover every model equally. Instead, known issues and recalls come first on every car.",
+    "newTab": "opens in a new tab"
+  },
+  "nav": {
+    "label": "Main menu",
+    "menu": "Menu",
+    "skip": "Skip to content",
+    "results": "Results",
+    "cars": "Cars",
+    "compare": "Compare",
+    "scenario": "Scenario",
+    "method": "Method",
+    "privacy": "Privacy",
+    "selected": "selected",
+    "otherLanguage": "Bu sayfayı Türkçe aç",
+    "footer": "Prices change. Ask an authorised dealer for the current price before you decide."
+  },
+  "fuel": {
+    "petrol": "Petrol",
+    "diesel": "Diesel",
+    "lpg": "LPG",
+    "hybrid": "Hybrid",
+    "phev": "Plug-in hybrid",
+    "bev": "Electric",
+    "mildHybrid": "Petrol (mild hybrid)"
+  },
+  "gear": {
+    "automatic": "Automatic",
+    "manual": "Manual"
+  },
+  "body": {
+    "hatchback": "Hatchback",
+    "sedan": "Saloon",
+    "suv": "SUV",
+    "wagon": "Estate",
+    "mpv": "MPV"
+  },
+  "criterion": {
+    "price": "Price",
+    "runningCost": "Fuel cost",
+    "safety": "Safety",
+    "space": "Boot space",
+    "performance": "Acceleration",
+    "emissions": "Tailpipe CO2"
+  },
+  "unit": {
+    "currency": "TRY",
+    "km": "{v} km",
+    "perYearValue": "{v} / year",
+    "outOf100": "{v} / 100",
+    "litres": "{v} litres",
+    "seconds": "{v} s",
+    "gramsPerKm": "{v} g/km",
+    "fuelPer100": "{v} L/100 km",
+    "electricPer100": "{v} kWh/100 km",
+    "metres": "{v} m",
+    "hp": "{v} hp",
+    "kwh": "{v} kWh",
+    "kw": "{v} kW"
+  },
+  "fact": {
+    "price": {
+      "high": "{value}, {share} of your budget. Fits comfortably.",
+      "mid": "{value}, {share} of your budget.",
+      "low": "{value}, {share} of your budget. Close to the limit."
+    },
+    "runningCost": {
+      "high": "Low for your budget: {value}.",
+      "mid": "Moderate for your budget: {value}.",
+      "low": "High for your budget: {value}."
+    },
+    "safety": {
+      "high": "Good Euro NCAP average: {value} ({year} test).",
+      "mid": "Middling Euro NCAP average: {value} ({year} test).",
+      "low": "Low Euro NCAP average: {value} ({year} test)."
+    },
+    "space": {
+      "high": "Large boot: {value}.",
+      "mid": "Medium boot: {value}.",
+      "low": "Small boot: {value}."
+    },
+    "performance": {
+      "high": "Quick: 0 to 100 km/h in {value}.",
+      "mid": "Average pace: 0 to 100 km/h in {value}.",
+      "low": "Slow: 0 to 100 km/h in {value}."
+    },
+    "emissions": {
+      "zero": "No CO2 from the tailpipe.",
+      "high": "Low: {value}.",
+      "mid": "Moderate: {value}.",
+      "low": "High: {value}."
+    }
+  },
+  "cost": {
+    "label": "Fuel and electricity per year",
+    "only": "The yearly amount is fuel and electricity only. Tax, insurance and maintenance are not included.",
+    "factoryShort": "Factory figure",
+    "unknown": "The yearly amount cannot be worked out because consumption data is missing.",
+    "used": "Consumption used: {v}.",
+    "factory": "This is the factory figure. Real use can be higher.",
+    "factor": "The factory figure was multiplied by {v} for real use.",
+    "noCityShare": "The city share does not change this car's figure, because separate city and highway consumption is not available.",
+    "phev": "{v} of the distance counted as electric.",
+    "electricity": "Average charging price {v} per kWh."
+  },
+  "breakdown": {
+    "title": "How the score adds up",
+    "criterion": "Criterion",
+    "score": "Sub-score",
+    "weight": "Weight",
+    "points": "Points",
+    "total": "Total",
+    "missing": "Left out of the score because there is no data: {list}."
+  },
+  "field": {
+    "budget": "What is the most you would pay?",
+    "budgetPlaceholder": "2,000,000 or 2 million",
+    "budgetError": "We could not read this amount. Enter TRY 100,000 or more, for example 2,000,000.",
+    "budgetRequired": "Enter your budget to continue.",
+    "km": "How many km do you drive a year?",
+    "kmShort": "Yearly km",
+    "kmManual": "Or type your own",
+    "kmError": "Enter a number between {min} and {max}.",
+    "priceError": "Enter a price between 0.1 and 1,000.",
+    "city": "Where do you drive most?",
+    "cityMostly": "Mostly city",
+    "cityHalf": "Half and half",
+    "highwayMostly": "Mostly highway",
+    "cityShare": "City share",
+    "people": "How many people usually ride?",
+    "peopleHint": "Cars with fewer seats than this are left out.",
+    "fuel": "Fuel",
+    "fuelHint": "You can pick more than one.",
+    "body": "Body type",
+    "gear": "Gearbox",
+    "charge": "Can you charge at home or at work?",
+    "chargeHint": "Charging at home costs less than at public stations, so this changes the yearly cost.",
+    "weights": "How much does each one matter?",
+    "weightsHint": "0 is not important, 5 is very important.",
+    "weight0": "0, not important",
+    "weight5": "5, very important"
+  },
+  "tag": {
+    "name": {
+      "budgetTry": "Budget",
+      "kmPerYear": "Yearly km",
+      "cityShare": "Driving",
+      "people": "People",
+      "powertrains": "Fuel",
+      "transmissions": "Gearbox",
+      "bodyTypes": "Body type",
+      "canCharge": "Charging",
+      "weights": "Priorities",
+      "prices": "Energy prices"
+    },
+    "default": "default",
+    "noBudget": "not given",
+    "budget": "up to {v}",
+    "city": "{city} city",
+    "people": "{n, plural, one {# person} other {# people}}",
+    "chargeYes": "at home or work",
+    "chargeNo": "not at home or work",
+    "homeShare": "{v} at home",
+    "phevShare": "plug-in {v} electric",
+    "weightsEqual": "all equal",
+    "weightsRest": "the rest {n}",
+    "pricesOwn": "your own",
+    "pricesReset": "Go back to the sourced prices"
+  },
+  "reason": {
+    "OVER_BUDGET": "Over budget: costs {actual}, your limit is {limit}.",
+    "PRICE_UNKNOWN": "The price is not known, so we cannot say if it fits your budget.",
+    "NOT_ENOUGH_SEATS": "Not enough seats: it has {actual}, you need {limit}.",
+    "FUEL_NOT_WANTED": "Fuel is {actual}. You chose: {wanted}.",
+    "TRANSMISSION_NOT_WANTED": "Gearbox is {actual}. You chose: {wanted}.",
+    "BODY_NOT_WANTED": "Body type is {actual}. You chose: {wanted}.",
+    "NOT_ENOUGH_DATA": "Not enough data to score it: we have data for {actual} of your priorities and need at least {limit}. Missing: {missing}."
+  },
+  "relax": {
+    "title": "If you relax one condition",
+    "OVER_BUDGET": "Raise the budget to {v}",
+    "NOT_ENOUGH_SEATS": "Lower the number of people to {v}",
+    "FUEL_NOT_WANTED": "Allow any fuel",
+    "TRANSMISSION_NOT_WANTED": "Allow any gearbox",
+    "BODY_NOT_WANTED": "Allow any body type",
+    "NOT_ENOUGH_DATA": "Allow cars with missing data",
+    "gain": "{n, plural, one {# more car} other {# more cars}}"
+  },
+  "warning": {
+    "title": "Worth knowing",
+    "DIESEL_SHORT_TRIPS": "{km} km a year with {city} in the city means short trips. A diesel's particulate filter can clog.",
+    "BEV_NO_CHARGER": "You cannot charge at home or at work, so you would depend on public stations.",
+    "PHEV_NO_CHARGER": "You cannot charge at home or at work. Without charging, a plug-in hybrid loses its fuel advantage.",
+    "KNOWN_ISSUE": "Known issue: {title}. Severity: {severity}.",
+    "RECALL": "Recall: {title}.",
+    "OLD_PRICE": "The price is from {date}, {days} days ago. Ask a dealer for the current one.",
+    "more": "{n, plural, one {# more note} other {# more notes}}, see details",
+    "details": "See the details"
+  },
+  "needBudget": {
+    "title": "Start with your budget",
+    "text": "Scores are worked out against your budget, so we do not guess it for you. Everything else has a default.",
+    "quiz": "Answer the questions instead"
+  },
+  "home": {
+    "title": "Find the car that fits you",
+    "lead": "Tell us your budget and how you drive. We score and rank the cars, and show you why.",
+    "label": "What kind of car are you looking for?",
+    "placeholder": "For example: automatic family car under 2.2 million, 20k km a year",
+    "empty": "Write a few words first, or answer the questions instead.",
+    "textNote": "You can write in Turkish or English. Your text is never put in the page address.",
+    "submit": "Read my text",
+    "reading": "Reading...",
+    "understood": "What we understood",
+    "nothing": "We could not find a preference in that",
+    "byRules": "Your text was read with fixed rules.",
+    "byAi": "Your text was read by AI together with fixed rules. AI does not score the cars.",
+    "nothingHint": "Add something like a budget, a fuel, a gearbox or your yearly km. You can also set things by hand below.",
+    "unknown": "We did not understand:",
+    "conflict": {
+      "budgetTry": "We read two different budgets. Which one is right?",
+      "kmPerYear": "We read two different yearly distances. Which one is right?",
+      "people": "We read two different numbers of people. Which one is right?"
+    },
+    "budgetAsk": "We did not see a budget in your text.",
+    "editHint": "Tap anything that is wrong to fix it. Defaults apply to whatever you did not mention.",
+    "otherWays": "Other ways to start",
+    "quiz": "Answer questions",
+    "quizText": "At most 7 short steps, most can be skipped",
+    "catalog": "Browse all cars",
+    "catalogText": "{n, plural, one {# car} other {# cars}} in the catalogue",
+    "howTitle": "How it works",
+    "how": {
+      "score": {
+        "title": "The score is a formula",
+        "text": "Price, fuel, safety, boot, acceleration and tailpipe emissions. You set the weights."
+      },
+      "reasons": {
+        "title": "You see what was left out",
+        "text": "If a car is missing from the list, we show which condition it failed, with the value and the limit."
+      },
+      "sources": {
+        "title": "Every value has a source",
+        "text": "Open any price or figure to see where it came from and when."
+      }
+    }
+  },
+  "quiz": {
+    "title": "A few short questions",
+    "lead": "Only the budget is required. Skip what you are unsure about: we use a default and show it with the results.",
+    "progress": "Step {n} of {total}",
+    "next": "Next",
+    "back": "Back",
+    "skip": "Skip",
+    "restart": "Start over",
+    "preferText": "Would you rather describe it in words?",
+    "preferTextLink": "Go to the text box",
+    "priceRange": "Prices in the catalogue run from {min} to {max}.",
+    "budget": {
+      "title": "What is your budget?",
+      "hint": "Cars above this are left out."
+    },
+    "km": {
+      "title": "How many km do you drive a year?",
+      "hint": "The more you drive, the more low consumption counts. If you skip, we use 15,000 km."
+    },
+    "city": {
+      "title": "Where do you drive most?",
+      "hint": "If you skip, we count half city, half highway."
+    },
+    "people": {
+      "title": "How many people usually ride?",
+      "hint": "Including you. If you skip, we use 4."
+    },
+    "musts": {
+      "title": "Any must-haves?",
+      "hint": "Anything you do not pick is left out. Skip if you do not mind."
+    },
+    "charge": {
+      "title": "Can you charge at home or at work?",
+      "hint": "This is for electric cars and plug-in hybrids. If you skip, we assume you cannot."
+    },
+    "weights": {
+      "title": "How much does each one matter?",
+      "hint": "These weights decide the score. If you skip, they all count the same."
+    }
+  },
+  "results": {
+    "title": "Cars that fit you",
+    "lead": "Scores are based on the preferences below.",
+    "yours": "Your preferences",
+    "yoursHint": "Tap any of them to change it.",
+    "tune": "Change km and priorities",
+    "undo": "Back to where you started",
+    "count": "{n, plural, one {# car fits} other {# cars fit}}",
+    "top": "{car} comes first with {score} points.",
+    "topNow": "Order updated. {car} now comes first with {score} points.",
+    "rank": "No. {n}",
+    "missing": "Missing data",
+    "strongest": "What adds most to the score",
+    "weakest": "Relative weak point",
+    "byWeight": "It adds a lot only because you gave it a high priority.",
+    "otherPackages": "{n, plural, one {# more version} other {# more versions}} of this model in the list",
+    "noneRelax": "No car meets all your conditions. You could change one of these:",
+    "noneStuck": "No car meets all your conditions, and changing one is not enough. Relax a few of the preferences above.",
+    "toScenario": "What if fuel prices change? Try a scenario",
+    "outTitle": "Left out: {n, plural, one {# car} other {# cars}}",
+    "outHint": "Cars that failed a single condition come first."
+  },
+  "move": {
+    "up": "up {n, plural, one {# place} other {# places}}",
+    "down": "down {n, plural, one {# place} other {# places}}",
+    "same": "Same place",
+    "entered": "New in the list",
+    "driver": "Biggest change: {criterion}"
+  },
+  "compareTool": {
+    "add": "Add to compare",
+    "inside": "In compare",
+    "full": "You can compare up to {n} cars. Remove one to add another.",
+    "bar": "Picked for comparison",
+    "count": "{n, plural, one {# car} other {# cars}} picked",
+    "remove": "Remove",
+    "clear": "Clear",
+    "go": "Compare",
+    "oneMore": "Pick one more car to compare."
+  },
+  "catalog": {
+    "title": "All cars",
+    "lead": "Open a car to see all its figures and where they come from.",
+    "search": "Search",
+    "searchPlaceholder": "Make, model or version",
+    "sort": "Sort by",
+    "sortBy": {
+      "priceAsc": "Price, low to high",
+      "priceDesc": "Price, high to low",
+      "consumption": "Consumption, low to high",
+      "boot": "Boot, large to small",
+      "safety": "Safety, high to low"
+    },
+    "filters": "Filters",
+    "filtersOn": "Filters ({n} on)",
+    "min": "Minimum",
+    "max": "Maximum",
+    "seatsMin": "At least {n}",
+    "make": "Make",
+    "allMakes": "All makes",
+    "clear": "Clear filters",
+    "count": "{n, plural, one {# car} other {# cars}}",
+    "none": "No car matches all of these filters.",
+    "noPriceHidden": "{n, plural, one {# car with no known price is} other {# cars with no known price are}} hidden by the price filter.",
+    "consumptionNote": "Electric cars are measured in kWh, so they come first in their own order. Plug-in hybrids use the figure with an empty battery.",
+    "boot": "boot {v} litres",
+    "seats": "{n} seats",
+    "ncap": "Euro NCAP {v} / 100"
+  },
+  "spec": {
+    "powertrain": "Fuel",
+    "transmission": "Gearbox",
+    "bodyType": "Body type",
+    "seats": "Seats",
+    "bootLitres": "Boot",
+    "lengthMm": "Length",
+    "powerHp": "Power",
+    "accel0100": "0 to 100 km/h",
+    "engineCode": "Engine code",
+    "transmissionCode": "Gearbox code",
+    "listPriceTry": "List price",
+    "fuelCombined": "Fuel use, combined (WLTP)",
+    "fuelCity": "Fuel use, city",
+    "fuelHighway": "Fuel use, highway",
+    "chargeSustaining": "Fuel use, empty battery",
+    "electricCombined": "Electricity use (WLTP)",
+    "electricRangeKm": "Electric range (WLTP)",
+    "batteryKwh": "Battery",
+    "dcChargeKw": "Fast charging power",
+    "co2": "Tailpipe CO2",
+    "ncap": "Euro NCAP average",
+    "ncapYear": "{stars, plural, one {# star} other {# stars}}, {year} test",
+    "ncapParts": "Adult {adult}%, child {child}%, pedestrians and cyclists {vulnerable}%, driver assistance {assist}%"
+  },
+  "source": {
+    "open": "Source",
+    "title": "Sources",
+    "market": "market: {v}",
+    "retrieved": "retrieved {date}",
+    "published": "published {date}"
+  },
+  "detail": {
+    "back": "All cars",
+    "forYou": "For you",
+    "noBudget": "Tell us your budget to see this car's score and yearly fuel cost for you.",
+    "toQuiz": "Answer the questions",
+    "toResults": "Back to the results",
+    "eliminated": "Left out by your preferences:",
+    "specs": "Figures",
+    "specsNote": "Open Source next to a value to see where it came from.",
+    "groupPrice": "Price",
+    "groupUse": "Consumption and range",
+    "groupBody": "Body and space",
+    "groupEngine": "Engine and gearbox",
+    "groupSafety": "Safety",
+    "phevNote": "Measured with a full battery, so we do not use it in the cost.",
+    "noRecords": "We found no verified records. That does not mean there are no problems.",
+    "lastScan": "Last checked: {date}",
+    "neverScanned": "Records for this model have not been checked yet.",
+    "fixedIssues": "Problems fixed in production ({n})",
+    "inspection": "Inspection and breakdown statistics",
+    "inspectionNote": "Each report measures something different. They do not change the score.",
+    "report": {
+      "TUV": "TÜV Report",
+      "ADAC": "ADAC breakdown statistics",
+      "MOT": "UK MOT tests"
+    }
+  },
+  "applies": {
+    "engine": "Engine code: {v}.",
+    "transmission": "Gearbox code: {v}.",
+    "between": "Built from {from} to {to}.",
+    "from": "Built from {from} onwards.",
+    "to": "Built up to {to}.",
+    "noDates": "Production dates not known.",
+    "markets": "Market: {v}.",
+    "unverified": "Not confirmed whether this applies to this version."
+  },
+  "issue": {
+    "title": "Known issues",
+    "severityLabel": "Severity",
+    "evidenceLabel": "Evidence",
+    "statusLabel": "Status",
+    "frequency": "How often",
+    "remedy": "Remedy",
+    "buyerCheck": "Check before buying",
+    "repairCost": "Repair cost",
+    "severity": {
+      "safety": "affects safety",
+      "strands": "can leave you stranded",
+      "costly": "expensive to repair",
+      "annoying": "a nuisance, not a danger"
+    },
+    "evidence": {
+      "official": "Official or manufacturer record",
+      "statistical": "Statistics",
+      "expert": "Expert review"
+    },
+    "status": {
+      "open": "No permanent fix published",
+      "fixedFrom": "Fixed in cars built from {date}",
+      "fixed": "Fixed in newer cars",
+      "recall_remedy": "Being fixed through a recall",
+      "unknown": "Not known whether it has been fixed"
+    }
+  },
+  "recall": {
+    "title": "Recalls",
+    "authority": "Record",
+    "risk": "Risk",
+    "vin": "The chassis number (VIN) is the surest way to tell if a car is part of a recall. Check it on the brand's Turkish website or at an authorised service."
+  },
+  "compare": {
+    "title": "Compare side by side",
+    "lead": "Pick two or three cars. Scores come from the same calculation as the results.",
+    "cars": "Cars ({n} of {max})",
+    "pick": "Add a car",
+    "choose": "Choose a car",
+    "add": "Add",
+    "with": "Preferences used",
+    "withHint": "Change them and the scores and yearly fuel cost change too.",
+    "budgetHint": "We need your budget for the score. The other rows work without it.",
+    "needTwo": "Pick two cars above to start.",
+    "needOne": "Pick one more car.",
+    "legend": "“Better” appears only when every car has data and the values differ.",
+    "better": "Better",
+    "caption": "Comparison of the selected cars",
+    "feature": "Feature",
+    "eliminated": "Left out",
+    "notApplicable": "Does not apply",
+    "how": "How this was worked out",
+    "unscored": "No score",
+    "records": "{n, plural, one {# record} other {# records}}",
+    "noRecords": "No verified records",
+    "notScanned": "Not checked yet",
+    "issuesNote": "Popular models have more records written about them. The number of records alone does not make a car better or worse.",
+    "sectionScore": "Score",
+    "sectionMoney": "Money",
+    "sectionUse": "Consumption",
+    "sectionCar": "The car",
+    "sectionSafety": "Safety and records"
+  },
+  "price": {
+    "petrolTry": "Petrol, per litre",
+    "dieselTry": "Diesel, per litre",
+    "lpgTry": "LPG, per litre",
+    "homeElectricityTry": "Home charging, per kWh",
+    "publicElectricityTry": "Public charging, per kWh"
+  },
+  "scenario": {
+    "title": "What if things change",
+    "lead": "Change your km, fuel prices or priorities. The old and new order appear side by side.",
+    "assumptions": "Assumptions",
+    "prices": "Energy prices",
+    "pricesHint": "Clear a box to go back to the sourced price.",
+    "pricesSource": "Where the prices come from",
+    "homeShare": "Share charged at home or work",
+    "homeShareOff": "This needs charging at home or at work.",
+    "phevShare": "Plug-in hybrid: share driven electrically",
+    "weights": "Priorities",
+    "order": "Old and new order",
+    "unchanged": "You have not changed anything yet, so both orders are the same.",
+    "sameTop": "The first place stays with {car}.",
+    "newTop": "{car} now comes first. Before: {before}.",
+    "none": "No car fits your preferences. Relax a condition on the results page first.",
+    "nobody": "none",
+    "reset": "Reset",
+    "toResults": "Show in results",
+    "bestPackage": "Showing the top version of each model.",
+    "everyPackage": "Showing every version.",
+    "showEvery": "Show every version",
+    "showBest": "Show one per model",
+    "car": "Car",
+    "before": "Before",
+    "after": "Now",
+    "points": "{v} points",
+    "notListed": "Not listed",
+    "diff": "{v} change"
+  },
+  "notFound": {
+    "title": "We could not find this page",
+    "text": "The address may be mistyped, or the page may have been removed.",
+    "home": "Go to the home page",
+    "cars": "Browse all cars"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "text": "The page failed to load. Try again: your choices are still in the address.",
+    "retry": "Try again",
+    "home": "Go to the home page"
+  },
+  "method": {
+    "title": "How the score works",
+    "lead": "Each car gets a sub-score from 0 to 100 on six criteria. The total is their average, using the weights you set.",
+    "scoreTitle": "Sub-scores",
+    "scoreText": "The limits are fixed. Adding or removing a car does not change the score of the others.",
+    "criterion": {
+      "price": "{full} of your budget or less scores 100, the whole budget scores {atBudget}. In between it is proportional.",
+      "runningCost": "{years} years of fuel and electricity are compared with your budget. At {half} of the budget it scores 50, and it nears 100 as the share falls.",
+      "safety": "The average of the four Euro NCAP percentages: adult, child, pedestrians and cyclists, driver assistance. Tests from different years are not identical.",
+      "space": "A boot of {bootZero} litres or less scores 0, {bootFull} litres or more scores 100.",
+      "performance": "0 to 100 km/h in {slow} seconds or more scores 0, {fast} seconds or less scores 100.",
+      "emissions": "Only CO2 from the tailpipe is measured. {grams} g/km or more scores 0, none scores 100. Production and power stations are not included."
+    },
+    "missing": "A criterion without data is left out of the total, and the car is marked “Missing data”.",
+    "ties": "If scores are equal, the lower yearly fuel cost comes first, then the lower price.",
+    "outTitle": "What gets left out",
+    "outText": "Cars are left out if they are over budget, have no known price, have too few seats, or do not match the fuel, gearbox or body type you chose. Cars with data for less than {share} of your priorities are not scored either.",
+    "costTitle": "Fuel and electricity per year",
+    "costText": "Yearly km times consumption times the energy price. Tax, insurance and maintenance are not included.",
+    "costCity": "If city and highway consumption are published separately, they are mixed by your share. If not, the combined figure is used and the car says so.",
+    "costPhev": "For plug-in hybrids, part of the distance is counted as electric and the rest at the figure for an empty battery. The factory's combined litres are not used, because they are measured with a full battery. If you can charge at home or work, {home} of charging is counted there and {share} of plug-in distance as electric. You can change both in a scenario.",
+    "assumptionsTitle": "The prices we use",
+    "assumptionsText": "The calculation uses these prices. You can enter your own on the scenario page.",
+    "factorTitle": "Real-world factor",
+    "factorText": "Cars use more in real life than the factory figure. Where we have a sourced factor, we multiply by it. Where we do not, we use 1 and write “Factory figure”.",
+    "warnTitle": "Notes and warnings",
+    "warnText": "Warnings do not change the score. They appear for diesels driven under {km} km a year and more than {city} in the city, for electric and plug-in cars when you cannot charge, for known issues and recalls that match the version, and for prices older than {days} days.",
+    "reliability": "Reliability and comfort are not part of the score. The available sources measure different things and do not cover every model.",
+    "dataTitle": "Where the data comes from",
+    "dataText": "Prices and figures come from manufacturers' pages for Turkey and official sources. Each value's source and date are on the car's page. If we cannot find a value we do not estimate it, we write “No data”.",
+    "dataCount": "The catalogue has {cars, plural, one {# car} other {# cars}}, and {models, plural, one {# model has} other {# models have}} an issue and recall file.",
+    "dataDate": "The newest price is from {date}.",
+    "aiTitle": "What AI does",
+    "aiText": "When it is on, it only helps turn your text into preferences. It does not decide scores, order or what is left out. When it is off, fixed rules read your text and the site works the same."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "There are no accounts. Here is what goes where.",
+    "text": {
+      "title": "The text you type",
+      "text": "The text you type on the home page is sent to our server to be turned into preferences. We do not store it, log it or put it in the page address. If AI is on, the text is also passed to the AI provider to be read, so please do not include personal details such as a name or phone number. The result tells you what read your text."
+    },
+    "address": {
+      "title": "Your choices",
+      "text": "Your budget, km, filters, catalogue search words and picked cars are kept in the page address, so refresh and link sharing work. Anyone you send the link to can see them. As on any site, addresses may appear in the server's access records."
+    },
+    "device": {
+      "title": "Cookies and tracking",
+      "text": "There are no ads and no visitor analytics. The only cookie, NEXT_LOCALE, holds your language and is deleted when you close the browser."
+    },
+    "links": {
+      "title": "External links",
+      "text": "Source links go to other websites, which have their own rules."
+    }
+  },
+  "meta": {
+    "home": {
+      "title": "AutoMatch: find the car that fits you",
+      "description": "Describe your budget and how you drive. New cars sold in Turkey are scored, with the reasons they fit or were left out."
+    },
+    "quiz": {
+      "title": "Questionnaire",
+      "description": "See the cars that fit your budget and driving in at most 7 short steps."
+    },
+    "results": {
+      "title": "Results",
+      "description": "Cars scored on your preferences, with reasons and what was left out."
+    },
+    "cars": {
+      "title": "All cars",
+      "description": "Filter new cars sold in Turkey by price, fuel, body type and gearbox. Every value has a source."
+    },
+    "compare": {
+      "title": "Compare cars",
+      "description": "See two or three cars side by side with scores, yearly fuel cost and figures."
+    },
+    "scenario": {
+      "title": "Scenario",
+      "description": "See how the order changes with yearly km, fuel prices or priorities."
+    },
+    "method": {
+      "title": "Method",
+      "description": "The scoring formula, the fuel prices used and where the data comes from."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "description": "What information goes where."
+    },
+    "car": "Consumption, boot, safety, known issues and the source of each."
+  }
+}

@@ -1,1 +1,648 @@
-{}
+{
+  "common": {
+    "siteName": "AutoMatch",
+    "loading": "Yükleniyor...",
+    "any": "Fark etmez",
+    "yes": "Evet",
+    "no": "Hayır",
+    "done": "Tamam",
+    "noData": "Veri yok",
+    "score": "Puan",
+    "price": "Fiyat",
+    "details": "Detaylar",
+    "priceUnknown": "Fiyat bilgisi yok",
+    "campaign": "Kampanya fiyatı",
+    "campaignFrom": "Kampanya fiyatı, listede {v}",
+    "priceDate": "{date} tarihli",
+    "showCars": "Arabaları göster",
+    "more": "{n} tane daha göster",
+    "emptyCatalog": "Katalogda henüz araba yok. Veriler eklenince burada görünecek.",
+    "reliabilityNote": "Sorunsuz bir araba istediğini yazdın. Dayanıklılık puanı değiştirmez, çünkü elimizdeki kayıtlar her modeli aynı ölçüde kapsamıyor. Bunun yerine bilinen sorunları ve geri çağırmaları her araçta öne aldık.",
+    "newTab": "yeni sekmede açılır"
+  },
+  "nav": {
+    "label": "Ana menü",
+    "menu": "Menü",
+    "skip": "İçeriğe geç",
+    "results": "Öneriler",
+    "cars": "Arabalar",
+    "compare": "Karşılaştır",
+    "scenario": "Senaryo",
+    "method": "Yöntem",
+    "privacy": "Gizlilik",
+    "selected": "araç seçili",
+    "otherLanguage": "View this page in English",
+    "footer": "Fiyatlar değişir. Karar vermeden önce yetkili satıcıdan güncel fiyatı iste."
+  },
+  "fuel": {
+    "petrol": "Benzin",
+    "diesel": "Dizel",
+    "lpg": "LPG",
+    "hybrid": "Hibrit",
+    "phev": "Plug-in hibrit",
+    "bev": "Elektrik",
+    "mildHybrid": "Benzin (hafif hibrit)"
+  },
+  "gear": {
+    "automatic": "Otomatik",
+    "manual": "Manuel"
+  },
+  "body": {
+    "hatchback": "Hatchback",
+    "sedan": "Sedan",
+    "suv": "SUV",
+    "wagon": "Station wagon",
+    "mpv": "MPV"
+  },
+  "criterion": {
+    "price": "Fiyat",
+    "runningCost": "Yakıt masrafı",
+    "safety": "Güvenlik",
+    "space": "Bagaj",
+    "performance": "Hızlanma",
+    "emissions": "Egzoz CO2 salımı"
+  },
+  "unit": {
+    "currency": "TL",
+    "km": "{v} km",
+    "perYearValue": "{v} / yıl",
+    "outOf100": "{v} / 100",
+    "litres": "{v} litre",
+    "seconds": "{v} sn",
+    "gramsPerKm": "{v} g/km",
+    "fuelPer100": "{v} L/100 km",
+    "electricPer100": "{v} kWh/100 km",
+    "metres": "{v} m",
+    "hp": "{v} hp",
+    "kwh": "{v} kWh",
+    "kw": "{v} kW"
+  },
+  "fact": {
+    "price": {
+      "high": "{value}, bütçenin {share} kadarı. Rahat sığıyor.",
+      "mid": "{value}, bütçenin {share} kadarı.",
+      "low": "{value}, bütçenin {share} kadarı. Sınıra yakın."
+    },
+    "runningCost": {
+      "high": "Bütçene göre düşük: {value}.",
+      "mid": "Bütçene göre orta: {value}.",
+      "low": "Bütçene göre yüksek: {value}."
+    },
+    "safety": {
+      "high": "Euro NCAP ortalaması iyi: {value} ({year} testi).",
+      "mid": "Euro NCAP ortalaması orta: {value} ({year} testi).",
+      "low": "Euro NCAP ortalaması düşük: {value} ({year} testi)."
+    },
+    "space": {
+      "high": "Bagajı büyük: {value}.",
+      "mid": "Bagajı orta boy: {value}.",
+      "low": "Bagajı küçük: {value}."
+    },
+    "performance": {
+      "high": "Çabuk hızlanıyor: 0-100 km/sa {value}.",
+      "mid": "Hızlanması orta: 0-100 km/sa {value}.",
+      "low": "Yavaş hızlanıyor: 0-100 km/sa {value}."
+    },
+    "emissions": {
+      "zero": "Egzozundan CO2 çıkmıyor.",
+      "high": "Düşük: {value}.",
+      "mid": "Orta: {value}.",
+      "low": "Yüksek: {value}."
+    }
+  },
+  "cost": {
+    "label": "Yıllık yakıt ve elektrik",
+    "only": "Yıllık tutar yalnızca yakıt ve elektriktir. Vergi, sigorta ve bakım dahil değildir.",
+    "factoryShort": "Fabrika değeri",
+    "unknown": "Tüketim verisi eksik olduğu için yıllık tutar hesaplanamadı.",
+    "used": "Hesapta kullanılan tüketim: {v}.",
+    "factory": "Bu fabrika değeridir, gerçek kullanımda daha yüksek çıkabilir.",
+    "factor": "Gerçek kullanım için fabrika değeri {v} ile çarpıldı.",
+    "noCityShare": "Şehir içi oranı bu aracın hesabını değiştirmez, çünkü şehir içi ve şehir dışı tüketimi ayrı ayrı yok.",
+    "phev": "Yolun {v} kadarı elektrikle sayıldı.",
+    "electricity": "Ortalama şarj fiyatı kWh başına {v}."
+  },
+  "breakdown": {
+    "title": "Puan nasıl oluştu?",
+    "criterion": "Kriter",
+    "score": "Alt puan",
+    "weight": "Önem",
+    "points": "Katkı",
+    "total": "Toplam",
+    "missing": "Verisi olmadığı için puana girmeyenler: {list}."
+  },
+  "field": {
+    "budget": "En fazla ne kadar ödersin?",
+    "budgetPlaceholder": "2.000.000 ya da 2 milyon",
+    "budgetError": "Bu tutarı okuyamadık. 100.000 TL ya da üstü bir tutar yaz, örneğin 2.000.000.",
+    "budgetRequired": "Devam etmek için bütçeni yaz.",
+    "km": "Yılda kaç km yapıyorsun?",
+    "kmShort": "Yıllık km",
+    "kmManual": "Ya da kendin yaz",
+    "kmError": "{min} ile {max} arasında bir sayı yaz.",
+    "priceError": "0,1 ile 1.000 arasında bir fiyat yaz.",
+    "city": "Daha çok nerede kullanıyorsun?",
+    "cityMostly": "Çoğunlukla şehir içi",
+    "cityHalf": "Yarı yarıya",
+    "highwayMostly": "Çoğunlukla şehir dışı",
+    "cityShare": "Şehir içi oranı",
+    "people": "Genelde kaç kişi biniyor?",
+    "peopleHint": "Koltuğu bu sayıdan az olan arabalar elenir.",
+    "fuel": "Yakıt",
+    "fuelHint": "Birden fazla seçebilirsin.",
+    "body": "Gövde",
+    "gear": "Vites",
+    "charge": "Evde ya da işte şarj edebilir misin?",
+    "chargeHint": "Evde şarj, halka açık istasyondan ucuzdur. Yıllık masrafı etkiler.",
+    "weights": "Senin için ne kadar önemli?",
+    "weightsHint": "0 önemsiz, 5 çok önemli.",
+    "weight0": "0, önemsiz",
+    "weight5": "5, çok önemli"
+  },
+  "tag": {
+    "name": {
+      "budgetTry": "Bütçe",
+      "kmPerYear": "Yıllık km",
+      "cityShare": "Kullanım",
+      "people": "Kişi",
+      "powertrains": "Yakıt",
+      "transmissions": "Vites",
+      "bodyTypes": "Gövde",
+      "canCharge": "Şarj",
+      "weights": "Öncelikler",
+      "prices": "Enerji fiyatları"
+    },
+    "default": "varsayılan",
+    "noBudget": "yazılmadı",
+    "budget": "en fazla {v}",
+    "city": "{city} şehir içi",
+    "people": "{n} kişi",
+    "chargeYes": "evde ya da işte var",
+    "chargeNo": "evde ve işte yok",
+    "homeShare": "{v} evde",
+    "phevShare": "plug-in {v} elektrikle",
+    "weightsEqual": "hepsi eşit",
+    "weightsRest": "diğerleri {n}",
+    "pricesOwn": "senin yazdıkların",
+    "pricesReset": "Kaynaklı fiyatlara dön"
+  },
+  "reason": {
+    "OVER_BUDGET": "Bütçenin üstünde: fiyatı {actual}, sınırın {limit}.",
+    "PRICE_UNKNOWN": "Fiyatı bilinmiyor, bu yüzden bütçene uyup uymadığını söyleyemeyiz.",
+    "NOT_ENOUGH_SEATS": "Koltuk yetmiyor: {actual} koltuk var, sana {limit} gerekiyor.",
+    "FUEL_NOT_WANTED": "Yakıtı {actual}. Seçtiğin: {wanted}.",
+    "TRANSMISSION_NOT_WANTED": "Vitesi {actual}. Seçtiğin: {wanted}.",
+    "BODY_NOT_WANTED": "Gövdesi {actual}. Seçtiğin: {wanted}.",
+    "NOT_ENOUGH_DATA": "Puan vermeye yetecek veri yok: önceliklerinin {actual} kadarı için veri var, en az {limit} gerekiyor. Eksik: {missing}."
+  },
+  "relax": {
+    "title": "Bir koşulu gevşetirsen",
+    "OVER_BUDGET": "Bütçeyi {v} yap",
+    "NOT_ENOUGH_SEATS": "Kişi sayısını {v} yap",
+    "FUEL_NOT_WANTED": "Yakıt fark etmesin",
+    "TRANSMISSION_NOT_WANTED": "Vites fark etmesin",
+    "BODY_NOT_WANTED": "Gövde fark etmesin",
+    "NOT_ENOUGH_DATA": "Verisi eksik olanları da al",
+    "gain": "{n} araç daha"
+  },
+  "warning": {
+    "title": "Dikkat",
+    "DIESEL_SHORT_TRIPS": "Yılda {km} km ve {city} şehir içi, dizel için az ve kısa yol demek. Partikül filtresi tıkanabilir.",
+    "BEV_NO_CHARGER": "Evde ve işte şarjın yok. Hep halka açık istasyona bağlı kalırsın.",
+    "PHEV_NO_CHARGER": "Evde ve işte şarjın yok. Plug-in hibriti şarj etmeden kullanınca yakıt avantajı kaybolur.",
+    "KNOWN_ISSUE": "Bilinen sorun: {title}. Önemi: {severity}.",
+    "RECALL": "Geri çağırma: {title}.",
+    "OLD_PRICE": "Fiyat {date} tarihli, {days} gün geçmiş. Güncel fiyatı satıcıdan sor.",
+    "more": "{n} uyarı daha var, detaylara bak",
+    "details": "Sorunların ayrıntısı"
+  },
+  "needBudget": {
+    "title": "Önce bütçeni yaz",
+    "text": "Puanlar bütçene göre hesaplanır, bu yüzden senin yerine tahmin etmiyoruz. Diğer soruların varsayılanı var.",
+    "quiz": "Sorularla ilerle"
+  },
+  "home": {
+    "title": "Sana uyan arabayı bul",
+    "lead": "Bütçeni ve nasıl kullanacağını yaz. Arabaları puanlayıp sıralayalım, nedenini de gösterelim.",
+    "label": "Nasıl bir araba arıyorsun?",
+    "placeholder": "Örneğin: 2,2 milyona otomatik aile arabası, yılda 20 bin km",
+    "empty": "Önce birkaç kelime yaz ya da sorularla ilerle.",
+    "textNote": "Türkçe ya da İngilizce yazabilirsin. Yazdığın metin adres çubuğuna konmaz.",
+    "submit": "Yazdığımı oku",
+    "reading": "Okunuyor...",
+    "understood": "Anladıklarımız",
+    "nothing": "Bu metinden bir tercih çıkaramadık",
+    "byRules": "Metnin hazır kurallarla okundu.",
+    "byAi": "Metnini yapay zeka ve hazır kurallar birlikte okudu. Puanı yapay zeka vermez.",
+    "nothingHint": "Bütçe, yakıt, vites ya da yılda kaç km yaptığın gibi bir bilgi ekle. İstersen aşağıdan elle de seçebilirsin.",
+    "unknown": "Şunu anlayamadık:",
+    "conflict": {
+      "budgetTry": "Bütçen için iki farklı sayı çıktı. Hangisi doğru?",
+      "kmPerYear": "Yıllık km için iki farklı sayı çıktı. Hangisi doğru?",
+      "people": "Kişi sayısı için iki farklı sayı çıktı. Hangisi doğru?"
+    },
+    "budgetAsk": "Metinde bütçe görmedik.",
+    "editHint": "Yanlış olana dokunup düzelt. Söylemediklerin için varsayılan değerler geçerli.",
+    "otherWays": "Diğer yollar",
+    "quiz": "Sorularla ilerle",
+    "quizText": "En fazla 7 kısa adım, çoğu atlanabilir",
+    "catalog": "Tüm arabalara bak",
+    "catalogText": "Katalogda {n} araç var",
+    "howTitle": "Nasıl çalışır",
+    "how": {
+      "score": {
+        "title": "Puan formülden gelir",
+        "text": "Fiyat, yakıt, güvenlik, bagaj, hızlanma ve egzoz salımı. Ağırlıkları sen verirsin."
+      },
+      "reasons": {
+        "title": "Elenenler de görünür",
+        "text": "Bir araba listede yoksa hangi koşula takıldığı, değeri ve sınırıyla yazar."
+      },
+      "sources": {
+        "title": "Her değerin kaynağı var",
+        "text": "Fiyatın ve teknik değerin nereden, hangi tarihte alındığını açıp görebilirsin."
+      }
+    }
+  },
+  "quiz": {
+    "title": "Birkaç kısa soru",
+    "lead": "Yalnızca bütçe gerekli. Emin olmadığını atla, varsayılan değeri kullanırız ve sonuçta gösteririz.",
+    "progress": "Adım {n} / {total}",
+    "next": "İleri",
+    "back": "Geri",
+    "skip": "Atla",
+    "restart": "Baştan başla",
+    "preferText": "Yazarak anlatmak ister misin?",
+    "preferTextLink": "Metin kutusuna dön",
+    "priceRange": "Katalogdaki fiyatlar {min} ile {max} arasında.",
+    "budget": {
+      "title": "Bütçen ne kadar?",
+      "hint": "Bunun üstündeki arabalar elenir."
+    },
+    "km": {
+      "title": "Yılda kaç km yapıyorsun?",
+      "hint": "Yol arttıkça az yakan arabalar öne çıkar. Atlarsan 15.000 km sayılır."
+    },
+    "city": {
+      "title": "Daha çok nerede kullanıyorsun?",
+      "hint": "Atlarsan yarı yarıya sayılır."
+    },
+    "people": {
+      "title": "Genelde kaç kişi biniyor?",
+      "hint": "Sen dahil. Atlarsan 4 sayılır."
+    },
+    "musts": {
+      "title": "Olmazsa olmazların var mı?",
+      "hint": "Seçtiklerinin dışındakiler elenir. Fark etmiyorsa atla."
+    },
+    "charge": {
+      "title": "Evde ya da işte şarj edebilir misin?",
+      "hint": "Elektrikli ve plug-in hibritler için sorduk. Atlarsan yok sayılır."
+    },
+    "weights": {
+      "title": "Senin için ne kadar önemli?",
+      "hint": "Puanı bu ağırlıklar belirler. Atlarsan hepsi eşit sayılır."
+    }
+  },
+  "results": {
+    "title": "Sana uyan arabalar",
+    "lead": "Puan, aşağıdaki tercihlerine göre hesaplandı.",
+    "yours": "Tercihlerin",
+    "yoursHint": "Değiştirmek istediğine dokun.",
+    "tune": "Km ve öncelikleri değiştir",
+    "undo": "Başlangıca dön",
+    "count": "{n} araç uyuyor",
+    "top": "İlk sırada {car} var, {score} puan.",
+    "topNow": "Sıra güncellendi. İlk sırada {car} var, {score} puan.",
+    "rank": "{n}. sıra",
+    "missing": "Eksik veri",
+    "strongest": "Puana en çok katanlar",
+    "weakest": "Görece zayıf yanı",
+    "byWeight": "Puana katkısı, önceliğin yüksek olduğu için büyük.",
+    "otherPackages": "Bu modelin {n} seçeneği daha listede",
+    "noneRelax": "Bütün koşullara birden uyan araç yok. Şunlardan birini değiştirirsen:",
+    "noneStuck": "Bütün koşullara birden uyan araç yok ve tek bir değişiklik yetmiyor. Yukarıdaki tercihlerden birkaçını gevşet.",
+    "toScenario": "Yakıt fiyatı değişirse ne olur? Senaryoda dene",
+    "outTitle": "Elenenler: {n} araç",
+    "outHint": "Tek nedenle elenenler önde."
+  },
+  "move": {
+    "up": "{n} basamak yükseldi",
+    "down": "{n} basamak düştü",
+    "same": "Yeri aynı",
+    "entered": "Listeye girdi",
+    "driver": "En çok etkileyen: {criterion}"
+  },
+  "compareTool": {
+    "add": "Karşılaştırmaya ekle",
+    "inside": "Karşılaştırmada",
+    "full": "En fazla {n} araç karşılaştırılır. Yenisini eklemek için önce birini çıkar.",
+    "bar": "Karşılaştırma için seçilenler",
+    "count": "{n} araç seçildi",
+    "remove": "Çıkar",
+    "clear": "Temizle",
+    "go": "Karşılaştır",
+    "oneMore": "Karşılaştırmak için bir araç daha seç."
+  },
+  "catalog": {
+    "title": "Tüm arabalar",
+    "lead": "Bir arabaya dokununca bütün değerlerini ve kaynaklarını görürsün.",
+    "search": "Ara",
+    "searchPlaceholder": "Marka, model ya da paket",
+    "sort": "Sırala",
+    "sortBy": {
+      "priceAsc": "Fiyat, ucuzdan pahalıya",
+      "priceDesc": "Fiyat, pahalıdan ucuza",
+      "consumption": "Tüketim, azdan çoğa",
+      "boot": "Bagaj, büyükten küçüğe",
+      "safety": "Güvenlik, yüksekten düşüğe"
+    },
+    "filters": "Filtreler",
+    "filtersOn": "Filtreler ({n} açık)",
+    "min": "En az",
+    "max": "En çok",
+    "seatsMin": "En az {n}",
+    "make": "Marka",
+    "allMakes": "Bütün markalar",
+    "clear": "Filtreleri temizle",
+    "count": "{n} araç",
+    "none": "Bu filtrelere birden uyan araç yok.",
+    "noPriceHidden": "Fiyatı bilinmeyen {n} araç, fiyat filtresi yüzünden görünmüyor.",
+    "consumptionNote": "Elektrikliler kWh ile ölçülür, bu yüzden önce ve kendi içinde sıralanır. Plug-in hibritlerde batarya boşkenki tüketim kullanılır.",
+    "boot": "bagaj {v} litre",
+    "seats": "{n} koltuk",
+    "ncap": "Euro NCAP {v} / 100"
+  },
+  "spec": {
+    "powertrain": "Yakıt",
+    "transmission": "Vites",
+    "bodyType": "Gövde",
+    "seats": "Koltuk",
+    "bootLitres": "Bagaj",
+    "lengthMm": "Uzunluk",
+    "powerHp": "Güç",
+    "accel0100": "0-100 km/sa",
+    "engineCode": "Motor kodu",
+    "transmissionCode": "Şanzıman kodu",
+    "listPriceTry": "Liste fiyatı",
+    "fuelCombined": "Tüketim, karma (WLTP)",
+    "fuelCity": "Tüketim, şehir içi",
+    "fuelHighway": "Tüketim, şehir dışı",
+    "chargeSustaining": "Tüketim, batarya boşken",
+    "electricCombined": "Elektrik tüketimi (WLTP)",
+    "electricRangeKm": "Elektrikli menzil (WLTP)",
+    "batteryKwh": "Batarya",
+    "dcChargeKw": "Hızlı şarj gücü",
+    "co2": "Egzoz CO2 salımı",
+    "ncap": "Euro NCAP ortalaması",
+    "ncapYear": "{stars} yıldız, {year} testi",
+    "ncapParts": "Yetişkin %{adult}, çocuk %{child}, yaya ve bisikletli %{vulnerable}, sürüş destekleri %{assist}"
+  },
+  "source": {
+    "open": "Kaynak",
+    "title": "Kaynaklar",
+    "market": "pazar: {v}",
+    "retrieved": "alındığı tarih: {date}",
+    "published": "yayın tarihi: {date}"
+  },
+  "detail": {
+    "back": "Tüm arabalar",
+    "forYou": "Senin için",
+    "noBudget": "Bütçeni yazarsan bu arabanın sana göre puanını ve yıllık yakıtını gösteririz.",
+    "toQuiz": "Sorularla ilerle",
+    "toResults": "Önerilere dön",
+    "eliminated": "Tercihlerine göre elendi:",
+    "specs": "Teknik değerler",
+    "specsNote": "Değerin nereden alındığını görmek için yanındaki Kaynak yazısını aç.",
+    "groupPrice": "Fiyat",
+    "groupUse": "Tüketim ve menzil",
+    "groupBody": "Gövde ve alan",
+    "groupEngine": "Motor ve vites",
+    "groupSafety": "Güvenlik",
+    "phevNote": "Dolu bataryayla ölçülür, hesabımızda kullanılmaz.",
+    "noRecords": "Doğrulanmış kayıt bulamadık. Bu, sorun olmadığı anlamına gelmez.",
+    "lastScan": "Son tarama: {date}",
+    "neverScanned": "Bu model için kayıtlar henüz taranmadı.",
+    "fixedIssues": "Üretimde giderilen sorunlar ({n})",
+    "inspection": "Muayene ve arıza istatistikleri",
+    "inspectionNote": "Her rapor farklı bir şeyi ölçer. Puanı değiştirmez.",
+    "report": {
+      "TUV": "TÜV Raporu",
+      "ADAC": "ADAC arıza istatistiği",
+      "MOT": "İngiltere MOT muayenesi"
+    }
+  },
+  "applies": {
+    "engine": "Motor kodu: {v}.",
+    "transmission": "Şanzıman kodu: {v}.",
+    "between": "Üretim: {from} ile {to} arası.",
+    "from": "Üretim: {from} ve sonrası.",
+    "to": "Üretim: {to} tarihine kadar.",
+    "noDates": "Üretim aralığı bilinmiyor.",
+    "markets": "Pazar: {v}.",
+    "unverified": "Bu pakette geçerli olup olmadığı doğrulanmadı."
+  },
+  "issue": {
+    "title": "Bilinen sorunlar",
+    "severityLabel": "Önem",
+    "evidenceLabel": "Kanıt",
+    "statusLabel": "Durum",
+    "frequency": "Ne sıklıkta",
+    "remedy": "Çözüm",
+    "buyerCheck": "Alırken bak",
+    "repairCost": "Onarım maliyeti",
+    "severity": {
+      "safety": "güvenliği etkiler",
+      "strands": "yolda bırakabilir",
+      "costly": "onarımı pahalı",
+      "annoying": "can sıkar, tehlikeli değil"
+    },
+    "evidence": {
+      "official": "Resmi kurum ya da üretici kaydı",
+      "statistical": "İstatistik",
+      "expert": "Uzman incelemesi"
+    },
+    "status": {
+      "open": "Kalıcı çözüm yayımlanmadı",
+      "fixedFrom": "{date} üretiminden itibaren giderildi",
+      "fixed": "Yeni üretimde giderildi",
+      "recall_remedy": "Geri çağırmayla gideriliyor",
+      "unknown": "Giderilip giderilmediği bilinmiyor"
+    }
+  },
+  "recall": {
+    "title": "Geri çağırmalar",
+    "authority": "Kayıt",
+    "risk": "Risk",
+    "vin": "Bir aracın geri çağırmaya girip girmediğini en kesin şasi numarası gösterir. Numarayı markanın Türkiye sitesindeki geri çağırma sayfasında ya da yetkili serviste sorgulat."
+  },
+  "compare": {
+    "title": "Yan yana karşılaştır",
+    "lead": "İki ya da üç araç seç. Puanlar önerilerle aynı hesaptan gelir.",
+    "cars": "Araçlar ({n} / {max})",
+    "pick": "Araç ekle",
+    "choose": "Araç seç",
+    "add": "Ekle",
+    "with": "Kullanılan tercihler",
+    "withHint": "Değiştirirsen puan ve yıllık yakıt da değişir.",
+    "budgetHint": "Puan için bütçen gerekiyor. Diğer satırlar bütçesiz de çalışır.",
+    "needTwo": "Başlamak için yukarıdan iki araç seç.",
+    "needOne": "Bir araç daha seç.",
+    "legend": "“Daha iyi” yalnızca bütün araçlarda veri varsa ve değerler eşit değilse yazar.",
+    "better": "Daha iyi",
+    "caption": "Seçilen araçların karşılaştırması",
+    "feature": "Özellik",
+    "eliminated": "Elendi",
+    "notApplicable": "Bu araçta yok",
+    "how": "Nasıl hesaplandı?",
+    "unscored": "Puan yok",
+    "records": "{n} kayıt",
+    "noRecords": "Doğrulanmış kayıt yok",
+    "notScanned": "Henüz taranmadı",
+    "issuesNote": "Çok satan modeller hakkında daha çok kayıt olur. Kayıt sayısı tek başına bir aracı daha iyi ya da kötü yapmaz.",
+    "sectionScore": "Puan",
+    "sectionMoney": "Para",
+    "sectionUse": "Tüketim",
+    "sectionCar": "Araç",
+    "sectionSafety": "Güvenlik ve kayıtlar"
+  },
+  "price": {
+    "petrolTry": "Benzin, litre",
+    "dieselTry": "Dizel, litre",
+    "lpgTry": "LPG, litre",
+    "homeElectricityTry": "Evde şarj, kWh",
+    "publicElectricityTry": "Halka açık şarj, kWh"
+  },
+  "scenario": {
+    "title": "Koşullar değişirse",
+    "lead": "Km, yakıt fiyatı ya da önceliklerini değiştir. Eski ve yeni sıra yan yana görünür.",
+    "assumptions": "Varsayımlar",
+    "prices": "Enerji fiyatları",
+    "pricesHint": "Kutuyu boşaltırsan kaynaklı fiyata döner.",
+    "pricesSource": "Fiyatların kaynağı",
+    "homeShare": "Evde ya da işte şarj oranı",
+    "homeShareOff": "Bunun için evde ya da işte şarj olmalı.",
+    "phevShare": "Plug-in hibritte elektrikli sürüş oranı",
+    "weights": "Öncelikler",
+    "order": "Önceki ve yeni sıra",
+    "unchanged": "Henüz bir şey değiştirmedin. İki sıra aynı.",
+    "sameTop": "İlk sıra değişmedi: {car}.",
+    "newTop": "Artık ilk sırada {car} var. Önceki: {before}.",
+    "none": "Tercihlerine uyan araç yok. Önce önerilerde bir koşulu gevşet.",
+    "nobody": "yok",
+    "reset": "Başa dön",
+    "toResults": "Önerilerde göster",
+    "bestPackage": "Her modelin en üstteki seçeneği gösteriliyor.",
+    "everyPackage": "Bütün seçenekler gösteriliyor.",
+    "showEvery": "Bütün seçenekleri göster",
+    "showBest": "Her modelden birini göster",
+    "car": "Araç",
+    "before": "Önce",
+    "after": "Şimdi",
+    "points": "{v} puan",
+    "notListed": "Listede yok",
+    "diff": "{v} fark"
+  },
+  "notFound": {
+    "title": "Bu sayfayı bulamadık",
+    "text": "Adres yanlış yazılmış ya da sayfa kaldırılmış olabilir.",
+    "home": "Ana sayfaya git",
+    "cars": "Tüm arabalara bak"
+  },
+  "error": {
+    "title": "Bir şey ters gitti",
+    "text": "Sayfa yüklenirken hata oluştu. Tekrar dene, seçimlerin adreste duruyor.",
+    "retry": "Tekrar dene",
+    "home": "Ana sayfaya git"
+  },
+  "method": {
+    "title": "Puan nasıl hesaplanır",
+    "lead": "Her araç altı kriterden 0 ile 100 arası alt puan alır. Toplam puan, senin verdiğin ağırlıklarla bunların ortalamasıdır.",
+    "scoreTitle": "Alt puanlar",
+    "scoreText": "Sınırlar sabittir. Listeye araç eklenmesi ya da çıkması diğerlerinin puanını oynatmaz.",
+    "criterion": {
+      "price": "Bütçenin {full} kadarı ya da altı 100 puan, bütçenin tamamı {atBudget} puan. Arası düz orantılı.",
+      "runningCost": "{years} yıllık yakıt ve elektrik bütçene oranlanır. Oran {half} olunca 50 puan, düştükçe 100 puana yaklaşır.",
+      "safety": "Euro NCAP'in dört yüzdesinin ortalaması: yetişkin, çocuk, yaya ve bisikletli, sürüş destekleri. Farklı yılların testleri birebir aynı değildir.",
+      "space": "Bagaj {bootZero} litre ve altı 0, {bootFull} litre ve üstü 100 puan.",
+      "performance": "0-100 km/sa süresi {slow} saniye ve üstü 0, {fast} saniye ve altı 100 puan.",
+      "emissions": "Yalnızca egzozdan çıkan CO2 ölçülür. {grams} g/km ve üstü 0, sıfır salım 100 puan. Üretim ve elektrik santrali dahil değildir."
+    },
+    "missing": "Verisi olmayan kriter toplama girmez ve araçta “Eksik veri” yazar.",
+    "ties": "Puan eşitse önce yıllık yakıtı az olan, sonra fiyatı düşük olan öne geçer.",
+    "outTitle": "Kim elenir",
+    "outText": "Bütçeni aşan, fiyatı bilinmeyen, koltuğu yetmeyen, seçtiğin yakıt, vites ya da gövdeye uymayan arabalar elenir. Önceliklerinin {share} kadarından azı için verisi olan araçlar da puanlanmaz.",
+    "costTitle": "Yıllık yakıt ve elektrik",
+    "costText": "Yıllık km, tüketim ve enerji fiyatı çarpılır. Vergi, sigorta ve bakım dahil değildir.",
+    "costCity": "Şehir içi ve şehir dışı tüketimi ayrı yayımlanmışsa senin oranına göre karıştırılır. Yoksa ortalama tüketim kullanılır ve bu, araçta yazar.",
+    "costPhev": "Plug-in hibritte yolun bir bölümü elektrikle, kalanı batarya boşkenki tüketimle hesaplanır. Fabrikanın karma litre değeri dolu bataryayla ölçüldüğü için kullanılmaz. Evde ya da işte şarj varsa şarjın {home} kadarı orada, plug-in yolunun {share} kadarı elektrikle sayılır. İkisini de senaryoda değiştirebilirsin.",
+    "assumptionsTitle": "Kullandığımız fiyatlar",
+    "assumptionsText": "Hesap bu fiyatlarla yapılır. Senaryo sayfasında kendi fiyatını yazabilirsin.",
+    "factorTitle": "Gerçek kullanım katsayısı",
+    "factorText": "Araçlar gerçek kullanımda fabrika değerinden çok yakar. Kaynaklı bir katsayı varsa onunla çarparız. Yoksa 1 kullanırız ve “Fabrika değeri” yazarız.",
+    "warnTitle": "Uyarılar",
+    "warnText": "Uyarılar puanı değiştirmez. Yılda {km} km altında ve {city} üstü şehir içi kullanımda dizel için, şarjın yokken elektrikli ve plug-in için, pakete uyan bilinen sorun ve geri çağırma için, {days} günden eski fiyat için uyarı çıkar.",
+    "reliability": "Dayanıklılık ve konfor puana katılmaz. Eldeki kaynaklar farklı şeyleri ölçer ve her modeli kapsamaz.",
+    "dataTitle": "Veri nereden gelir",
+    "dataText": "Fiyat ve teknik değerler üreticilerin Türkiye sayfalarından ve resmi kaynaklardan alınır. Her değerin kaynağı ve tarihi araç sayfasındadır. Bulamadığımız değeri tahmin etmeyiz, “Veri yok” yazarız.",
+    "dataCount": "Katalogda {cars} araç, sorun ve geri çağırma dosyası olan {models} model var.",
+    "dataDate": "En yeni fiyatın tarihi: {date}.",
+    "aiTitle": "Yapay zeka ne yapar",
+    "aiText": "Açıksa yalnızca yazdığın metni tercihlere çevirmeye yardım eder. Puanı, sırayı ve elemeyi vermez. Kapalıyken metni hazır kurallar okur ve site aynı çalışır."
+  },
+  "privacy": {
+    "title": "Gizlilik",
+    "lead": "Üyelik yok. Hangi bilginin nereye gittiği aşağıda.",
+    "text": {
+      "title": "Yazdığın metin",
+      "text": "Ana sayfaya yazdığın metin, tercihlere çevrilmesi için sunucumuza gönderilir. Metni kaydetmeyiz, günlüklere yazmayız ve adres çubuğuna koymayız. Yapay zeka açıksa metin, okunması için yapay zeka sağlayıcısına da iletilir. Bu yüzden ad, telefon gibi kişisel bilgi yazma. Metni neyin okuduğu sonuçta yazar."
+    },
+    "address": {
+      "title": "Seçimlerin",
+      "text": "Bütçe, km, filtreler, katalogda aradığın kelime ve seçtiğin araçlar sayfanın adresinde durur. Böylece yenileme ve link paylaşma çalışır. Linki paylaştığın kişi bu seçimleri görür. Adres, her site gibi, sunucunun erişim kayıtlarında yer alabilir."
+    },
+    "device": {
+      "title": "Çerez ve ölçüm",
+      "text": "Reklam ya da ziyaretçi ölçümü yok. Tek çerez NEXT_LOCALE, dil seçimini tutar ve tarayıcı kapanınca silinir."
+    },
+    "links": {
+      "title": "Dış bağlantılar",
+      "text": "Kaynak bağlantıları başka sitelere gider. O sitelerin kendi kuralları geçerlidir."
+    }
+  },
+  "meta": {
+    "home": {
+      "title": "AutoMatch: sana uyan arabayı bul",
+      "description": "Bütçeni ve nasıl kullandığını yaz. Türkiye'de satılan sıfır arabalar puanlanır, neden uyduğu ve neden elendiği gösterilir."
+    },
+    "quiz": {
+      "title": "Anket",
+      "description": "En fazla 7 kısa adımda bütçene ve kullanımına uyan arabaları gör."
+    },
+    "results": {
+      "title": "Öneriler",
+      "description": "Tercihlerine göre puanlanmış arabalar, nedenleri ve elenenler."
+    },
+    "cars": {
+      "title": "Tüm arabalar",
+      "description": "Türkiye'de satılan sıfır arabaları fiyat, yakıt, gövde ve vitese göre filtrele. Her değerin kaynağı var."
+    },
+    "compare": {
+      "title": "Araba karşılaştır",
+      "description": "İki ya da üç arabayı puan, yıllık yakıt ve teknik değerlerle yan yana gör."
+    },
+    "scenario": {
+      "title": "Senaryo",
+      "description": "Yıllık km, yakıt fiyatı ya da öncelikler değişince sıranın nasıl değiştiğini gör."
+    },
+    "method": {
+      "title": "Yöntem",
+      "description": "Puanın formülü, kullanılan yakıt fiyatları ve verinin kaynakları."
+    },
+    "privacy": {
+      "title": "Gizlilik",
+      "description": "Hangi bilgi nereye gider."
+    },
+    "car": "Tüketim, bagaj, güvenlik, bilinen sorunlar ve hepsinin kaynağı."
+  }
+}
