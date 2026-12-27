@@ -3068,7 +3068,7 @@
   "model": "EX30",
   "modelYear": 2026,
   "trim": "Ultra P4 Long Range",
-  "generationId": null,
+  "generationId": "volvo-ex30",
   "powertrain": "bev",
   "mildHybrid": false,
   "transmission": "automatic",

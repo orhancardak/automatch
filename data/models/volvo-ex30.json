@@ -1,0 +1,136 @@
+{
+  "generationId": "volvo-ex30",
+  "make": "Volvo",
+  "model": "EX30",
+  "generation": "EX30",
+  "producedFrom": null,
+  "producedTo": null,
+  "issues": [],
+  "recalls": [
+    {
+      "id": "ex30-battery-cell",
+      "market": "US",
+      "authority": "NHTSA",
+      "number": "26V103",
+      "date": "2026-03-03",
+      "title": {
+        "tr": "Yüksek voltaj bataryası",
+        "en": "High-voltage battery"
+      },
+      "risk": {
+        "tr": "Batarya hücresi aşırı ısınıp yangına yol açabilir.",
+        "en": "A battery cell can overheat and cause a fire."
+      },
+      "remedy": {
+        "tr": "Etkilenen batarya modülleri değiştirilir. Volvo, o zamana kadar şarjı %70 ile sınırlamayı söylüyor. Haberlere göre Volvo Türkiye, Türkiye'de satılan EX30'ların kapsamda olmadığını açıkladı. Emin olmak için yetkili servise şasi numarasıyla sorun.",
+        "en": "Affected battery modules are replaced. Until then Volvo says to limit charging to 70%. According to news reports, Volvo Türkiye said the EX30s sold in Türkiye are not included. To be sure, ask an authorised dealer to check the VIN."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2024-04-08",
+        "producedTo": "2025-04-03",
+        "markets": [
+          "US"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V103-0719.pdf",
+          "title": "Part 573 Safety Recall Report 26V-103",
+          "publisher": "NHTSA",
+          "market": "US",
+          "retrievedAt": "2026-12-22",
+          "publishedAt": "2026-03-03"
+        },
+        {
+          "url": "https://www.cnbce.com/otomotiv/40-binden-fazla-volvo-ex30-geri-cagriliyor-turkiyedeki-araclar-etkilenecek-mi-h25543",
+          "title": "40 binden fazla Volvo EX30 geri çağrılıyor: Türkiye’deki araçlar etkilenecek mi?",
+          "publisher": "CNBC-e",
+          "market": "TR",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2026-02-24"
+        }
+      ]
+    }
+  ],
+  "parts": [],
+  "reliability": [],
+  "coverage": {
+    "recalls": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "ABD çağrı belgesi ve Türkiye açıklamasını aktaran iki haber açıldı. KBA ve Safety Gate açılmadı."
+    },
+    "engine": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "transmission": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "electrics": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "battery": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "chassis": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "body": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "reliability": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "price": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Fiyat paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "consumption": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Tüketim paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "safety": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Euro NCAP sonucu paket kayıtlarında (cars.json), kaynağıyla."
+    },
+    "dimensions": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Uzunluk ve bagaj bazı paketlerde eksik, paket kaydında \"Veri yok\" görünür."
+    },
+    "ownership": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Bakım ve parça fiyatı araştırılmadı."
+    },
+    "warranty": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    },
+    "popularity": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Sayfa açma sınırı nedeniyle bu çalışmada araştırılmadı."
+    }
+  }
+}
