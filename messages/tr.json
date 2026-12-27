@@ -339,6 +339,8 @@
     "undo": "Başlangıca dön",
     "count": "{n} araç uyuyor",
     "top": "<b>{car}</b> <b>{score}</b> puanla ilk sırada.",
+    "noCharger": "Şarj imkanın yok, ama listede fişe takılan {n} model var. Bunları halka açık istasyonda şarj etmen gerekir.",
+    "hidePlugIns": "Fişe takılanları çıkar",
     "topNow": "Sıra güncellendi. <b>{car}</b> <b>{score}</b> puanla ilk sırada.",
     "rank": "{n}. sıra",
     "missing": "Eksik veri",

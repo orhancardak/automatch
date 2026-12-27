@@ -146,6 +146,17 @@ test("a charger nobody asked about is called an assumption", async ({ page }) =>
   await expect(results(page).first()).not.toContainText("halka açık istasyona");
 });
 
+test("someone without a charger can hide plug-in cars in one step", async ({ page }) => {
+  await open(page, "/tr/oneriler?b=2500000&km=40000&city=20&charge=0");
+  await page.getByRole("button", { name: "Fişe takılanları çıkar" }).click();
+  await expect.poll(() => param(page, "fuel")).toBe("petrol.diesel.lpg.hybrid");
+  await expect(results(page).first()).not.toContainText("menzil (WLTP)");
+  await expect(page.getByRole("button", { name: "Fişe takılanları çıkar" })).toHaveCount(0);
+  await open(page, "/tr/oneriler?b=2500000&km=40000&city=20");
+  await expect(results(page).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Fişe takılanları çıkar" })).toHaveCount(0);
+});
+
 test("untouched defaults wait behind a button on a phone", async ({ page }) => {
   await open(page, "/tr/oneriler?b=2500000");
   const tag = page.getByRole("button", { name: /^Yıllık km:/ }), more = page.getByRole("button", { name: "Varsayılan 8 tercihi göster" });

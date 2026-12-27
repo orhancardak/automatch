@@ -21,7 +21,7 @@ Yeni madde biçimi: tarih, sorun, seçenekler, öneri, etkisi.
 
 ### 2026-12-27, site testi (rapor: `docs/qa/2026-12-27-01.md`)
 
-Cevap bekleyen maddeler. Hiçbiri uygulanmadı, site bugünkü davranışıyla çalışıyor.
+Cevap bekleyen maddeler. A1 için önerilen b uygulandı, geri alınabilir. Diğerleri uygulanmadı.
 
 **A1. Şarjı olmayan birine elektrikli araç birinci çıkıyor.**
 Sorun: "Şarj yok" yalnızca uyarı üretir, puanı etkilemez. Bütçesi 2,5 milyon olan, yılda 40.000 km'nin %80'ini şehir dışında yapan ve şarjı olmayan birine ilk sırada 350 km menzilli (WLTP) Togg T10F öneriliyor. Halka açık şarj fiyatıyla bile yakıtı ucuz, egzoz salımı da sıfır olduğu için puanı yüksek.
@@ -30,7 +30,7 @@ Sorun: "Şarj yok" yalnızca uyarı üretir, puanı etkilemez. Bütçesi 2,5 mil
 - c) "Şarjım yok" cevabı elektrikliyi elesin. Menzili uzun olanı da eler.
 - d) Yeterli menzil puana ya da elemeye girsin. Yeni bir soru gerekir (en uzun düzenli yol).
 
-Öneri: b. Kararı kullanıcıya bırakır, formülü değiştirmez. Etkisi: küçük arayüz işi.
+Öneri: b. Kararı kullanıcıya bırakır, formülü değiştirmez. Etkisi: küçük arayüz işi. Sonuç sayfasına düğme olarak eklendi, puan ve sıra değişmedi.
 
 **A2. Verisi eksik araç, verisi tam olanın önüne geçebiliyor.**
 Sorun: Verisi olmayan kriter ortalamadan çıkıyor. Euro NCAP sonucu olmayan bir araç, güvenliğe 5 veren kişiye bile üst sıralarda çıkabiliyor. Kart eksik olanı adıyla yazıyor, puan etkilenmiyor. 111 paketin 49'unda Euro NCAP sonucu yok.

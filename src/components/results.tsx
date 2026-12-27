@@ -2,7 +2,8 @@
 import { useMemo, useState } from "react";
 import { Link } from "@/i18n/routing";
 import { compareRanks } from "@/lib/engine";
-import type { ModelFile, RankChange, RankedCar, RankResult } from "@/lib/engine/types";
+import { POWERTRAINS } from "@/lib/engine/domain";
+import type { ModelFile, Powertrain, RankChange, RankedCar, RankResult } from "@/lib/engine/types";
 import { CarShape } from "./car-shape";
 import { CompareBar, CompareButton } from "./compare-tools";
 import { CriteriaBars, Dial } from "./dial";
@@ -18,6 +19,7 @@ import { patchUrl, updateUrl, useChoice, useRanking, type Catalog } from "./stat
 import { carName, fullName, groupByModel, oneCarPerModel, useWords } from "./words";
 
 const PAGE = 10;
+const PLUG_IN: Powertrain[] = ["bev", "phev"];
 
 /** Shown wherever a score needs a budget that nobody has given yet. */
 export function NeedBudget({ choice, onReady }: { choice: Choice; onReady?: (c: Choice) => void }) {
@@ -205,6 +207,9 @@ export function Results({ catalog }: { catalog: Catalog }) {
   if (!now) return <NeedBudget choice={choice} onReady={setBase} />;
   const save = (c: Choice) => updateUrl(writeChoice(c));
   const p = now.preferences, top = now.ranked[0];
+  // Only for people who said they cannot charge. Hiding cars stays their decision, the score does not change.
+  const wanted = p.powertrains.length ? p.powertrains : [...POWERTRAINS], unplugged = wanted.filter((x) => !PLUG_IN.includes(x));
+  const plugIns = choice.prefs.canCharge === false && unplugged.length ? groups.filter((g) => PLUG_IN.includes(g.best.car.powertrain)).length : 0;
   return (
     <div className="grid gap-9">
       <p role="status" className="-mb-3 max-w-[62ch] text-xl leading-snug">{top ? t.rich(changed ? "results.topNow" : "results.top", { car: carName(top.car), score: f.score(top.total), b: (x) => <strong className="font-extrabold">{x}</strong> }) : t("results.noneShort")}</p>
@@ -230,6 +235,12 @@ export function Results({ catalog }: { catalog: Catalog }) {
           {top ? (
             <>
               <p className="mt-1.5 text-muted">{t("cost.only")}</p>
+              {plugIns > 0 && (
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-panel bg-soft p-5">
+                  <p className="min-w-0 flex-1 basis-64">{t("results.noCharger", { n: plugIns })}</p>
+                  <button type="button" className="btn" onClick={() => patchUrl({ powertrains: unplugged })}>{t("results.hidePlugIns")}</button>
+                </div>
+              )}
               <ol ref={list} className="relative mt-5">
                 {groups.slice(0, count).map((g, i) => (
                   <ResultCard key={g.best.car.id} item={g.best} place={i + 1} others={g.others} first={i === 0} budget={p.budgetTry} change={changes?.get(g.best.car.id)} models={catalog.models} carry={carry} compare={compare} reliability={choice.reliability} />

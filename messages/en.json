@@ -339,6 +339,8 @@
     "undo": "Back to where you started",
     "count": "{n, plural, one {# car fits} other {# cars fit}}",
     "top": "<b>{car}</b> comes first with <b>{score}</b> points.",
+    "noCharger": "You cannot charge at home or work, but {n, plural, one {# model} other {# models}} in this list {n, plural, one {needs} other {need}} plugging in. You would have to use public chargers.",
+    "hidePlugIns": "Hide plug-in cars",
     "topNow": "Order updated. <b>{car}</b> now comes first with <b>{score}</b> points.",
     "rank": "No. {n}",
     "missing": "Missing data",
