@@ -1,7 +1,7 @@
 /** Turns engine codes and numbers into sentences. No scoring here: every number comes from the engine's output. */
 import { useLocale, useTranslations } from "next-intl";
 import { DEFAULT_WEIGHT } from "@/lib/engine";
-import { CRITERIA } from "@/lib/engine/types";
+import { CRITERIA } from "@/lib/engine/domain";
 import type { Car, Criterion, CriterionResult, Elimination, Powertrain, Preferences, RankedCar } from "@/lib/engine/types";
 import { chargingMatters, type Choice } from "./state/choice";
 import { formatters, rawText } from "./format";

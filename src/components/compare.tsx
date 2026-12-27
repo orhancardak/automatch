@@ -2,7 +2,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { Link } from "@/i18n/routing";
 import { matchModel, ncapAverage, runningCost } from "@/lib/engine";
-import { CRITERIA } from "@/lib/engine/types";
+import { CRITERIA } from "@/lib/engine/domain";
 import type { Car, ModelFile, RankedCar, RunningCost } from "@/lib/engine/types";
 import { CarShape } from "./car-shape";
 import { BudgetField } from "./fields/number-field";

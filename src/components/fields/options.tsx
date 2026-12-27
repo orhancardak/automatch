@@ -1,7 +1,7 @@
 "use client";
 import { useId, type ReactNode } from "react";
 import { MAX_WEIGHT } from "@/lib/engine";
-import { BODY_TYPES, CRITERIA, POWERTRAINS } from "@/lib/engine/types";
+import { BODY_TYPES, CRITERIA, POWERTRAINS } from "@/lib/engine/domain";
 import type { BodyType, Criterion, Powertrain, Transmission } from "@/lib/engine/types";
 import { CarShape } from "../car-shape";
 import { Icon } from "../icons";

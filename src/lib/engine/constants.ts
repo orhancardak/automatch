@@ -11,7 +11,9 @@ export const MIN_DATA_SHARE = 0.6;
 export const DEFAULT_HOME_CHARGE_SHARE = 0.8;
 export const DEFAULT_PHEV_ELECTRIC_SHARE = 0.5;
 
-export const DIESEL_WARNING = { maxKm: 10_000, minCityShare: 0.7 } as const;
+/** Little driving, mostly in town: the diesel warning, and issues made worse by short trips. */
+export const SHORT_TRIPS = { maxKm: 10_000, minCityShare: 0.7 } as const;
+export const HIGH_KM = 30_000;
 export const OLD_PRICE_DAYS = 45;
 
 /** Relaxing the budget suggests the price that unlocks this many more cars, rounded up to a round number. */

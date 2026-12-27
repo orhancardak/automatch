@@ -4,7 +4,7 @@
  * What the visitor typed as free text never gets here.
  */
 import { DEFAULT_PREFERENCES, DEFAULT_WEIGHTS, MAX_WEIGHT } from "@/lib/engine";
-import { BODY_TYPES, CRITERIA, POWERTRAINS, TRANSMISSIONS } from "@/lib/engine/types";
+import { BODY_TYPES, CRITERIA, POWERTRAINS, TRANSMISSIONS } from "@/lib/engine/domain";
 import type { Assumptions, BodyType, Criterion, ParsedPreferences, Powertrain, Preferences, Transmission } from "@/lib/engine/types";
 
 export const PRICE_KEYS = ["petrolTry", "dieselTry", "lpgTry", "homeElectricityTry", "publicElectricityTry"] as const;

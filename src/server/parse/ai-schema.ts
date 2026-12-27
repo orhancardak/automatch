@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import { BODY_TYPES, CRITERIA, POWERTRAINS, TRANSMISSIONS } from "@/lib/engine/types";
+import { BODY_TYPES, CRITERIA, POWERTRAINS, TRANSMISSIONS } from "@/lib/engine/domain";
 
 const list = <T extends readonly [string, ...string[]]>(values: T) => z.array(z.enum(values)).max(20).transform((v) => [...new Set(v)]).nullable();
 const weight = z.number().int().min(0).max(5).nullable();

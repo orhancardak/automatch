@@ -1,12 +1,12 @@
 /** Pure ranking engine: no network, files, clock, randomness or React. Rounding happens only on screen. */
-import { BUDGET_RELAX, DIESEL_WARNING, EMISSIONS, MIN_DATA_SHARE, OLD_PRICE_DAYS, PERFORMANCE, PRICE, RUNNING_COST, SPACE } from "./constants";
+import { BUDGET_RELAX, EMISSIONS, MIN_DATA_SHARE, OLD_PRICE_DAYS, PERFORMANCE, PRICE, RUNNING_COST, SHORT_TRIPS, SPACE } from "./constants";
 import { runningCost } from "./cost";
 import { matchModel } from "./issues";
-import { CRITERIA } from "./types";
+import { CRITERIA } from "./domain";
 import type { Assumptions, AssumptionsFile, Car, Criterion, CriterionResult, Elimination, EliminatedCar, ModelFile, Powertrain, Preferences, RankChange, RankedCar, RankResult, Relaxation, RunningCost, Warning } from "./types";
 
 export { runningCost, homeChargeShare, phevElectricShare } from "./cost";
-export { matchModel, matchPackage } from "./issues";
+export { generationHistory, matchModel, matchPackage, partsFor, personalTriggers } from "./issues";
 export * from "./constants";
 
 const clamp = (n: number) => Math.min(100, Math.max(0, n));
@@ -88,7 +88,7 @@ function eliminate(car: Car, p: Preferences, dataShare: number, missing: Criteri
 
 function warningsFor(car: Car, p: Preferences, a: Assumptions, model: ModelFile | undefined): Warning[] {
   const out: Warning[] = [];
-  if (car.powertrain === "diesel" && p.kmPerYear < DIESEL_WARNING.maxKm && p.cityShare > DIESEL_WARNING.minCityShare)
+  if (car.powertrain === "diesel" && p.kmPerYear < SHORT_TRIPS.maxKm && p.cityShare > SHORT_TRIPS.minCityShare)
     out.push({ code: "DIESEL_SHORT_TRIPS", kmPerYear: p.kmPerYear, cityShare: p.cityShare });
   if (!p.canCharge && car.powertrain === "bev") out.push({ code: "BEV_NO_CHARGER" });
   if (!p.canCharge && car.powertrain === "phev") out.push({ code: "PHEV_NO_CHARGER" });

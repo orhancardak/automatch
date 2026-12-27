@@ -1,5 +1,5 @@
 /** Rule-based reading of Turkish and English free text. Pure, and the fallback whenever AI is off or fails. */
-import { BODY_TYPES, POWERTRAINS } from "../engine/types";
+import { BODY_TYPES, POWERTRAINS } from "../engine/domain";
 import type { BodyType, Criterion, ParsedPreferences, ParseResult, Powertrain, Transmission } from "../engine/types";
 
 const TOP = 5;

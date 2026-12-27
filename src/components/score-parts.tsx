@@ -1,6 +1,6 @@
 "use client";
 import { Link } from "@/i18n/routing";
-import { CRITERIA } from "@/lib/engine/types";
+import { CRITERIA } from "@/lib/engine/domain";
 import type { Car, ModelFile, RankedCar, RunningCost, Warning } from "@/lib/engine/types";
 import { Icon } from "./icons";
 import type { Query } from "./state/choice";

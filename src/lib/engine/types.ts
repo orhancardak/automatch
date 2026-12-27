@@ -4,14 +4,9 @@
  */
 import { z } from "zod";
 
-export const POWERTRAINS = ["petrol", "diesel", "lpg", "hybrid", "phev", "bev"] as const;
-export const TRANSMISSIONS = ["automatic", "manual"] as const;
-export const BODY_TYPES = ["hatchback", "sedan", "suv", "wagon", "mpv"] as const;
-export const CRITERIA = ["price", "runningCost", "safety", "space", "performance", "emissions"] as const;
-export type Powertrain = (typeof POWERTRAINS)[number];
-export type Transmission = (typeof TRANSMISSIONS)[number];
-export type BodyType = (typeof BODY_TYPES)[number];
-export type Criterion = (typeof CRITERIA)[number];
+import { BODY_TYPES, PART_GRADES, PART_KINDS, POWERTRAINS, TRANSMISSIONS, USE_TRIGGERS } from "./domain.ts";
+import type { BodyType, Criterion, Powertrain, Transmission } from "./domain.ts";
+export * from "./domain.ts";
 
 /* ---------- data files ---------- */
 
@@ -77,6 +72,8 @@ export const issueSchema = z.object({
   id: z.string(), title: bilingual, summary: bilingual, component: z.enum(COMPONENTS), appliesTo,
   severity: z.enum(SEVERITIES), evidence: z.enum(EVIDENCE), frequency: bilingual.nullable(),
   status: z.enum(ISSUE_STATUS), fixedFrom: isoMonthOrDate.nullable(),
+  /** Kinds of use a source names as making this more likely. Empty when no source does. */
+  triggers: z.array(z.enum(USE_TRIGGERS)).default([]),
   remedy: bilingual.nullable(), buyerCheck: bilingual, repairCost: bilingual.nullable(),
   sources: z.array(sourceSchema).min(1),
 }).strict();
@@ -88,12 +85,23 @@ export const recallSchema = z.object({
 }).strict();
 export type Recall = z.infer<typeof recallSchema>;
 
+/** Price of one part or service in Turkey, seen on a page that was opened. */
+export const partSchema = z.object({
+  kind: z.enum(PART_KINDS), grade: z.enum(PART_GRADES), brand: z.string().nullable(),
+  /** TL including VAT, for one piece or one set as `per` says. min = max when one price was found. */
+  minTry: z.number().positive(), maxTry: z.number().positive(), per: z.enum(["piece", "set", "service"]),
+  /** Packages it fits. Empty powertrains = every version of this generation. */
+  powertrains: z.array(z.enum(POWERTRAINS)), engineCodes: z.array(z.string()),
+  note: bilingual.nullable(), sources: z.array(sourceSchema).min(1),
+}).strict().refine((p) => p.minTry <= p.maxTry, "minTry is above maxTry");
+export type Part = z.infer<typeof partSchema>;
+
 export const COVERAGE_ITEMS = ["recalls", "engine", "transmission", "electrics", "battery", "chassis", "body", "reliability", "price", "consumption", "safety", "dimensions", "ownership", "warranty", "popularity"] as const;
 export const COVERAGE_STATUS = ["found", "searched_none", "blocked", "not_applicable"] as const;
 export const modelFileSchema = z.object({
   generationId: z.string(), make: z.string(), model: z.string(), generation: z.string(),
   producedFrom: isoMonthOrDate.nullable(), producedTo: isoMonthOrDate.nullable(),
-  issues: z.array(issueSchema), recalls: z.array(recallSchema),
+  issues: z.array(issueSchema), recalls: z.array(recallSchema), parts: z.array(partSchema).default([]),
   reliability: z.array(z.object({
     source: z.enum(["TUV", "ADAC", "MOT"]), year: z.number().int(), carAge: bilingual, result: bilingual, sample: bilingual.nullable(), sources: z.array(sourceSchema).min(1),
   }).strict()),

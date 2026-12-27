@@ -2,7 +2,7 @@
 import { useId, useMemo, useState } from "react";
 import { Link } from "@/i18n/routing";
 import { ncapAverage } from "@/lib/engine";
-import { BODY_TYPES, POWERTRAINS, TRANSMISSIONS } from "@/lib/engine/types";
+import { BODY_TYPES, POWERTRAINS, TRANSMISSIONS } from "@/lib/engine/domain";
 import type { Car } from "@/lib/engine/types";
 import { fold } from "@/lib/text/parse";
 import { CarShape } from "./car-shape";

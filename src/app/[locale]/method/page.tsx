@@ -3,8 +3,8 @@ import { SourceLink } from "@/components/detail";
 import { formatters } from "@/components/format";
 import { PageHead, pageMeta } from "@/components/page-parts";
 import { Link, type Locale } from "@/i18n/routing";
-import { DEFAULT_HOME_CHARGE_SHARE, DEFAULT_PHEV_ELECTRIC_SHARE, DIESEL_WARNING, EMISSIONS, MIN_DATA_SHARE, OLD_PRICE_DAYS, PERFORMANCE, PRICE, RUNNING_COST, SPACE } from "@/lib/engine";
-import { CRITERIA, POWERTRAINS } from "@/lib/engine/types";
+import { DEFAULT_HOME_CHARGE_SHARE, DEFAULT_PHEV_ELECTRIC_SHARE, SHORT_TRIPS, EMISSIONS, MIN_DATA_SHARE, OLD_PRICE_DAYS, PERFORMANCE, PRICE, RUNNING_COST, SPACE } from "@/lib/engine";
+import { CRITERIA, POWERTRAINS } from "@/lib/engine/domain";
 import { assumptionsFile, cars, catalogDate, models } from "@/server/catalog";
 import { PRICE_KEYS } from "@/components/state/choice";
 
@@ -54,7 +54,7 @@ export default async function Page({ params }: Props) {
         </section>
         <section>
           <h2>{t("method.warnTitle")}</h2>
-          <p className="mt-2">{t("method.warnText", { km: f.n(DIESEL_WARNING.maxKm), city: f.percent(DIESEL_WARNING.minCityShare), days: OLD_PRICE_DAYS })}</p>
+          <p className="mt-2">{t("method.warnText", { km: f.n(SHORT_TRIPS.maxKm), city: f.percent(SHORT_TRIPS.minCityShare), days: OLD_PRICE_DAYS })}</p>
           <p className="mt-3">{t("method.reliability")}</p>
         </section>
         <section>

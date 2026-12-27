@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareRanks, matchPackage, rank, runningCost } from "@/lib/engine";
+import { compareRanks, generationHistory, matchModel, matchPackage, partsFor, personalTriggers, rank, runningCost } from "@/lib/engine";
 import { CRITERIA } from "@/lib/engine/types";
 import type { AppliesTo, Car, Preferences } from "@/lib/engine/types";
 import { assumptions, car, prefs } from "./fixtures";
@@ -135,4 +135,26 @@ describe("warnings and issue matching", () => {
     ["ended before this car", rule({ producedTo: "2024-06" }), null], ["still running", rule({ producedFrom: "2024-06" }), "match"],
     ["foreign market only", rule({ engineCodes: ["EB2"], markets: ["US"] }), "unknown"], ["European market", rule({ engineCodes: ["eb2"], markets: ["EU"] }), "match"],
   ])("%s", (_, applies, expected) => expect(matchPackage(car({ id: "i", engineCode: "EB2", productionFrom: "2026-01" }), applies)).toBe(expected));
+});
+
+describe("issues that depend on use, and part prices", () => {
+  const applies: AppliesTo = { engineCodes: [], transmissionCodes: [], producedFrom: "2018-01", producedTo: "2022-06", markets: [] };
+  const text = { tr: "x", en: "x" }, sources = car({ id: "s" }).sources;
+  const issue = { id: "i", title: text, summary: text, component: "engine" as const, appliesTo: applies, severity: "costly" as const, evidence: "official" as const, frequency: null, status: "open" as const, fixedFrom: null, triggers: ["short_trips" as const, "cold" as const], remedy: null, buyerCheck: text, repairCost: null, sources };
+  const part = { kind: "tyre" as const, grade: "aftermarket" as const, brand: null, minTry: 1, maxTry: 2, per: "piece" as const, powertrains: ["bev" as const], engineCodes: [], note: null, sources };
+  const model = { generationId: "g", make: "T", model: "T", generation: "1", producedFrom: null, producedTo: null, issues: [issue], recalls: [], parts: [part, { ...part, powertrains: [], engineCodes: ["EB2"] }], reliability: [], coverage: {} as never };
+  it("does not link old production to a new car, but keeps it as history", () => {
+    const fresh = car({ id: "n", generationId: "g", modelYear: 2026 });
+    expect(matchModel(fresh, model).issues).toEqual([]);
+    expect(generationHistory(fresh, model).issues).toHaveLength(1);
+    expect(matchModel({ ...fresh, modelYear: 2023 }, model).issues).toMatchObject([{ match: "unknown" }]);
+  });
+  it("names only the triggers that describe this user", () => {
+    expect(personalTriggers(issue, prefs({ kmPerYear: 6_000, cityShare: 0.9 }))).toEqual(["short_trips"]);
+    expect(personalTriggers(issue, prefs())).toEqual([]);
+  });
+  it("shows a part only for a package it fits", () => {
+    const at = (o: Partial<Car>) => partsFor(car({ id: "n", generationId: "g", ...o }), model).length;
+    expect([at({}), at({ powertrain: "bev" }), at({ engineCode: "eb2" }), at({ generationId: "h", powertrain: "bev" })]).toEqual([0, 1, 1, 0]);
+  });
 });
