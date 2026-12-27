@@ -1,0 +1,85 @@
+{
+  "petrolTry": {
+    "value": 77.4,
+    "source": {
+      "url": "https://www.cumhuriyet.com.tr/ekonomi/akaryakit-fiyatlari-ne-kadar-oldu-kac-tl-24-aralik-2026-persembe-istanbul-ankara-izmir-guncel-akaryakit-fiyatlari-2567666",
+      "title": "İstanbul Avrupa Yakası pompa fiyatları, 24 Aralık 2026",
+      "publisher": "Cumhuriyet",
+      "market": "TR",
+      "retrievedAt": "2026-12-26",
+      "publishedAt": "2026-12-24"
+    }
+  },
+  "dieselTry": {
+    "value": 89.2,
+    "source": {
+      "url": "https://www.cumhuriyet.com.tr/ekonomi/akaryakit-fiyatlari-ne-kadar-oldu-kac-tl-24-aralik-2026-persembe-istanbul-ankara-izmir-guncel-akaryakit-fiyatlari-2567666",
+      "title": "İstanbul Avrupa Yakası pompa fiyatları, 24 Aralık 2026",
+      "publisher": "Cumhuriyet",
+      "market": "TR",
+      "retrievedAt": "2026-12-26",
+      "publishedAt": "2026-12-24"
+    }
+  },
+  "lpgTry": {
+    "value": 46.5,
+    "source": {
+      "url": "https://www.cumhuriyet.com.tr/ekonomi/akaryakit-fiyatlari-ne-kadar-oldu-kac-tl-24-aralik-2026-persembe-istanbul-ankara-izmir-guncel-akaryakit-fiyatlari-2567666",
+      "title": "İstanbul Avrupa Yakası pompa fiyatları, 24 Aralık 2026",
+      "publisher": "Cumhuriyet",
+      "market": "TR",
+      "retrievedAt": "2026-12-26",
+      "publishedAt": "2026-12-24"
+    }
+  },
+  "homeElectricityTry": {
+    "value": 3.238,
+    "source": {
+      "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/elektrik-zammi-2026-nisanda-ne-kadar-oldu-elektrige-ne-kadar-zam-geldi-iste-yeni-tarife-7565631",
+      "title": "Mesken elektrik tarifesi, 4 Nisan 2026'dan itibaren: 100 kWh tüketimin faturası 323,8 TL",
+      "publisher": "Milliyet Uzmanpara",
+      "market": "TR",
+      "retrievedAt": "2026-12-26",
+      "publishedAt": null
+    }
+  },
+  "publicElectricityTry": {
+    "value": 12.99,
+    "source": {
+      "url": "https://www.karekod.org/blog/?p=18126",
+      "title": "Şarj istasyonu fiyatları, 4 Ekim 2026: ZES standart DC tarifesi",
+      "publisher": "karekod.org",
+      "market": "TR",
+      "retrievedAt": "2026-12-26",
+      "publishedAt": "2026-10-04"
+    }
+  },
+  "realWorldFactor": {
+    "petrol": {
+      "value": 1.211,
+      "source": {
+        "url": "https://climate.ec.europa.eu/news-other-reads/news/publication-real-world-co2-emissions-and-fuel-consumption-cars-and-vans-collected-2022-2024-07-26_en",
+        "title": "Real-world CO2 emissions and fuel consumption of cars: gap to WLTP, cars first registered in 2022",
+        "publisher": "European Commission",
+        "market": "EU",
+        "retrievedAt": "2026-12-26",
+        "publishedAt": "2024-07-26"
+      }
+    },
+    "diesel": {
+      "value": 1.171,
+      "source": {
+        "url": "https://climate.ec.europa.eu/news-other-reads/news/publication-real-world-co2-emissions-and-fuel-consumption-cars-and-vans-collected-2022-2024-07-26_en",
+        "title": "Real-world CO2 emissions and fuel consumption of cars: gap to WLTP, cars first registered in 2022",
+        "publisher": "European Commission",
+        "market": "EU",
+        "retrievedAt": "2026-12-26",
+        "publishedAt": "2024-07-26"
+      }
+    },
+    "lpg": null,
+    "hybrid": null,
+    "phev": null,
+    "bev": null
+  }
+}

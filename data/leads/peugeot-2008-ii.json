@@ -1,0 +1,36 @@
+[
+  {
+    "title": "1.2 zincirli motor (EB2 Gen 3): eksantrik mili dişli vidası",
+    "why": "Tek kaynak L'argus, iç teknik notlara dayanıyor. 17.02.2024'e kadar üretilen araçları anlatıyor, 18.02.2024'te vida değişmiş. Diğer haberlerin bağımsız olduğu doğrulanmadı.",
+    "needs": "Bağımsız ikinci uzman ya da üretici açıklaması",
+    "urls": [
+      "https://www.largus.fr/actualite-automobile/stellantis-1-2-puretech-la-nouvelle-generation-rencontre-des-soucis-d-arbre-a-cames-30039794.html",
+      "https://www.presse-citron.net/encore-un-pepin-sur-le-1-2-puretech-decidement-stellantis-a-le-sens-de-la-tradition/"
+    ]
+  },
+  {
+    "title": "e-DCS6: sarsıntı, ses, vites seçme mili boşluğu",
+    "why": "Fiches-auto yazısı ağırlıkla kullanıcı yorumlarına dayanıyor. Resmi bülten numarası yok. Yaz 2024'e kadar üretilenler öne çıkıyor deniyor.",
+    "needs": "Üretici bülteni ya da ikinci bağımsız uzman",
+    "urls": [
+      "https://www.fiches-auto.fr/articles-auto/fiabilite-hybride/s-3370-fiabilite-de-l-hybride-e-dcs6-de-stellantis-l-inquietude-grandit-.php"
+    ]
+  },
+  {
+    "title": "Fren desteği, kayış artıkları",
+    "why": "Açılan Avustralya kaydı ilk nesil 2008'i (A94) kapsıyor. İkinci nesil için sayfa açılamadı.",
+    "needs": "P24 için üretim aralığı",
+    "urls": [
+      "https://www.vehiclerecalls.gov.au/recalls/rec-005686",
+      "https://www.auto-motor-und-sport.de/verkehr/citroen-peugeot-opel-rueckruf-bremsprobleme/"
+    ]
+  },
+  {
+    "title": "Ekran arızası, arka lambada nem, ön salıncak bağlantısı",
+    "why": "Tek kaynak, motor ve üretim tarihi yok.",
+    "needs": "İkinci bağımsız uzman kaynağı",
+    "urls": [
+      "https://www.autobild.de/artikel/peugeot-2008-gebraucht-schwachstellen-maengel-staerken-28135959.html"
+    ]
+  }
+]

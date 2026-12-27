@@ -1,0 +1,236 @@
+{
+  "generationId": "hyundai-tucson-nx4",
+  "make": "Hyundai",
+  "model": "Tucson",
+  "generation": "NX4",
+  "producedFrom": null,
+  "producedTo": null,
+  "issues": [],
+  "recalls": [
+    {
+      "id": "tucson-nx4-vacuum-pump",
+      "market": "AT",
+      "authority": "Hyundai (ÖAMTC)",
+      "number": null,
+      "date": "2025-04-11",
+      "title": {
+        "tr": "Fren destek vakum pompası",
+        "en": "Brake assist vacuum pump"
+      },
+      "risk": {
+        "tr": "Motor çalıştırılırken vakum pompasının tahriki aşırı yüklenebilir. En kötü durumda fren desteği azalır.",
+        "en": "The vacuum pump drive can be overloaded when the engine starts. In the worst case brake assistance is reduced."
+      },
+      "remedy": {
+        "tr": "Motor kontrol ünitesine yazılım güncellemesi yapılır. Tarih, kaynağın güncellenme tarihidir. Kaynak Avusturya'yı kapsar ve motoru belirtmez.",
+        "en": "The engine control unit gets a software update. The date is when the source was last updated. The source covers Austria and does not name the engine."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2022-09-12",
+        "producedTo": "2023-09-07",
+        "markets": [
+          "AT"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.oeamtc.at/rueckrufaktionen/hyundai-tucson-probleme-mit-der-vakuumpumpe-78836879",
+          "title": "Hyundai Tucson - Probleme mit der Vakuumpumpe",
+          "publisher": "ÖAMTC",
+          "market": "AT",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2025-04-11"
+        }
+      ]
+    },
+    {
+      "id": "tucson-nx4-rear-window-motors",
+      "market": "DE",
+      "authority": "KBA",
+      "number": "13652",
+      "date": "2023-12",
+      "title": {
+        "tr": "Arka cam motorları",
+        "en": "Rear window motors"
+      },
+      "risk": {
+        "tr": "Arka camların sıkışma koruması düzgün çalışmayabilir.",
+        "en": "The anti-pinch protection of the rear windows may not work properly."
+      },
+      "remedy": {
+        "tr": "İki arka cam motoru değiştirilir. Hyundai'nin kampanya kodu 31DC07.",
+        "en": "Both rear window motors are replaced. Hyundai's campaign code is 31DC07."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2022-11-30",
+        "producedTo": "2023-04-05",
+        "markets": [
+          "DE",
+          "AT"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.auto-motor-und-sport.de/verkehr/rueckruf-hyundai-tucscon-airbag-fensterheber-wegfahrsperre-v1/",
+          "title": "Hyundai Tucson: Rückruf Airbag, Fensterheber, Wegfahrsperre",
+          "publisher": "auto motor und sport",
+          "market": "DE",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2024-07-17"
+        },
+        {
+          "url": "https://www.oeamtc.at/rueckrufaktionen/hyundai-tucson-probleme-mit-den-hinteren-fensterhebermotoren-66570761",
+          "title": "Hyundai Tucson - Probleme mit den hinteren Fensterhebermotoren",
+          "publisher": "ÖAMTC",
+          "market": "AT",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2023-12-22"
+        }
+      ]
+    },
+    {
+      "id": "tucson-nx4-tie-rods",
+      "market": "DE",
+      "authority": "KBA",
+      "number": "15259R",
+      "date": "2025-07",
+      "title": {
+        "tr": "Rot çubuğu dişi",
+        "en": "Tie rod thread"
+      },
+      "risk": {
+        "tr": "Rot çubuğunun dişi hatalı olabilir. En kötü durumda direksiyon hakimiyeti kaybolabilir.",
+        "en": "The thread on the tie rods may be faulty. In the worst case steering control can be lost."
+      },
+      "remedy": {
+        "tr": "İki rot başı ücretsiz değiştirilir. Hyundai'nin kampanya kodu 51DC15.",
+        "en": "Both tie rod ends are replaced free of charge. Hyundai's campaign code is 51DC15."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2025-05-09",
+        "producedTo": "2025-06-02",
+        "markets": [
+          "DE"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.autoservicepraxis.de/rueckrufe/artikel/rueckruf-fuer-neuen-hyundai-tucson-spurstangen-defekt-lenkausfall-droht-3686489",
+          "title": "Hyundai Tucson: Spurstangen defekt - Lenkausfall droht!",
+          "publisher": "autoservicepraxis",
+          "market": "DE",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2025-07-11"
+        }
+      ]
+    }
+  ],
+  "reliability": [
+    {
+      "source": "TUV",
+      "year": 2026,
+      "carAge": {
+        "tr": "2-3 yaş",
+        "en": "2-3 years"
+      },
+      "result": {
+        "tr": "Muayenede önemli kusur oranı %4,5, tüm araçların ortalaması %6,5. Kaynak nesil ayrımı yapmıyor. Bu bir arıza oranı değildir.",
+        "en": "4.5% had significant defects at inspection, against an average of 6.5% for all cars. The source does not split generations. This is not a breakdown rate."
+      },
+      "sample": null,
+      "sources": [
+        {
+          "url": "https://www.autobild.de/artikel/hyundai-tucson-schwachstellen-maengel-staerken-28230981.html",
+          "title": "Hyundai Tucson: Schwachstellen, Mängel, Stärken",
+          "publisher": "AUTO BILD",
+          "market": "DE",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": null
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "recalls": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Üç çağrı yazıldı. Perde hava yastığı, immobilizer ve gösterge çağrıları leads içinde. KBA, Safety Gate ve Türkiye kaydı doğrudan açılmadı."
+    },
+    "engine": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "TÜV yorumunda yağ kaçağı notu var, tek kaynak, leads içinde. 1.6 T-GDI ve 1.6 CRDi için yayımlanabilir kayıt bulunmadı."
+    },
+    "transmission": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "7DCT için bulunan bültenler ABD'deki eski nesle ait, yazılmadı. NX4 için uzman kaydı bulunmadı."
+    },
+    "electrics": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "What Car anketinde genel elektrik notları var, motor ve tarih yok, leads içinde."
+    },
+    "battery": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "Hibritte güç kesilmesi notu tek kaynaklı, leads içinde. Türkiye'de sorulan 1.6 T-GDI ve CRDi için kayıt bulunmadı."
+    },
+    "chassis": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Rot çubuğu çağrısı recalls içinde. Başka yayımlanabilir kayıt bulunmadı."
+    },
+    "body": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "Yalnızca What Car'ın genel gövde notu görüldü."
+    },
+    "reliability": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "TÜV 2026, 2-3 yaş yazıldı. 4-5 yaş TL ile karışabileceği için yazılmadı. ADAC tablosu açılamadı."
+    },
+    "price": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: hyundai.com/tr Tucson 2026 teklif sayfası"
+    },
+    "consumption": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Hyundai Tucson dijital broşürü"
+    },
+    "safety": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Euro NCAP 2021 Hyundai Tucson PDF raporu"
+    },
+    "dimensions": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Hyundai Tucson dijital broşürü"
+    },
+    "ownership": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Hyundai Periyodik Bakım Tablosu Mart 2026, 2026 MTV tarifesi"
+    },
+    "warranty": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: hyundai.com/tr garanti bilgisi"
+    },
+    "popularity": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: ODMD 2026 satış haberleri"
+    }
+  }
+}

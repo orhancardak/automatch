@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Yakıt pompası çağrısı, Auris, Corolla, C-HR, üretim 11.2017 - 04.2021",
+    "why": "Açılan ÖAMTC sayfası motoru yazmıyor. Tek ikincil kaynak bunun 1.2 turbo (8NR-FTS) olduğunu söylüyor, M15A ve 2ZR-FXE ile bağı yok.",
+    "needs": "KBA kaydında motor kodu",
+    "urls": [
+      "https://www.oeamtc.at/rueckrufaktionen/toyota-probleme-mit-der-kraftstoffpumpe-52266108",
+      "https://hh-autos.com/toyota-corolla-e210-tuev-maengel/"
+    ]
+  },
+  {
+    "title": "12 V akü boşalması, ADAC 2026",
+    "why": "Haber Corolla'yı sayı vermeden kısmen zayıf sayıyor, Toyota nedeni aküye bağlıyor ve Şubat 2026'dan beri daha büyük akü takıldığını söylüyor. Motor ve oran yok, ADAC tablosu açılamadı.",
+    "needs": "ADAC tablosundan tescil yılına göre Corolla oranı ve kapsanan motorlar",
+    "urls": [
+      "https://www.auto-motor-und-sport.de/verkehr/adac-pannenstatistik-2026-warum-ausgerechnet-toyota-schlecht-abschneidet/"
+    ]
+  },
+  {
+    "title": "M15A EGR soğutucusu sızıntısı",
+    "why": "Yalnızca ikincil derleme sitesi okundu. Tarih ve şiddet yok.",
+    "needs": "İki bağımsız uzman kaynağı ya da Toyota bülteni",
+    "urls": [
+      "https://www.araclo.com/vehicles/toyota-corolla/e210-makyajli/1-5-dynamic-force/kronik-sorunlar",
+      "https://mymotorlist.com/engines/toyota/m15a-fks/",
+      "https://toyota-club.net/files/faq/20-08-01_faq_df_r3_en.htm"
+    ]
+  },
+  {
+    "title": "Fren diski yüzeyi, TÜV 2026 yorumu",
+    "why": "Auris ve Corolla birlikte anlatılmış, nesil ayrılamıyor.",
+    "needs": "TÜV Report'un kendi verisi",
+    "urls": [
+      "https://www.autobild.de/artikel/toyota-auris-corolla-gebraucht-tuev-report-2026-28165965.html"
+    ]
+  },
+  {
+    "title": "Ön cam ve ön panel tıkırtısı",
+    "why": "Yalnızca kullanıcı bildirimi.",
+    "needs": "Uzman kaynağı",
+    "urls": [
+      "https://www.araclo.com/vehicles/toyota-corolla/e210-makyajli/1-5-dynamic-force/kronik-sorunlar"
+    ]
+  }
+]

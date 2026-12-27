@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Perde hava yastığı, KBA 13657, 31DC11",
+    "why": "Kaynak yalnızca 2021-2023 model yılı veriyor, üretim tarihi yok. Şema üretim aralığı ya da motor kodu istiyor.",
+    "needs": "Üretim aralığı",
+    "urls": [
+      "https://www.auto-motor-und-sport.de/verkehr/rueckruf-hyundai-tucscon-airbag-fensterheber-wegfahrsperre-v1/"
+    ]
+  },
+  {
+    "title": "Immobilizer, KBA 12535, 21DC21",
+    "why": "Çözüm hibrit kontrol ünitesi yazılımı, yani 1.6 T-GDI DCT ve CRDi'yi kapsadığı görünmüyor. Üretim tarihi yok.",
+    "needs": "Motor kodu ve üretim aralığı",
+    "urls": [
+      "https://www.auto-motor-und-sport.de/verkehr/rueckruf-hyundai-tucscon-airbag-fensterheber-wegfahrsperre-v1/"
+    ]
+  },
+  {
+    "title": "Yan hava yastığı sensörü, model yılı 2025, REC-006678",
+    "why": "Avustralya kaydı, motor ve üretim tarihi yok, Avrupa karşılığı doğrulanmadı.",
+    "needs": "AB ya da KBA kaydı",
+    "urls": [
+      "https://www.vehiclerecalls.gov.au/recalls/rec-006678"
+    ]
+  },
+  {
+    "title": "Gösterge panelinin koyu modda kapanması",
+    "why": "Sayfa açılamadı, Tucson'un listede olup olmadığı bilinmiyor.",
+    "needs": "Model listesi",
+    "urls": [
+      "https://www.autoservicepraxis.de/rueckrufe/artikel/dark-mode-rueckruf-bei-hyundai-kombiinstrument-faellt-waehrend-der-fahrt-aus-3862266"
+    ]
+  },
+  {
+    "title": "Yağ kaçağı ve emisyon testi, TÜV 2026 yorumu",
+    "why": "Motor ve oran yok, tek kaynak.",
+    "needs": "Motora göre ikinci uzman kaynağı",
+    "urls": [
+      "https://www.autobild.de/artikel/hyundai-tucson-schwachstellen-maengel-staerken-28230981.html"
+    ]
+  },
+  {
+    "title": "Hibritte aralıklı güç kaybı, manuelde debriyaj aşınması",
+    "why": "Tek anket kaynağı, İngiltere, motor ve tarih yok.",
+    "needs": "İkinci bağımsız uzman kaynağı",
+    "urls": [
+      "https://www.whatcar.com/hyundai/tucson/4x4/used-review/n25050/reliability"
+    ]
+  }
+]

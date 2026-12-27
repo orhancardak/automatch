@@ -1,0 +1,173 @@
+{
+  "generationId": "toyota-corolla-e210",
+  "make": "Toyota",
+  "model": "Corolla",
+  "generation": "E210",
+  "producedFrom": null,
+  "producedTo": null,
+  "issues": [],
+  "recalls": [
+    {
+      "id": "corolla-e210-brake-control-software",
+      "market": "DE",
+      "authority": "KBA",
+      "number": "14590R",
+      "date": "2024-12",
+      "title": {
+        "tr": "Fren kontrol ünitesi yazılımı",
+        "en": "Brake control unit software"
+      },
+      "risk": {
+        "tr": "Virajda fren yapılırken yazılım fren basıncını beklendiği gibi ayarlamayabilir. Pedal kısa süre sertleşir ve durma mesafesi uzayabilir.",
+        "en": "When braking in a bend, the software may not regulate brake pressure as intended. The pedal can feel hard for a moment and the stopping distance can grow."
+      },
+      "remedy": {
+        "tr": "Serviste fren kontrol ünitesine yeni yazılım yüklenir. Toyota'nın kampanya kodu 24SD-146. Kaynaklar Almanya kaydına dayanır, Türkiye'deki araç için yetkili servise şasi numarasıyla sorun.",
+        "en": "A workshop installs new software in the brake control unit. Toyota's campaign code is 24SD-146. The sources describe the German record, so for a car in Türkiye ask an authorised dealer to check the VIN."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2023-01-16",
+        "producedTo": "2024-11-05",
+        "markets": [
+          "DE"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.auto-motor-und-sport.de/verkehr/toyota-corolla-rueckruf-softwareupdate-bremssystem/",
+          "title": "Toyota Corolla-Rückruf: Neue Software für das Bremssystem",
+          "publisher": "auto motor und sport",
+          "market": "DE",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2025-02-04"
+        },
+        {
+          "url": "https://www.auto-motor-und-sport.de/verkehr/rueckruf-toyota-corolla-suzuki-swace-bremssteuergeraet/",
+          "title": "Rückruf Toyota Corolla/Suzuki Swace: Bremsprobleme",
+          "publisher": "auto motor und sport",
+          "market": "DE",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2024-12-20"
+        }
+      ]
+    },
+    {
+      "id": "corolla-e210-instrument-cluster",
+      "market": "AT",
+      "authority": "Toyota (ÖAMTC)",
+      "number": null,
+      "date": "2026-05-27",
+      "title": {
+        "tr": "Gösterge paneli yazılımı",
+        "en": "Instrument cluster software"
+      },
+      "risk": {
+        "tr": "Gösterge paneli araç çalıştırıldığında açılmayabilir. Bu durumda hız ve uyarı ışıkları görünmez.",
+        "en": "The instrument cluster may stay blank when the car is started. Speed and warning lights are then not visible."
+      },
+      "remedy": {
+        "tr": "Uzaktan yazılım güncellemesiyle düzeltilir. Tarih, kaynağın güncellenme tarihidir. Kaynak Avusturya'yı kapsar ve motoru belirtmez.",
+        "en": "It is fixed with an over-the-air software update. The date is when the source was last updated. The source covers Austria and does not name the engine."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2022-07",
+        "producedTo": "2025-01",
+        "markets": [
+          "AT"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.oeamtc.at/rueckrufaktionen/toyota-probleme-mit-der-programmierung-des-kombimeters-87251690",
+          "title": "Toyota - Probleme mit der Programmierung des Kombimeters",
+          "publisher": "ÖAMTC",
+          "market": "AT",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2026-05-27"
+        }
+      ]
+    }
+  ],
+  "reliability": [],
+  "coverage": {
+    "recalls": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Fren yazılımı ve gösterge paneli çağrıları yazıldı. Yakıt pompası çağrısı leads içinde. KBA, Safety Gate ve Türkiye kaydı doğrudan açılmadı."
+    },
+    "engine": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "M15A için EGR soğutucusu bildirimi tek kaynaklı kaldı, leads içinde. 2ZR-FXE için yayımlanabilir kayıt bulunmadı. 1ZR-FAE araştırılmadı."
+    },
+    "transmission": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "1.5 CVT için uzman ya da resmi kayıt bulunmadı, yalnızca şikayet sitesi başlıkları görüldü."
+    },
+    "electrics": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "12 V akü konusu ADAC haberinde geçiyor, motor ve sayı belli olmadığı için leads içinde."
+    },
+    "battery": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "2ZR-FXE sürüş bataryası için yayımlanabilir kayıt bulunmadı. Arka motor kablosu paslanması aramada yalnızca RAV4 Hybrid ile çıktı."
+    },
+    "chassis": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "TÜV yorumundaki fren diski notu Auris ile birlikte verilmiş, nesle ayrılamadı, leads içinde."
+    },
+    "body": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "Tıkırtı bildirimleri yalnızca kullanıcı kaynaklı, leads içinde."
+    },
+    "reliability": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "ADAC tablosu açılamadı. Açılan TÜV 2026 haberinde Corolla için yaşa göre oran yok."
+    },
+    "price": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: toyota.com.tr Corolla Katalog 2026, güncel fiyat haberleri"
+    },
+    "consumption": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: toyota.com.tr Corolla Katalog 2026"
+    },
+    "safety": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Euro NCAP 2019 Toyota Corolla PDF raporu"
+    },
+    "dimensions": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: toyota.com.tr Corolla Katalog 2026"
+    },
+    "ownership": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: 2026 MTV tarifesi (Resmi Gazete metni)"
+    },
+    "warranty": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: toyota.com.tr Corolla Katalog 2026"
+    },
+    "popularity": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: ODMD 2026 satış haberleri"
+    }
+  }
+}

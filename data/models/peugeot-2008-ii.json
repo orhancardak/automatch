@@ -1,0 +1,464 @@
+{
+  "generationId": "peugeot-2008-ii",
+  "make": "Peugeot",
+  "model": "2008",
+  "generation": "II (P24)",
+  "producedFrom": null,
+  "producedTo": null,
+  "issues": [
+    {
+      "id": "2008-ii-puretech-wet-belt",
+      "title": {
+        "tr": "Eski 1.2 PureTech: yağ içinde çalışan triger kayışı erken yıpranabilir",
+        "en": "Earlier 1.2 PureTech: the timing belt running in oil can wear early"
+      },
+      "summary": {
+        "tr": "Kayış beklenenden önce bozulabilir ve yağ basıncı sorununa yol açabilir. Kayıt yalnızca kayışlı eski motoru kapsar, zincirli 1.2 Hybrid'i kapsamaz. Tarihler motorun üretim aralığıdır.",
+        "en": "The belt can degrade sooner than expected and cause an oil pressure problem. This covers only the earlier belt-driven engine, not the chain-driven 1.2 Hybrid. The dates are the engine's production window."
+      },
+      "component": "engine",
+      "appliesTo": {
+        "engineCodes": [
+          "EB2DTS"
+        ],
+        "transmissionCodes": [],
+        "producedFrom": "2014-04",
+        "producedTo": "2022-06",
+        "markets": [
+          "GB"
+        ]
+      },
+      "severity": "costly",
+      "evidence": "official",
+      "frequency": null,
+      "status": "unknown",
+      "fixedFrom": null,
+      "remedy": {
+        "tr": "Üretici Avrupa'da belirli koşullarla 10 yıla kadar ek garanti açıkladı, İngiltere sayfasındaki sınır 112.000 mil. Bunun Türkiye'de geçerli olup olmadığı doğrulanmadı.",
+        "en": "The maker announced extra cover in Europe for up to 10 years under certain conditions, with a 112,000-mile limit on the UK page. Whether it applies in Türkiye has not been verified."
+      },
+      "buyerCheck": {
+        "tr": "Bakım faturalarını, kullanılan yağın türünü ve kayış kontrolünü sorun. Yağ basıncı uyarısı çıktıysa aracı uzman görmeden almayın.",
+        "en": "Ask for service invoices, the oil grade used and proof of a belt inspection. If an oil pressure warning has appeared, have a specialist check the car first."
+      },
+      "repairCost": null,
+      "sources": [
+        {
+          "url": "https://www.peugeot.co.uk/content/dam/peugeot/uk/b2c/owners/customer-care/2025-02-11_PureTech-Terms-and-Conditions_UK_Aug-2025.pdf",
+          "title": "PureTech Terms and Conditions UK",
+          "publisher": "Peugeot UK",
+          "market": "GB",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": null
+        },
+        {
+          "url": "https://www.media.stellantis.com/uk-en/citroen/press/stellantis-extends-compensation-policy-for-european-consumers-claims-on-previous-generations-of-puretech-1-0-and-1-2-engines",
+          "title": "Stellantis extends compensation policy for PureTech 1.0 and 1.2 engines",
+          "publisher": "Stellantis",
+          "market": "EU",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2025-05-07"
+        },
+        {
+          "url": "https://italpassion.fr/en/guides/stellantis-1-2-puretech-engine-list-of-belt-driven-and-chain-driven-models",
+          "title": "Stellantis 1.2 PureTech engine: list of belt and chain models",
+          "publisher": "Italpassion",
+          "market": "EU",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": null
+        }
+      ]
+    },
+    {
+      "id": "2008-ii-puretech-oil-separator",
+      "title": {
+        "tr": "Eski 1.2 PureTech turbo: yağ ayırıcı kaynaklı fazla yağ tüketimi",
+        "en": "Earlier 1.2 PureTech turbo: high oil use linked to the oil separator"
+      },
+      "summary": {
+        "tr": "Motor normalden fazla yağ eksiltebilir. Üretici bunu Şubat 2018 ile Şubat 2023 arasında üretilen Euro 6.2 ve sonrası turbo motorlar için destek kapsamına aldı.",
+        "en": "The engine can use more oil than normal. The maker includes this in its support scheme for turbo engines of Euro 6.2 and later built from February 2018 to February 2023."
+      },
+      "component": "engine",
+      "appliesTo": {
+        "engineCodes": [
+          "EB2DTS"
+        ],
+        "transmissionCodes": [],
+        "producedFrom": "2018-02",
+        "producedTo": "2023-02",
+        "markets": [
+          "GB"
+        ]
+      },
+      "severity": "costly",
+      "evidence": "official",
+      "frequency": null,
+      "status": "unknown",
+      "fixedFrom": null,
+      "remedy": {
+        "tr": "Üretici Avrupa'da belirli koşullarla 10 yıla kadar ek garanti açıkladı, İngiltere sayfasındaki sınır 112.000 mil. Bunun Türkiye'de geçerli olup olmadığı doğrulanmadı.",
+        "en": "The maker announced extra cover in Europe for up to 10 years under certain conditions, with a 112,000-mile limit on the UK page. Whether it applies in Türkiye has not been verified."
+      },
+      "buyerCheck": {
+        "tr": "Yağ seviyesine bakın ve iki bakım arasında ne kadar yağ eklendiğini sorun.",
+        "en": "Check the oil level and ask how much oil was added between services."
+      },
+      "repairCost": null,
+      "sources": [
+        {
+          "url": "https://www.peugeot.co.uk/content/dam/peugeot/uk/b2c/owners/customer-care/2025-02-11_PureTech-Terms-and-Conditions_UK_Aug-2025.pdf",
+          "title": "PureTech Terms and Conditions UK",
+          "publisher": "Peugeot UK",
+          "market": "GB",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": null
+        },
+        {
+          "url": "https://www.media.stellantis.com/uk-en/citroen/press/stellantis-extends-compensation-policy-for-european-consumers-claims-on-previous-generations-of-puretech-1-0-and-1-2-engines",
+          "title": "Stellantis extends compensation policy for PureTech 1.0 and 1.2 engines",
+          "publisher": "Stellantis",
+          "market": "EU",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2025-05-07"
+        },
+        {
+          "url": "https://italpassion.fr/en/guides/stellantis-1-2-puretech-engine-list-of-belt-driven-and-chain-driven-models",
+          "title": "Stellantis 1.2 PureTech engine: list of belt and chain models",
+          "publisher": "Italpassion",
+          "market": "EU",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": null
+        }
+      ]
+    },
+    {
+      "id": "2008-ii-bluehdi-chain-wear",
+      "title": {
+        "tr": "1.5 BlueHDi dizel: eksantrik mili zinciri erken yıpranabilir",
+        "en": "1.5 BlueHDi diesel: the camshaft chain can wear early"
+      },
+      "summary": {
+        "tr": "Motordan alışılmadık ses ya da titreşim gelebilir. Zincir nadiren kopar ve araç güç kaybeder. Peugeot etkilenen üretimi Ekim 2017 ile Ocak 2023 arası olarak veriyor.",
+        "en": "The engine may make an unusual noise or vibrate. In rare cases the chain breaks and the car loses power. Peugeot gives the affected production as October 2017 to January 2023."
+      },
+      "component": "engine",
+      "appliesTo": {
+        "engineCodes": [
+          "DV5"
+        ],
+        "transmissionCodes": [],
+        "producedFrom": "2017-10",
+        "producedTo": "2023-01",
+        "markets": [
+          "GB",
+          "DE"
+        ]
+      },
+      "severity": "strands",
+      "evidence": "official",
+      "frequency": null,
+      "status": "recall_remedy",
+      "fixedFrom": null,
+      "remedy": {
+        "tr": "Çağrı kapsamında yazılım güncellenir, zincir sesi ölçülür ve gerekirse 8 mm zincir takılır. İngiltere'de bakım koşuluyla 10 yıl ya da 150.000 mile kadar ek garanti var, Türkiye'de geçerliliği doğrulanmadı.",
+        "en": "Under the recall the software is updated, the chain noise is measured and an 8 mm chain is fitted if needed. The UK offers extra cover up to 10 years or 150,000 miles if the car was serviced on schedule. Whether it applies in Türkiye has not been verified."
+      },
+      "buyerCheck": {
+        "tr": "Yetkili serviste çağrının yapılıp yapılmadığını şasi numarasıyla sorun. Motoru soğukken çalıştırıp sesini dinleyin.",
+        "en": "Ask an authorised dealer to check by VIN whether the recall was done. Start the engine cold and listen to it."
+      },
+      "repairCost": null,
+      "sources": [
+        {
+          "url": "https://www.peugeot.co.uk/owners/Peugeot-1-5-blue-hdi-key-information.html",
+          "title": "Peugeot 1.5 BlueHDi key information",
+          "publisher": "Peugeot UK",
+          "market": "GB",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": null
+        },
+        {
+          "url": "https://www.auto-motor-und-sport.de/verkehr/kaputte-steuerkette-rueckruf-fuer-8-peugeot-modelle/",
+          "title": "Peugeot-Rückruf wegen Steuerkette",
+          "publisher": "auto motor und sport",
+          "market": "DE",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2025-07-31"
+        }
+      ]
+    }
+  ],
+  "recalls": [
+    {
+      "id": "2008-ii-fuel-rail-connection",
+      "market": "DE",
+      "authority": "KBA",
+      "number": null,
+      "date": "2025-08",
+      "title": {
+        "tr": "Yüksek basınçlı yakıt hattı bağlantısı",
+        "en": "High-pressure fuel line connection"
+      },
+      "risk": {
+        "tr": "Bağlantı yeterince sıkılmamış olabilir. Sızan yakıt sıcak motor parçalarında tutuşabilir.",
+        "en": "The connection may not be tight enough. Leaking fuel can ignite on hot engine parts."
+      },
+      "remedy": {
+        "tr": "Serviste bağlantılar sıkılır. Tarih aralığı Peugeot'nun tüm etkilenen modelleri içindir. Kaynaklar zincirli yeni 1.2 motoru anlatır, kayışlı eski motoru değil.",
+        "en": "A workshop tightens the connections. The date range is for all affected Peugeot models. The sources describe the newer chain-driven 1.2 engine, not the older belt-driven one."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2022-10-26",
+        "producedTo": "2025-04-24",
+        "markets": [
+          "DE",
+          "AU",
+          "FR"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.adac.de/news/auto-rueckruf-stellantis-brandgefahr/",
+          "title": "Brandgefahr: Rückruf bei über 85.000 Autos von Stellantis",
+          "publisher": "ADAC",
+          "market": "DE",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2026-02-24"
+        },
+        {
+          "url": "https://www.vehiclerecalls.gov.au/recalls/rec-006397",
+          "title": "REC-006397: Peugeot 308, 408, 2008 (P24), 3008, 5008",
+          "publisher": "Australian Government",
+          "market": "AU",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": null
+        },
+        {
+          "url": "https://www.fiches-auto.fr/articles-auto/nouveautes-automobiles/s-3717-rappel-12-puretech-gen3-pour-risque-d-incendie.php",
+          "title": "Rappel 1.2 PureTech Gen3 pour risque d'incendie",
+          "publisher": "Fiches-auto",
+          "market": "FR",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": null
+        },
+        {
+          "url": "https://www.auto-motor-und-sport.de/verkehr/mega-rueckruf-stellantis-brandgefahr-bei-opel-peugeot-fiat-und-co/",
+          "title": "Mega-Rückruf Stellantis: Brandgefahr",
+          "publisher": "auto motor und sport",
+          "market": "DE",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2025-09-16"
+        }
+      ]
+    },
+    {
+      "id": "2008-ii-48v-starter-generator",
+      "market": "AU",
+      "authority": "Australian Government",
+      "number": "REC-006684",
+      "date": "2026-04",
+      "title": {
+        "tr": "48 V marş jeneratörü ile partikül filtresi borusu arasındaki boşluk",
+        "en": "Gap between the 48 V starter generator and the particulate filter pipe"
+      },
+      "risk": {
+        "tr": "Boşluk az olabilir. Islak koşulda elektrik arkı, aşırı ısınma ve yangın riski doğabilir.",
+        "en": "The gap may be too small. In wet conditions this can cause an electric arc, overheating and a fire risk."
+      },
+      "remedy": {
+        "tr": "Koruma kapağı daha iyi yalıtılmış olanla değiştirilir ve boşluk kontrol edilir. Yalnızca 48 V hibrit sürümleri ilgilendirir. Üretim aralığı yaklaşıktır, kaynaklar 2023 ortası ile 2026 başı der. Numara Avustralya kaydına, tarih Almanya'daki habere aittir.",
+        "en": "The protective cap is replaced with a better insulated one and the gap is checked. It concerns only the 48 V hybrid versions. The production range is approximate, as the sources say mid-2023 to early 2026. The number is from the Australian record, the date from the German report."
+      },
+      "appliesTo": {
+        "engineCodes": [],
+        "transmissionCodes": [],
+        "producedFrom": "2023-06",
+        "producedTo": "2026-03",
+        "markets": [
+          "AU",
+          "DE"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.vehiclerecalls.gov.au/recalls/rec-006684",
+          "title": "REC-006684: Peugeot 2008 2024 - 2026",
+          "publisher": "Australian Government",
+          "market": "AU",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": null
+        },
+        {
+          "url": "https://www.adac.de/news/auto-rueckruf-stellantis-benziner/",
+          "title": "Stellantis startet Rückruf für 1,2-Liter-Mildhybrid-Benziner",
+          "publisher": "ADAC",
+          "market": "DE",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2026-04-01"
+        },
+        {
+          "url": "https://www.haberturk.com/stellantis-700-bin-araci-geri-cagirdi-3874245-ekonomi",
+          "title": "Stellantis 700 bin aracı geri çağırdı",
+          "publisher": "Habertürk",
+          "market": "TR",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2026-04-02"
+        }
+      ]
+    },
+    {
+      "id": "2008-ii-bluehdi-camshaft-chain",
+      "market": "DE",
+      "authority": "KBA",
+      "number": "15290R",
+      "date": "2025-06",
+      "title": {
+        "tr": "1.5 BlueHDi eksantrik mili zinciri",
+        "en": "1.5 BlueHDi camshaft chain"
+      },
+      "risk": {
+        "tr": "Zincir yıpranıp en kötü durumda kopabilir ve motor durabilir.",
+        "en": "The chain can wear and in the worst case break, and the engine can stop."
+      },
+      "remedy": {
+        "tr": "Yazılım güncellenir ve motor sesi ölçülür. Sonuca göre yağ türü değiştirilir ya da 8 mm zincir takılır. Peugeot'nun kampanya kodu MXL.",
+        "en": "The software is updated and the engine noise is measured. Depending on the result, a different oil is used or an 8 mm chain is fitted. Peugeot's campaign code is MXL."
+      },
+      "appliesTo": {
+        "engineCodes": [
+          "DV5"
+        ],
+        "transmissionCodes": [],
+        "producedFrom": "2017-10-02",
+        "producedTo": "2023-01-31",
+        "markets": [
+          "DE",
+          "GB"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.auto-motor-und-sport.de/verkehr/kaputte-steuerkette-rueckruf-fuer-8-peugeot-modelle/",
+          "title": "Peugeot-Rückruf wegen Steuerkette",
+          "publisher": "auto motor und sport",
+          "market": "DE",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": "2025-07-31"
+        },
+        {
+          "url": "https://www.peugeot.co.uk/owners/Peugeot-1-5-blue-hdi-key-information.html",
+          "title": "Peugeot 1.5 BlueHDi key information",
+          "publisher": "Peugeot UK",
+          "market": "GB",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": null
+        }
+      ]
+    }
+  ],
+  "reliability": [
+    {
+      "source": "TUV",
+      "year": 2026,
+      "carAge": {
+        "tr": "2-3 yaş",
+        "en": "2-3 years"
+      },
+      "result": {
+        "tr": "Muayenede önemli kusur oranı %6,1, tüm araçların ortalaması %6,5. Kaynak nesil ayrımı yapmıyor. Bu bir arıza oranı değildir.",
+        "en": "6.1% had significant defects at inspection, against an average of 6.5% for all cars. The source does not split generations. This is not a breakdown rate."
+      },
+      "sample": null,
+      "sources": [
+        {
+          "url": "https://www.autobild.de/artikel/peugeot-2008-gebraucht-schwachstellen-maengel-staerken-28135959.html",
+          "title": "Peugeot 2008 gebraucht: Schwachstellen, Mängel, Stärken",
+          "publisher": "AUTO BILD",
+          "market": "DE",
+          "retrievedAt": "2026-12-27",
+          "publishedAt": null
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "recalls": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Üç çağrı yazıldı. KBA, Safety Gate ve Türkiye kaydı doğrudan açılmadı."
+    },
+    "engine": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "Kayışlı eski 1.2 PureTech için iki, 1.5 BlueHDi için bir kayıt. Yeni zincirli motordaki eksantrik mili konusu leads içinde."
+    },
+    "transmission": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "e-DCS6 bildirimleri kullanıcı yorumlarına dayanıyor, leads içinde."
+    },
+    "electrics": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "Ekran arızası notu tek kaynaklı, leads içinde."
+    },
+    "battery": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "1.2 Hybrid 48 V bataryası için yayımlanabilir kayıt bulunmadı. Elektrikli e-2008 bu çalışmanın dışında."
+    },
+    "chassis": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "TÜV yorumunda ön salıncak bağlantısı notu var, tek kaynak, leads içinde."
+    },
+    "body": {
+      "status": "searched_none",
+      "checkedAt": "2026-12-27",
+      "note": "Arka lambada nem notu tek kaynaklı, leads içinde."
+    },
+    "reliability": {
+      "status": "found",
+      "checkedAt": "2026-12-27",
+      "note": "TÜV 2026, 2-3 yaş yazıldı. 4-5 yaş ilk nesille karışabileceği için yazılmadı. ADAC tablosu açılamadı."
+    },
+    "price": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Peugeot Aralık 2026 fiyat listesi haberleri"
+    },
+    "consumption": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Stellantis Türkiye 2008 48V Hibrit basın bülteni"
+    },
+    "safety": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Euro NCAP 2019 Peugeot 2008 PDF raporu"
+    },
+    "dimensions": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Peugeot 2008 teknik katalog"
+    },
+    "ownership": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: 2026 MTV tarifesi (Resmi Gazete metni)"
+    },
+    "warranty": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: Stellantis Türkiye garanti bilgisi"
+    },
+    "popularity": {
+      "status": "blocked",
+      "checkedAt": "2026-12-27",
+      "note": "Arama yapıldı, bulunan kaynaklar açılamadı (saatlik sayfa açma sınırı doldu), değer yazılmadı. Açılacak: ODMD 2026 satış haberleri"
+    }
+  }
+}
