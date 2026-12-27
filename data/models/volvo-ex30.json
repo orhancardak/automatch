@@ -22,8 +22,8 @@
         "en": "A battery cell can overheat and cause a fire."
       },
       "remedy": {
-        "tr": "Etkilenen batarya modülleri değiştirilir. Volvo, o zamana kadar şarjı %70 ile sınırlamayı söylüyor. Haberlere göre Volvo Türkiye, Türkiye'de satılan EX30'ların kapsamda olmadığını açıkladı. Emin olmak için yetkili servise şasi numarasıyla sorun.",
-        "en": "Affected battery modules are replaced. Until then Volvo says to limit charging to 70%. According to news reports, Volvo Türkiye said the EX30s sold in Türkiye are not included. To be sure, ask an authorised dealer to check the VIN."
+        "tr": "Etkilenen batarya modülleri değiştirilir. Volvo, o zamana kadar şarjı %70 ile sınırlamayı söylüyor. Volvo Türkiye daha önceki bir çağrı için Türkiye'deki araçların kapsamda olmadığını söylemişti. Bu çağrının Türkiye'yi kapsayıp kapsamadığı bilinmiyor, yetkili servise şasi numarasıyla sorun.",
+        "en": "Affected battery modules are replaced. Until then Volvo says to limit charging to 70%. For an earlier recall Volvo Türkiye said cars sold in Türkiye were not included. Whether this one covers Türkiye is not known, so ask an authorised dealer to check the VIN."
       },
       "appliesTo": {
         "engineCodes": [],
