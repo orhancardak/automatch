@@ -56,7 +56,7 @@ export function BodyField({ value, onChange, hideLegend }: Many<BodyType>) {
       <Opt type="checkbox" name={name} checked={value?.length === 0} onChange={() => onChange([])}>{t("common.any")}</Opt>
       {BODY_TYPES.map((b) => (
         <Opt key={b} type="checkbox" name={name} checked={!!value?.includes(b)} onChange={() => onChange(toggle(BODY_TYPES, value, b))}>
-          <CarShape body={b} className="w-12 !text-current" />{t(`body.${b}`)}
+          <CarShape small body={b} className="w-12 !text-current" />{t(`body.${b}`)}
         </Opt>
       ))}
     </Group>

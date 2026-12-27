@@ -2,7 +2,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { DEFAULT_WEIGHT } from "@/lib/engine";
 import { CRITERIA } from "@/lib/engine/domain";
-import type { Car, Criterion, CriterionResult, Elimination, Powertrain, Preferences, RankedCar } from "@/lib/engine/types";
+import type { Car, Criterion, CriterionResult, Elimination, Part, Powertrain, Preferences, RankedCar, RankResult } from "@/lib/engine/types";
 import { chargingMatters, type Choice } from "./state/choice";
 import { formatters, rawText } from "./format";
 
@@ -71,13 +71,15 @@ export function useWords() {
       }
     }
   }
-  return { t, f, locale, criterion, fuelOf, raw, fact, onlyByWeight, reason, preference };
+  /** One price, or the lowest and highest found. */
+  const partPrice = (p: Pick<Part, "minTry" | "maxTry">) => (p.minTry === p.maxTry ? f.money(p.minTry) : t("part.range", { min: f.money(p.minTry), max: f.money(p.maxTry) }));
+  return { t, f, locale, partPrice, criterion, fuelOf, raw, fact, onlyByWeight, reason, preference };
 }
 export type Words = ReturnType<typeof useWords>;
 
 export const visibleTags = (c: Choice): TagKey[] => ["budgetTry", "kmPerYear", "cityShare", "people", "powertrains", "transmissions", "bodyTypes", ...(chargingMatters(c.prefs) ? (["canCharge"] as const) : []), "weights"];
 
-/** Packages of one model stay together under the best one. Ranks are not touched. */
+/** Packages of one model stay together under the best one. */
 export function groupByModel(ranked: RankedCar[]): { best: RankedCar; others: RankedCar[] }[] {
   const groups = new Map<string, { best: RankedCar; others: RankedCar[] }>();
   for (const r of ranked) {
@@ -85,4 +87,14 @@ export function groupByModel(ranked: RankedCar[]): { best: RankedCar; others: Ra
     if (g) g.others.push(r); else groups.set(key, { best: r, others: [] });
   }
   return [...groups.values()];
+}
+
+/**
+ * The same ranking with one car per model, numbered 1, 2, 3 as the list shows it. For the "before" side of a
+ * comparison, pass the ranking on screen as `like`, so that each model is represented by the same package.
+ */
+export function oneCarPerModel(result: RankResult, like: RankResult = result): RankResult {
+  const shown = new Map(groupByModel(like.ranked).map((g) => [carName(g.best.car), g.best.car.id]));
+  const own = new Map(result.ranked.map((r) => [r.car.id, r]));
+  return { ...result, ranked: groupByModel(result.ranked).map((g, i) => ({ ...(own.get(shown.get(carName(g.best.car)) ?? "") ?? g.best), rank: i + 1 })) };
 }

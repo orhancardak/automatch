@@ -27,16 +27,19 @@ export function PreferenceEditor({ field, choice, onChange, hideLegend }: { fiel
 export function PreferenceTags({ choice, onChange }: { choice: Choice; onChange: (c: Choice) => void }) {
   const { t, preference } = useWords();
   const [open, setOpen] = useState<TagKey | null>(null);
+  const [all, setAll] = useState(false);
   const panel = useId();
   const values = { ...withoutBudget(choice), budgetTry: choice.prefs.budgetTry };
   const custom = Object.keys(choice.prices).length > 0;
+  // On a phone the untouched defaults wait behind one button, so the cars start higher up.
+  const untouched = visibleTags(choice).filter((k) => k !== "budgetTry" && choice.prefs[k] === undefined).length;
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
       <ul className="flex flex-wrap gap-2">
         {visibleTags(choice).map((k) => {
           const given = choice.prefs[k] !== undefined, missing = k === "budgetTry" && !given;
           return (
-            <li key={k} className="max-w-full">
+            <li key={k} className={`max-w-full ${given || missing || all ? "" : "max-sm:hidden"}`}>
               <button type="button" aria-expanded={open === k} aria-controls={open === k ? panel : undefined} onClick={() => setOpen(open === k ? null : k)}
                 className={`flex min-h-11 items-center gap-2 rounded-field border-2 px-2.5 py-1.5 text-left leading-tight hover:bg-soft sm:px-3 ${missing ? "border-bad" : given ? "border-accent" : "border-dashed border-edge"} ${open === k ? "bg-soft" : ""}`}>
                 <span><span className="text-muted">{t(`tag.name.${k}`)}: </span><span className="font-semibold">{preference(k, values)}</span>{!given && !missing && <span className="text-muted"> ({t("tag.default")})</span>}</span>
@@ -45,6 +48,7 @@ export function PreferenceTags({ choice, onChange }: { choice: Choice; onChange:
             </li>
           );
         })}
+        {untouched > 0 && !all && <li className="sm:hidden"><button type="button" className="btn !min-h-11 !border-dashed !px-2.5 font-semibold" onClick={() => setAll(true)}>{t("tag.showDefaults", { n: untouched })}</button></li>}
         {custom && (
           <li>
             <button type="button" onClick={() => onChange({ ...choice, prices: {} })} className="flex min-h-11 items-center gap-2 rounded-field border-2 border-accent px-3 py-1.5 text-left leading-tight hover:bg-soft">

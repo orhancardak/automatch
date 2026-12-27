@@ -22,7 +22,18 @@ function matches(car: Car, f: Filters, words: string[]) {
   return words.every((w) => text.includes(w)) && (!f.fuels.length || f.fuels.includes(car.powertrain)) && (!f.bodies.length || f.bodies.includes(car.bodyType))
     && (!f.gears.length || f.gears.includes(car.transmission)) && (f.seats === undefined || car.seats >= f.seats) && (!f.make || car.make === f.make);
 }
-const inPrice = (car: Car, f: Filters) => (f.min === undefined && f.max === undefined) || (car.priceTry !== null && car.priceTry >= (f.min ?? 0) && car.priceTry <= (f.max ?? Infinity));
+/** Filters on values that can be missing. Null means "we cannot tell", which is said on the page instead of being hidden. */
+function measured(car: Car, f: Filters): boolean | null {
+  // Litres mean nothing for an electric car, so this filter leaves them out on purpose.
+  if (f.litres !== undefined && car.powertrain === "bev") return false;
+  const checks: [number | null, boolean, (v: number) => boolean][] = [
+    [car.priceTry, f.min !== undefined || f.max !== undefined, (v) => v >= (f.min ?? 0) && v <= (f.max ?? Infinity)],
+    [consumptionOf(car), f.litres !== undefined, (v) => v <= f.litres!], [car.bootLitres, f.boot !== undefined, (v) => v >= f.boot!],
+  ];
+  const on = checks.filter(([, active]) => active);
+  if (on.some(([v, , ok]) => v !== null && !ok(v))) return false;
+  return on.some(([v]) => v === null) ? null : true;
+}
 
 /** Litres and kWh cannot be put on one scale: electric cars come first by kWh, the rest follow by litres. */
 const consumptionOf = (c: Car) => (c.powertrain === "bev" ? c.consumption.electricCombined : c.powertrain === "phev" ? c.consumption.chargeSustaining : c.consumption.fuelCombined);
@@ -31,6 +42,18 @@ function sorted(cars: Car[], sort: Filters["sort"]) {
   const group = (c: Car) => (key(c) === null ? 2 : sort === "consumption" && c.powertrain !== "bev" ? 1 : 0);
   return [...cars].sort((a, b) => group(a) - group(b) || (key(a) ?? 0) - (key(b) ?? 0) || fullName(a).localeCompare(fullName(b), "tr"));
 }
+
+/** Packages of one model under the one that comes first in the chosen order. */
+function byModel(cars: Car[]): Car[][] {
+  const groups = new Map<string, Car[]>();
+  for (const c of cars) groups.set(carName(c), [...(groups.get(carName(c)) ?? []), c]);
+  return [...groups.values()];
+}
+
+/** Everyday wishes, each one an exact condition that is written on the button. */
+const QUICK = { price: 2_000_000, seats: 7, litres: 5, boot: 500 } as const;
+const HYBRIDS = ["hybrid", "phev"] as const;
+const same = (a: readonly string[], b: readonly string[]) => a.length === b.length && b.every((x) => a.includes(x));
 
 /** Static page: plain list first, the address is read in the browser. */
 export function CatalogStatic({ cars }: { cars: Car[] }) {
@@ -49,11 +72,25 @@ function View({ cars, filters, carry, compare }: { cars: Car[]; filters: Filters
   const { t, f, fuelOf } = useWords();
   const id = useId();
   const [open, setOpen] = useState(false), [count, setCount] = useState(PAGE);
-  const { list, noPrice } = useMemo(() => {
+  const { list, groups, unknown } = useMemo(() => {
     const fit = cars.filter((c) => matches(c, filters, plain(filters.q).split(/\s+/).filter(Boolean)));
-    const list = fit.filter((c) => inPrice(c, filters));
-    return { list: sorted(list, filters.sort), noPrice: filters.min === undefined && filters.max === undefined ? 0 : fit.filter((c) => c.priceTry === null).length };
+    const list = sorted(fit.filter((c) => measured(c, filters) === true), filters.sort);
+    return { list, groups: byModel(list), unknown: fit.filter((c) => measured(c, filters) === null).length };
   }, [cars, filters]);
+  const quick: { key: "price" | "seats" | "litres" | "boot" | "electric" | "hybrid"; on: boolean; patch: Partial<Filters>; off: Partial<Filters> }[] = [
+    { key: "price", on: filters.max === QUICK.price, patch: { max: QUICK.price }, off: { max: undefined } },
+    { key: "litres", on: filters.litres !== undefined, patch: { litres: QUICK.litres }, off: { litres: undefined } },
+    { key: "boot", on: filters.boot !== undefined, patch: { boot: QUICK.boot }, off: { boot: undefined } },
+    { key: "seats", on: filters.seats === QUICK.seats, patch: { seats: QUICK.seats }, off: { seats: undefined } },
+    { key: "electric", on: same(filters.fuels, ["bev"]), patch: { fuels: ["bev"], litres: undefined }, off: { fuels: [] } },
+    { key: "hybrid", on: same(filters.fuels, HYBRIDS), patch: { fuels: [...HYBRIDS] }, off: { fuels: [] } },
+  ];
+  const quickText = { price: f.money(QUICK.price), seats: String(QUICK.seats), litres: t("unit.fuelPer100", { v: f.n(filters.litres ?? QUICK.litres, 1) }), boot: t("unit.litres", { v: f.n(filters.boot ?? QUICK.boot) }), electric: "", hybrid: "" };
+  const facts = (c: Car) => [
+    ...(c.powertrain === "bev" || c.powertrain === "phev" ? [c.consumption.electricCombined === null ? null : t("unit.electricPer100", { v: f.n(c.consumption.electricCombined, 1) })] : []),
+    ...(c.powertrain === "bev" ? [] : [consumptionOf(c) === null ? null : t("unit.fuelPer100", { v: f.n(consumptionOf(c)!, 1) })]),
+    c.bootLitres === null ? null : t("catalog.boot", { v: f.n(c.bootLitres) }), c.ncap === null ? null : t("catalog.ncap", { v: f.n(ncapAverage(c)!, 1) }),
+  ].filter((x) => x !== null);
   const makes = [...new Set(cars.map((c) => c.make))].sort((a, b) => a.localeCompare(b, "tr"));
   const active = Object.values(writeFilters({ ...filters, q: "", sort: "priceAsc" })).filter((v) => v !== null).length;
   const reset = () => updateUrl({ ...writeFilters(NO_FILTERS) });
@@ -72,6 +109,15 @@ function View({ cars, filters, carry, compare }: { cars: Car[]; filters: Filters
           <select id={`${id}-s`} className="input" value={filters.sort} onChange={(e) => set({ sort: e.target.value as Filters["sort"] })}>{SORTS.map((s) => <option key={s} value={s}>{t(`catalog.sortBy.${s}`)}</option>)}</select>
         </div>
       </div>
+      <ul aria-label={t("catalog.quickLabel")} className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        {quick.map((x) => (
+          <li key={x.key}>
+            <button type="button" aria-pressed={x.on} onClick={() => set(x.on ? x.off : x.patch)} className="btn h-full w-full !justify-start !px-3 text-left aria-pressed:!bg-accent aria-pressed:text-on-accent">
+              <span>{t(`catalog.quick.${x.key}.name`)}<span className={`block text-[0.9375rem] font-normal ${x.on ? "" : "text-muted"}`}>{t(`catalog.quick.${x.key}.means`, { v: quickText[x.key] })}</span></span>
+            </button>
+          </li>
+        ))}
+      </ul>
       <div className="grid gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
         <aside aria-label={t("catalog.filters")}>
           <button type="button" className="btn w-full lg:hidden" aria-expanded={open} aria-controls={`${id}-f`} onClick={() => setOpen(!open)}>{active ? t("catalog.filtersOn", { n: active }) : t("catalog.filters")}</button>
@@ -94,31 +140,43 @@ function View({ cars, filters, carry, compare }: { cars: Car[]; filters: Filters
           </div>
         </aside>
         <section aria-labelledby={`${id}-c`}>
-          <h2 id={`${id}-c`} className="!text-xl"><span role="status">{t("catalog.count", { n: list.length })}</span></h2>
-          {noPrice > 0 && <p className="mt-1 text-muted">{t("catalog.noPriceHidden", { n: noPrice })}</p>}
+          <h2 id={`${id}-c`} className="!text-xl"><span role="status">{t("catalog.count", { n: list.length })}{groups.length < list.length && `, ${t("catalog.models", { n: groups.length })}`}</span></h2>
+          {unknown > 0 && <p className="mt-1 text-muted">{t("catalog.unknownHidden", { n: unknown })}</p>}
+          {filters.litres !== undefined && <p className="mt-1 text-muted">{t("catalog.litresNote")}</p>}
           {filters.sort === "consumption" && <p className="mt-1 text-muted">{t("catalog.consumptionNote")}</p>}
           {!cars.length ? <p className="mt-4">{t("common.emptyCatalog")}</p> : !list.length && (
             <div className="mt-4 grid justify-items-start gap-3"><p>{t("catalog.none")}</p><button type="button" className="btn" onClick={reset}>{t("catalog.clear")}</button></div>
           )}
-          <ul className="mt-4">
-            {list.slice(0, count).map((c) => (
-              <li key={c.id} className="grid items-center gap-x-6 gap-y-3 border-t border-line py-5 sm:grid-cols-[6.5rem_minmax(0,1fr)_auto]">
-                <CarShape body={c.bodyType} className="hidden w-full sm:block" />
+          <ul className="mt-3">
+            {groups.slice(0, count).map(([c, ...others]) => c && (
+              <li key={carName(c)} className="grid gap-x-6 gap-y-1 border-t border-line py-4 sm:grid-cols-[8.5rem_minmax(0,1fr)_auto]">
+                <CarShape body={c.bodyType} className="hidden w-full self-center sm:block" />
                 <div>
-                  <h3><Link href={{ pathname: "/cars/[slug]", params: { slug: c.slug }, query: carry }} className="underline-offset-4 hover:underline">{carName(c)} <span className="block font-normal">{c.trim}</span></Link></h3>
-                  <p className="text-muted">{f.list([String(c.modelYear), fuelOf(c), t(`gear.${c.transmission}`), t(`body.${c.bodyType}`)])}</p>
-                  <p>{f.list([
-                    ...(c.powertrain === "bev" || c.powertrain === "phev" ? [c.consumption.electricCombined === null ? null : t("unit.electricPer100", { v: f.n(c.consumption.electricCombined, 1) })] : []),
-                    ...(c.powertrain === "bev" ? [] : [consumptionOf(c) === null ? null : t("unit.fuelPer100", { v: f.n(consumptionOf(c)!, 1) })]),
-                    c.bootLitres === null ? null : t("catalog.boot", { v: f.n(c.bootLitres) }), t("catalog.seats", { n: c.seats }),
-                    c.ncap === null ? null : t("catalog.ncap", { v: f.n(ncapAverage(c)!, 1) }),
-                  ].filter((x) => x !== null))}</p>
+                  <h3><Link href={{ pathname: "/cars/[slug]", params: { slug: c.slug }, query: carry }} className="text-xl underline-offset-4 hover:underline">{carName(c)}<span className="block text-base font-normal">{c.trim}</span></Link></h3>
+                  <p className="text-muted">{f.list([String(c.modelYear), fuelOf(c), t(`gear.${c.transmission}`), t(`body.${c.bodyType}`), t("catalog.seats", { n: c.seats })])}</p>
+                  <p>{f.list(facts(c))}</p>
                 </div>
-                <div className="grid gap-3 sm:justify-items-end sm:text-right"><div><PriceLine car={c} /></div><CompareButton car={c} compare={compare} /></div>
+                <div className="flex flex-wrap items-start justify-between gap-3 max-sm:mt-2 sm:flex-col sm:items-end sm:justify-start sm:text-right"><div><PriceLine car={c} /></div><CompareButton car={c} compare={compare} /></div>
+                {others.length > 0 && (
+                  <details className="disclosure sm:col-span-2 sm:col-start-2">
+                    <summary>{t("catalog.others", { n: others.length })}<span className="sr-only">: {carName(c)}</span></summary>
+                    <ul className="pb-1">
+                      {others.map((o) => (
+                        <li key={o.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 border-t border-line py-2">
+                          <div>
+                            <Link href={{ pathname: "/cars/[slug]", params: { slug: o.slug }, query: carry }} className="link">{o.trim}</Link>
+                            <p className="leading-snug text-muted">{f.list([fuelOf(o), t(`gear.${o.transmission}`), ...facts(o)])}</p>
+                          </div>
+                          <div className="grid justify-items-end gap-1"><span className="whitespace-nowrap font-bold">{o.priceTry === null ? <span className="font-normal text-muted">{t("common.priceUnknown")}</span> : f.money(o.priceTry)}</span><CompareButton car={o} compare={compare} small /></div>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
               </li>
             ))}
           </ul>
-          {list.length > count && <button type="button" className="btn mt-5" onClick={() => setCount(count + PAGE)}>{t("common.more", { n: list.length - count })}</button>}
+          {groups.length > count && <button type="button" className="btn mt-5" onClick={() => setCount(count + PAGE)}>{t("catalog.moreModels", { n: groups.length - count })}</button>}
         </section>
       </div>
       <CompareBar cars={cars} compare={compare} carry={carry} />

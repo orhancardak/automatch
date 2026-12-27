@@ -13,10 +13,10 @@ export default async function Page({ params }: Props) {
   setRequestLocale(locale as Locale);
   const t = await getTranslations();
   return (
-    <div className="wrap py-10 sm:py-14">
-      <PageHead title={t("results.title")} lead={t("results.lead")} />
+    <div className="wrap py-7 sm:py-10">
+      <PageHead title={t("results.title")} />
       <Suspense fallback={<Loading text={t("common.loading")} />}>
-        <Results catalog={{ cars: cars.map(lightCar), models: models.map(lightModel), assumptions: assumptionsFile }} />
+        <Results catalog={{ cars: cars.map(lightCar), models: models.map((m) => lightModel(m)), assumptions: assumptionsFile }} />
       </Suspense>
     </div>
   );

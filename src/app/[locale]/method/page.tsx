@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SourceLink } from "@/components/detail";
 import { formatters } from "@/components/format";
+import { FactorNote } from "@/components/score-parts";
 import { PageHead, pageMeta } from "@/components/page-parts";
 import { Link, type Locale } from "@/i18n/routing";
 import { DEFAULT_HOME_CHARGE_SHARE, DEFAULT_PHEV_ELECTRIC_SHARE, SHORT_TRIPS, EMISSIONS, MIN_DATA_SHARE, OLD_PRICE_DAYS, PERFORMANCE, PRICE, RUNNING_COST, SPACE } from "@/lib/engine";
@@ -48,6 +49,7 @@ export default async function Page({ params }: Props) {
           </dl>
           <h3 className="mt-8">{t("method.factorTitle")}</h3>
           <p className="mt-2">{t("method.factorText")}</p>
+          <p className="mt-3 font-semibold"><FactorNote file={assumptionsFile} /></p>
           <dl className="mt-4">
             {POWERTRAINS.map((k) => { const x = assumptionsFile.realWorldFactor[k]; return <div key={k} className="grid gap-x-8 border-t border-line py-3.5 sm:grid-cols-[14rem_7rem_minmax(0,1fr)]"><dt>{t(`fuel.${k}`)}</dt><dd className="font-bold">{f.n(x?.value ?? 1, 2)}</dd><dd>{x ? <SourceLink source={x.source} /> : t("cost.factoryShort")}</dd></div>; })}
           </dl>

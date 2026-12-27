@@ -8,10 +8,11 @@ import { PriceField } from "./fields/number-field";
 import { ChargeField, WeightsField } from "./fields/options";
 import { RangeField } from "./fields/range-field";
 import { Icon } from "./icons";
+import { FactorNote } from "./score-parts";
 import { Movement, NeedBudget } from "./results";
 import { compact, EMPTY_CHOICE, mergeChoice, PRICE_KEYS, readChoice, SCENARIO_PREFIX, writeChoice, writeCompare, type PriceKey } from "./state/choice";
 import { patchUrl, updateUrl, useAssumptions, useChoice, useRanking, type Catalog } from "./state/use-choice";
-import { carName, fullName, useWords } from "./words";
+import { fullName, oneCarPerModel, useWords } from "./words";
 
 const PAGE = 10;
 const set = (patch: Parameters<typeof patchUrl>[0]) => patchUrl(patch, "replace", SCENARIO_PREFIX);
@@ -31,11 +32,12 @@ export function Scenario({ catalog }: { catalog: Catalog }) {
   const [count, setCount] = useState(PAGE), [every, setEvery] = useState(false);
   const changes = useMemo(() => (before && after ? compareRanks(before, after) : []), [before, after]);
 
+  const perModel = useMemo(() => (before && after ? compareRanks(oneCarPerModel(before, after), oneCarPerModel(after)) : []), [before, after]);
+
   if (!before || !after) return <NeedBudget choice={base} />;
   const p = after.preferences, changed = Object.keys(compact(writeChoice(over))).length > 0;
   const cars = new Map(catalog.cars.map((c) => [c.id, c]));
-  const seen = new Set<string>();
-  const rows = every ? changes : changes.filter((c) => { const name = carName(cars.get(c.id)!); if (seen.has(name)) return false; seen.add(name); return true; });
+  const rows = every ? changes : perModel;
   const oldTop = before.ranked[0], newTop = after.ranked[0];
 
   return (
@@ -85,6 +87,7 @@ export function Scenario({ catalog }: { catalog: Catalog }) {
               {rows.slice(0, count).map((c) => <Row key={c.id} change={c} changed={changed} car={cars.get(c.id)!} carry={carry} />)}
             </tbody>
           </table>
+          <p className="mt-4 max-w-[75ch] text-muted"><FactorNote file={catalog.assumptions} /></p>
           <div className="mt-5 flex flex-wrap gap-3">
             {rows.length > count && <button type="button" className="btn" onClick={() => setCount(count + PAGE)}>{t("common.more", { n: rows.length - count })}</button>}
             {(every || rows.length < changes.length) && <button type="button" className="btn" onClick={() => setEvery(!every)}>{t(every ? "scenario.showBest" : "scenario.showEvery")}</button>}
@@ -108,8 +111,8 @@ function Row({ change: c, changed, car, carry }: { change: RankChange; changed: 
         <Link href={{ pathname: "/cars/[slug]", params: { slug: car.slug }, query: carry }} className="font-semibold underline-offset-4 hover:underline">{fullName(car)}</Link>
         {changed && c.after !== null && <span className="block font-normal"><Movement change={c} /></span>}
       </th>
-      <td role="cell" className={cell}>{label(t("scenario.before"))}{place(c.before, c.totalBefore)}</td>
-      <td role="cell" className={cell}>{label(t("scenario.after"))}{place(c.after, c.totalAfter)}</td>
+      <td role="cell" className={`sm:whitespace-nowrap ${cell}`}>{label(t("scenario.before"))}{place(c.before, c.totalBefore)}</td>
+      <td role="cell" className={`sm:whitespace-nowrap ${cell}`}>{label(t("scenario.after"))}{place(c.after, c.totalAfter)}</td>
       <td role="cell" className={`num max-sm:col-span-2 max-sm:!text-left ${cell}`}>
         {label(t("cost.label"))}
         {c.yearlyAfter === null ? <span className="text-muted">{t("common.noData")}</span> : <span className="whitespace-nowrap font-bold">{f.money(c.yearlyAfter)}</span>}

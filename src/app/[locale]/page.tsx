@@ -1,9 +1,13 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { CarShape } from "@/components/car-shape";
+import { exampleCars } from "@/components/example";
 import { HomeStart } from "@/components/home-start";
 import { Icon } from "@/components/icons";
-import { pageMeta } from "@/components/page-parts";
+import { LiveExample } from "@/components/live-example";
+import { lightCar, pageMeta } from "@/components/page-parts";
 import { Link, type Locale } from "@/i18n/routing";
-import { cars } from "@/server/catalog";
+import { BODY_TYPES } from "@/lib/engine/domain";
+import { assumptionsFile, cars } from "@/server/catalog";
 
 type Props = PageProps<"/[locale]">;
 export async function generateMetadata({ params }: Props) {
@@ -15,30 +19,36 @@ export default async function Page({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations();
-  const ways = [
-    { href: "/quiz", title: t("home.quiz"), text: t("home.quizText") },
-    { href: "/cars", title: t("home.catalog"), text: t("home.catalogText", { n: cars.length }) },
-  ] as const;
+  const bodies = BODY_TYPES.map((body) => ({ body, n: cars.filter((c) => c.bodyType === body).length })).filter((b) => b.n > 0);
   return (
-    <div className="wrap py-6 sm:py-10">
-      <section className="sign px-5 py-9 max-sm:-mx-2 sm:px-12 sm:py-12">
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-9 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-          <div className="min-w-0"><h1>{t("home.title")}</h1><p className="mb-7 mt-3 max-w-[52ch] text-lg text-muted">{t("home.lead")}</p><HomeStart /></div>
-          <nav aria-label={t("home.otherWays")} className="self-start lg:mt-4">
-            <ul>
-              {ways.map((w) => (
-                <li key={w.href} className="border-t-2 border-line last:border-b-2">
-                  <Link href={w.href} className="group flex items-center gap-5 py-6">
-                    <Icon name="right" className="size-10" />
-                    <span><span className="block text-2xl font-extrabold leading-tight underline-offset-4 group-hover:underline">{w.title}</span><span className="text-muted">{w.text}</span></span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
+    <div className="wrap py-4 sm:py-8">
+      <section className="sign px-5 py-7 max-sm:-mx-3 sm:px-10 sm:py-10">
+        <HomeStart
+          title={<><h1>{t("home.title")}</h1><p className="mb-5 mt-2.5 max-w-[46ch] text-lg leading-snug text-muted">{t("home.lead")}</p></>}
+          aside={<LiveExample cars={exampleCars(cars, assumptionsFile).map(lightCar)} assumptions={assumptionsFile} />}
+        />
       </section>
-      <section className="mt-12 grid gap-8 md:grid-cols-3" aria-label={t("home.howTitle")}>
+
+      <section className="mt-12" aria-labelledby="bodies">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <h2 id="bodies">{t("home.bodies")}</h2>
+          <Link href="/cars" className="link tap">{t("home.catalog", { n: cars.length })}<Icon name="right" className="size-4" /></Link>
+        </div>
+        <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 lg:flex lg:gap-x-8">
+          {bodies.map(({ body, n }) => (
+            <li key={body} className="lg:max-w-64 lg:flex-1">
+              <Link href={{ pathname: "/cars", query: { cbody: body } }} className="group block py-3">
+                <CarShape body={body} className="w-full" />
+                <span className="mt-2 block text-lg font-bold leading-tight underline-offset-4 group-hover:underline">{t(`body.${body}`)}</span>
+                <span className="block leading-snug text-muted">{t(`home.bodyText.${body}`)}</span>
+                <span className="block text-[0.9375rem] text-muted">{t("catalog.count", { n })}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-12 grid gap-8 border-t border-line pt-10 md:grid-cols-3" aria-label={t("home.howTitle")}>
         {(["score", "reasons", "sources"] as const).map((k) => <div key={k}><h2 className="!text-xl">{t(`home.how.${k}.title`)}</h2><p className="mt-1.5 text-muted">{t(`home.how.${k}.text`)}</p></div>)}
       </section>
     </div>

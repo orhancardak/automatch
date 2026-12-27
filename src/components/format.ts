@@ -17,9 +17,13 @@ export function formatters(locale: string) {
     const d = new Date(monthOnly ? `${iso}-01T00:00:00Z` : `${iso}T00:00:00Z`);
     return new Intl.DateTimeFormat(tag, { timeZone: "UTC", year: "numeric", month: monthOnly ? "long" : "short", ...(monthOnly ? {} : { day: "numeric" }) }).format(d);
   };
+  /** "DE" as a country name. Anything that is not a region code stays as written. */
+  const region = (code: string) => { try { return new Intl.DisplayNames(tag, { type: "region" }).of(code) ?? code; } catch { return code; } };
   const list = (items: string[]) => items.join(", ");
+  /** "a, b ve c" inside a sentence. */
+  const and = (items: string[]) => new Intl.ListFormat(tag, { type: "conjunction" }).format(items);
   const signedMoney = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${money(Math.abs(v))}`;
-  return { n, money, unitPrice, score, percent, date, list, signedMoney };
+  return { n, money, unitPrice, score, percent, date, list, region, and, signedMoney };
 }
 export type Format = ReturnType<typeof formatters>;
 

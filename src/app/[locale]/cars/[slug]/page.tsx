@@ -6,6 +6,7 @@ import { CarShape } from "@/components/car-shape";
 import { KnownIssues, Specs } from "@/components/detail";
 import { DetailScore } from "@/components/detail-score";
 import { formatters } from "@/components/format";
+import { PartPrices } from "@/components/parts";
 import { lightCar, lightModel, Loading, metaFor } from "@/components/page-parts";
 import { PriceLine } from "@/components/score-parts";
 import { carName, fullName } from "@/components/words";
@@ -35,21 +36,27 @@ export default async function Page({ params }: Props) {
     <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-12 py-8 sm:py-12">
       <div>
         <p className="mb-4"><Link href="/cars" className="link tap">{t("detail.back")}</Link></p>
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-14">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-14">
           <header>
             <h1>{carName(car)}</h1>
             <p className="mt-2 text-xl">{car.trim}, {car.modelYear}</p>
-            <CarShape body={car.bodyType} className="my-7 w-full max-w-xs" />
+            <CarShape body={car.bodyType} className="my-7 w-full max-w-xl" />
             <PriceLine car={car} />
+            <nav aria-label={t("detail.jump")} className="mt-7">
+              <ul className="flex flex-wrap gap-x-5">
+                {([["specs", t("detail.specs")], ["parts", t("part.title")], ["issues", t("issue.title")], ["recalls", t("recall.title")]] as const).map(([id, name]) => <li key={id}><a href={`#${id}`} className="link tap">{name}</a></li>)}
+              </ul>
+            </nav>
           </header>
-          <div className="rounded-panel bg-soft p-6">
+          <div className="self-start rounded-panel bg-soft p-6">
             <Suspense fallback={<Loading text={t("common.loading")} />}>
               <DetailScore catalog={{ cars: [lightCar(car)], models: model ? [lightModel(model)] : [], assumptions: assumptionsFile }} />
             </Suspense>
           </div>
         </div>
       </div>
-      <section aria-labelledby="specs"><h2 id="specs">{t("detail.specs")}</h2><p className="mb-6 mt-1 text-muted">{t("detail.specsNote")}</p><Specs car={car} /></section>
+      <section id="specs" aria-labelledby="specs-t"><h2 id="specs-t">{t("detail.specs")}</h2><p className="mb-6 mt-1 text-muted">{t("detail.specsNote")}</p><Specs car={car} /></section>
+      <PartPrices car={car} model={model} />
       <KnownIssues car={car} model={model} />
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
-import { useId, useRef, useState } from "react";
-import { useRouter } from "@/i18n/routing";
+import { useId, useRef, useState, type ReactNode } from "react";
+import { Link, useRouter } from "@/i18n/routing";
 import { parseText } from "@/lib/text/parse";
 import type { ParseResponse } from "@/server/parse/contract";
 import { BudgetField } from "./fields/number-field";
@@ -10,6 +10,7 @@ import { PreferenceTags } from "./preference-tags";
 import { cleanChoice, compact, readCompare, withPref, writeChoice, writeCompare, type Choice } from "./state/choice";
 import { useWords } from "./words";
 
+const EXAMPLES = ["a", "b", "c", "d"] as const;
 const MAX_TEXT = 500, WAIT_MS = 12_000;
 type Reading = Omit<ParseResponse, "source"> & { source: ParseResponse["source"] };
 
@@ -27,7 +28,8 @@ async function understand(text: string): Promise<Reading> {
   return { ...parseText(text), source: "rules", conflicts: [] };
 }
 
-export function HomeStart() {
+/** `aside` stands next to the form. What we understood opens below both, on the full width. */
+export function HomeStart({ title, aside }: { title: ReactNode; aside: ReactNode }) {
   const { t, f } = useWords();
   const router = useRouter();
   const [text, setText] = useState("");
@@ -39,10 +41,10 @@ export function HomeStart() {
   const box = useRef<HTMLTextAreaElement>(null), result = useRef<HTMLDivElement>(null);
   const id = useId();
 
-  async function submit() {
-    if (!text.trim()) { setEmpty(true); box.current?.focus(); return; }
+  async function submit(words = text) {
+    if (!words.trim()) { setEmpty(true); box.current?.focus(); return; }
     setBusy(true);
-    const r = await understand(text.trim());
+    const r = await understand(words.trim());
     setReading(r);
     setChoice(cleanChoice({ prefs: r.preferences, prices: {}, reliability: r.wantsReliability }));
     setNeedBudget(false); setBusy(false);
@@ -58,17 +60,39 @@ export function HomeStart() {
 
   return (
     <>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-9 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]">
+      <div className="min-w-0">
+      {title}
       <form className="grid gap-3" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
         <label htmlFor={id} className="text-lg font-bold">{t("home.label")}</label>
-        <textarea id={id} ref={box} rows={3} maxLength={MAX_TEXT} value={text} placeholder={t("home.placeholder")} aria-invalid={empty || undefined} aria-describedby={`${id}-e ${id}-h`}
+        <textarea id={id} ref={box} rows={2} maxLength={MAX_TEXT} value={text} placeholder={t("home.placeholder")} aria-invalid={empty || undefined} aria-describedby={`${id}-e ${id}-h`}
           onChange={(e) => { setText(e.target.value); setEmpty(false); }}
-          className="w-full rounded-field border-2 border-white bg-white p-3.5 text-lg leading-snug text-[#15211c] placeholder:text-[#55645d] dark:border-[#d6eae0] dark:bg-[#0f1613] dark:text-[#e9f1ed] dark:placeholder:text-[#a8b8b0]" />
+          className="w-full rounded-field border-2 border-white lg:min-h-36 bg-white p-3.5 text-lg leading-snug text-[#15211c] placeholder:text-[#55645d] dark:border-[#d6eae0] dark:bg-[#0f1613] dark:text-[#e9f1ed] dark:placeholder:text-[#a8b8b0]" />
         <p id={`${id}-e`} role="alert" className="font-semibold text-bad empty:hidden">{empty ? t("home.empty") : ""}</p>
         <div className="flex flex-wrap items-center gap-3">
-          <button type="submit" className="btn btn-main" aria-disabled={busy} onClick={(e) => { if (busy) e.preventDefault(); }}>{busy ? t("home.reading") : t("home.submit")}</button>
+          <button type="submit" className="btn btn-main max-sm:flex-1 max-sm:!px-3" aria-disabled={busy} onClick={(e) => { if (busy) e.preventDefault(); }}>{busy ? t("home.reading") : t("home.submit")}</button>
+          <Link href="/quiz" className="btn min-h-[3.125rem] max-sm:flex-1 max-sm:!px-2">{t("home.quiz")}</Link>
         </div>
-        <p id={`${id}-h`} className="text-[0.9375rem] text-muted">{t("home.textNote")}</p>
       </form>
+      <div className="mt-6">
+        <h2 className="!text-lg">{t("home.examplesTitle")}</h2>
+        <ul className="mt-2">
+          {EXAMPLES.map((k) => {
+            const words = t(`home.examples.${k}`);
+            return (
+              <li key={k} className="border-t border-line last:border-b">
+                <button type="button" className="group flex min-h-11 w-full items-center gap-3 py-1.5 text-left font-semibold leading-snug" onClick={() => { if (busy) return; setText(words); setEmpty(false); void submit(words); }}>
+                  <Icon name="right" className="size-4" /><span className="underline-offset-4 group-hover:underline">{words}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        <p id={`${id}-h`} className="mt-3 text-[0.9375rem] text-muted">{t("home.textNote")}</p>
+      </div>
+      </div>
+      {aside}
+      </div>
 
       {reading && choice && (
         <div ref={result} tabIndex={-1} className="mt-8 grid grid-cols-[minmax(0,1fr)] scroll-mt-4 gap-5 border-t-2 border-line pt-7 outline-none" aria-labelledby={`${id}-r`}>

@@ -16,7 +16,7 @@ export default async function Page({ params }: Props) {
     <div className="wrap py-10 sm:py-14">
       <PageHead title={t("scenario.title")} lead={t("scenario.lead")} />
       <Suspense fallback={<Loading text={t("common.loading")} />}>
-        <Scenario catalog={{ cars: cars.map(lightCar), models: models.map(lightModel), assumptions: assumptionsFile }} />
+        <Scenario catalog={{ cars: cars.map(lightCar), models: models.map((m) => lightModel(m)), assumptions: assumptionsFile }} />
       </Suspense>
     </div>
   );

@@ -1,7 +1,7 @@
 "use client";
 import { Link } from "@/i18n/routing";
-import { CRITERIA } from "@/lib/engine/domain";
-import type { Car, ModelFile, RankedCar, RunningCost, Warning } from "@/lib/engine/types";
+import { CRITERIA, POWERTRAINS } from "@/lib/engine/domain";
+import type { AssumptionsFile, Car, ModelFile, RankedCar, RunningCost, Warning } from "@/lib/engine/types";
 import { Icon } from "./icons";
 import type { Query } from "./state/choice";
 import { priceSource, useWords } from "./words";
@@ -26,6 +26,14 @@ export function PriceLine({ car, small }: { car: Car; small?: boolean }) {
   );
 }
 
+/** Which fuels carry a real-world correction and which do not, read from the assumptions file. */
+export function FactorNote({ file }: { file: AssumptionsFile }) {
+  const { t, f } = useWords();
+  const adjusted = POWERTRAINS.filter((p) => file.realWorldFactor[p] !== null), factory = POWERTRAINS.filter((p) => file.realWorldFactor[p] === null);
+  if (!adjusted.length || !factory.length) return null;
+  return <>{t("cost.mixed", { adjusted: f.and(adjusted.map((p) => t("cost.factorOf", { fuel: t(`fuelInText.${p}`), v: f.n(file.realWorldFactor[p]!.value, 2) }))), factory: f.and(factory.map((p) => t(`fuelInText.${p}`))) })}</>;
+}
+
 /** Which consumption figures the yearly cost used. */
 export function useCostNotes() {
   const { t, f } = useWords();
@@ -47,7 +55,7 @@ export function CostLine({ cost }: { cost: RunningCost }) {
   return (
     <>
       <span className="block whitespace-nowrap text-xl font-bold leading-tight">{f.money(cost.yearlyTry)}</span>
-      {cost.factor === 1 && <span className="block text-[0.9375rem] text-muted">{t("cost.factoryShort")}</span>}
+      <span className="block text-[0.9375rem] text-muted">{t(cost.factor === 1 ? "cost.factoryShort" : "cost.realShort")}</span>
     </>
   );
 }

@@ -16,7 +16,7 @@ export default async function Page({ params }: Props) {
     <div className="wrap py-10 sm:py-14">
       <PageHead title={t("compare.title")} lead={t("compare.lead")} />
       <Suspense fallback={<Loading text={t("common.loading")} />}>
-        <Compare catalog={{ cars: cars.map(lightCar), models: models.map(lightModel), assumptions: assumptionsFile }} />
+        <Compare catalog={{ cars: cars.map(lightCar), models: models.map((m) => lightModel(m, true)), assumptions: assumptionsFile }} />
       </Suspense>
     </div>
   );

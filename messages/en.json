@@ -120,7 +120,10 @@
     "factor": "The factory figure was multiplied by {v} for real use.",
     "noCityShare": "The city share does not change this car's figure, because separate city and highway consumption is not available.",
     "phev": "{v} of the distance counted as electric.",
-    "electricity": "Average charging price {v} per kWh."
+    "electricity": "Average charging price {v} per kWh.",
+    "realShort": "Adjusted for real use",
+    "factorOf": "{fuel} by {v}",
+    "mixed": "Cars use more on the road than the factory figure says. Where a sourced factor exists we multiply by it: {adjusted}. We found none for {factory}, so those use the factory figure and may look a little cheaper than they are."
   },
   "breakdown": {
     "title": "How the score adds up",
@@ -184,7 +187,8 @@
     "weightsEqual": "all equal",
     "weightsRest": "the rest {n}",
     "pricesOwn": "your own",
-    "pricesReset": "Go back to the sourced prices"
+    "pricesReset": "Go back to the sourced prices",
+    "showDefaults": "Show {n, plural, one {# default} other {# defaults}}"
   },
   "reason": {
     "OVER_BUDGET": "Over budget: costs {actual}, your limit is {limit}.",
@@ -223,7 +227,7 @@
   },
   "home": {
     "title": "Find the car that fits you",
-    "lead": "Tell us your budget and how you drive. We score and rank the cars, and show you why.",
+    "lead": "Tell us your budget and how you drive. We score the cars and show you why.",
     "label": "What kind of car are you looking for?",
     "placeholder": "For example: automatic family car under 2.2 million, 20k km a year",
     "empty": "Write a few words first, or answer the questions instead.",
@@ -243,11 +247,8 @@
     },
     "budgetAsk": "We did not see a budget in your text.",
     "editHint": "Tap anything that is wrong to fix it. Defaults apply to whatever you did not mention.",
-    "otherWays": "Other ways to start",
     "quiz": "Answer questions",
-    "quizText": "At most 7 short steps, most can be skipped",
-    "catalog": "Browse all cars",
-    "catalogText": "{n, plural, one {# car} other {# cars}} in the catalogue",
+    "catalog": "See all {n} cars",
     "howTitle": "How it works",
     "how": {
       "score": {
@@ -262,6 +263,29 @@
         "title": "Every value has a source",
         "text": "Open any price or figure to see where it came from and when."
       }
+    },
+    "examplesTitle": "Or tap an example",
+    "examples": {
+      "a": "Automatic SUV under 2.5 million, 25k km a year",
+      "b": "Mostly city, budget 2 million, fuel efficient",
+      "c": "I can charge at home, electric, up to 2.4 million",
+      "d": "Family car with 7 seats, up to 6 million"
+    },
+    "live": {
+      "title": "Live example",
+      "person": "Someone with a budget of {budget}. What matters most: {high}. What does not: {none}.",
+      "slider": "How many km a year?",
+      "top": "{car} comes first with {score} points. Move the slider and watch the order change.",
+      "fuel": "{fuel}, {v} a year",
+      "all": "Open the full list for this example"
+    },
+    "bodies": "Browse by shape",
+    "bodyText": {
+      "hatchback": "Short and easy to park",
+      "sedan": "Low, with a separate boot",
+      "suv": "High seating position",
+      "wagon": "Long roof, big boot",
+      "mpv": "Tall roof, roomy cabin"
     }
   },
   "quiz": {
@@ -306,14 +330,13 @@
   },
   "results": {
     "title": "Cars that fit you",
-    "lead": "Scores are based on the preferences below.",
     "yours": "Your preferences",
     "yoursHint": "Tap any of them to change it.",
     "tune": "Change km and priorities",
     "undo": "Back to where you started",
     "count": "{n, plural, one {# car fits} other {# cars fit}}",
-    "top": "{car} comes first with {score} points.",
-    "topNow": "Order updated. {car} now comes first with {score} points.",
+    "top": "<b>{car}</b> comes first with <b>{score}</b> points.",
+    "topNow": "Order updated. <b>{car}</b> now comes first with <b>{score}</b> points.",
     "rank": "No. {n}",
     "missing": "Missing data",
     "strongest": "What adds most to the score",
@@ -324,7 +347,10 @@
     "noneStuck": "No car meets all your conditions, and changing one is not enough. Relax a few of the preferences above.",
     "toScenario": "What if fuel prices change? Try a scenario",
     "outTitle": "Left out: {n, plural, one {# car} other {# cars}}",
-    "outHint": "Cars that failed a single condition come first."
+    "outHint": "Cars that failed a single condition come first.",
+    "noneShort": "No car fits your conditions.",
+    "criteria": "Criterion by criterion",
+    "notCounted": "weight 0, not counted"
   },
   "move": {
     "up": "up {n, plural, one {# place} other {# places}}",
@@ -342,7 +368,8 @@
     "remove": "Remove",
     "clear": "Clear",
     "go": "Compare",
-    "oneMore": "Pick one more car to compare."
+    "oneMore": "Pick one more car to compare.",
+    "insideShort": "Picked"
   },
   "catalog": {
     "title": "All cars",
@@ -367,11 +394,42 @@
     "clear": "Clear filters",
     "count": "{n, plural, one {# car} other {# cars}}",
     "none": "No car matches all of these filters.",
-    "noPriceHidden": "{n, plural, one {# car with no known price is} other {# cars with no known price are}} hidden by the price filter.",
     "consumptionNote": "Electric cars are measured in kWh, so they come first in their own order. Plug-in hybrids use the figure with an empty battery.",
     "boot": "boot {v} litres",
     "seats": "{n} seats",
-    "ncap": "Euro NCAP {v} / 100"
+    "ncap": "Euro NCAP {v} / 100",
+    "unknownHidden": "{n, plural, one {# car is} other {# cars are}} hidden because the value this filter needs is not known.",
+    "litresNote": "Low fuel use is for cars measured in litres. Electric cars are not shown here, and plug-in hybrids are judged with an empty battery.",
+    "quickLabel": "Quick filters",
+    "quick": {
+      "price": {
+        "name": "Under 2 million",
+        "means": "up to {v}"
+      },
+      "litres": {
+        "name": "Low fuel use",
+        "means": "up to {v}"
+      },
+      "boot": {
+        "name": "Large boot",
+        "means": "{v} or more"
+      },
+      "seats": {
+        "name": "7 seats",
+        "means": "{v} seats or more"
+      },
+      "electric": {
+        "name": "Electric",
+        "means": "battery only"
+      },
+      "hybrid": {
+        "name": "Hybrid",
+        "means": "full and plug-in"
+      }
+    },
+    "models": "{n, plural, one {# model} other {# models}}",
+    "others": "{n, plural, one {# more version} other {# more versions}} of this model",
+    "moreModels": "{n, plural, one {Show # more model} other {Show # more models}}"
   },
   "spec": {
     "powertrain": "Fuel",
@@ -408,7 +466,7 @@
   "detail": {
     "back": "All cars",
     "forYou": "For you",
-    "noBudget": "Tell us your budget to see this car's score and yearly fuel cost for you.",
+    "noBudget": "Enter your budget to see how this car scores for you.",
     "toQuiz": "Answer the questions",
     "toResults": "Back to the results",
     "eliminated": "Left out by your preferences:",
@@ -430,7 +488,11 @@
       "TUV": "TÜV Report",
       "ADAC": "ADAC breakdown statistics",
       "MOT": "UK MOT tests"
-    }
+    },
+    "jump": "On this page",
+    "yearsToday": "{v} over {n} years, at today's fuel and electricity prices.",
+    "yearsOwn": "{v} over {n} years, at the energy prices you entered.",
+    "costBasis": "For {km} km a year with {city} in the city. Tax, insurance and maintenance are not included."
   },
   "applies": {
     "engine": "Engine code: {v}.",
@@ -504,7 +566,8 @@
     "sectionMoney": "Money",
     "sectionUse": "Consumption",
     "sectionCar": "The car",
-    "sectionSafety": "Safety and records"
+    "sectionSafety": "Safety and records",
+    "partsNote": "Part prices vary by seller, brand and date, so these rows never say “Better”. Sources and dates are on each car's page."
   },
   "price": {
     "petrolTry": "Petrol, per litre",
@@ -644,5 +707,85 @@
       "description": "What information goes where."
     },
     "car": "Consumption, boot, safety, known issues and the source of each."
+  },
+  "criterionInText": {
+    "price": "price",
+    "runningCost": "fuel cost",
+    "safety": "safety",
+    "space": "boot space",
+    "performance": "acceleration",
+    "emissions": "tailpipe emissions"
+  },
+  "fuelInText": {
+    "petrol": "petrol",
+    "diesel": "diesel",
+    "lpg": "LPG",
+    "hybrid": "hybrid",
+    "phev": "plug-in hybrid",
+    "bev": "electric"
+  },
+  "trigger": {
+    "title": "Depends on use:",
+    "yours": "The way you drive affects this: {facts}.",
+    "km": "{v} km a year",
+    "city": "{v} city driving",
+    "highway": "{v} highway driving",
+    "noCharger": "no charging at home or work, so you rely on stations",
+    "kind": {
+      "short_trips": "short trips",
+      "city": "city driving",
+      "high_mileage": "high mileage",
+      "motorway": "motorway",
+      "fast_charging": "fast charging",
+      "long_parking": "long parking",
+      "cold": "cold weather",
+      "heat": "hot weather",
+      "towing": "towing"
+    }
+  },
+  "history": {
+    "title": "The history of this generation",
+    "text": "These concern older cars of the same generation or versions with other engines. They do not apply to the new version on this page. They are useful if you are looking at a used one.",
+    "issue": "Earlier problem.",
+    "recall": "Recall, {date}.",
+    "more": "Details"
+  },
+  "part": {
+    "title": "Part and service prices",
+    "note": "These are prices including VAT that we saw on sellers' pages on the date shown. They vary by seller and do not include fitting unless stated. Before you buy, use the chassis number (VIN) to check that the part fits your car.",
+    "none": "We found no part or service price that we could confirm fits this car.",
+    "range": "{min} to {max}",
+    "source": "Source, {date}",
+    "kind": {
+      "periodic_service": "Regular service",
+      "oil_filter": "Oil filter",
+      "air_filter": "Air filter",
+      "cabin_filter": "Cabin filter",
+      "front_pads": "Front brake pads",
+      "front_discs": "Front brake discs",
+      "battery_12v": "12 V battery",
+      "tyre": "Tyre",
+      "timing_kit": "Timing kit",
+      "clutch_kit": "Clutch kit",
+      "windscreen": "Windscreen",
+      "headlight": "Headlight",
+      "front_bumper": "Front bumper",
+      "door_mirror": "Door mirror"
+    },
+    "grade": {
+      "original": "Original",
+      "aftermarket": "Aftermarket",
+      "authorised_service": "Authorised service"
+    },
+    "gradeInText": {
+      "original": "original",
+      "aftermarket": "aftermarket",
+      "authorised_service": "authorised service"
+    },
+    "per": {
+      "piece": "each",
+      "set": "per set",
+      "service": "per service"
+    }
   }
 }

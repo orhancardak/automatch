@@ -9,7 +9,7 @@ import { fullName, useWords } from "./words";
 
 const current = () => readCompare(new URLSearchParams(window.location.search));
 
-export function CompareButton({ car, compare }: { car: Car; compare: string[] }) {
+export function CompareButton({ car, compare, small }: { car: Car; compare: string[]; small?: boolean }) {
   const { t } = useWords();
   const [refused, setRefused] = useState(false);
   const inside = compare.includes(car.slug), full = compare.length >= MAX_COMPARE;
@@ -21,8 +21,8 @@ export function CompareButton({ car, compare }: { car: Car; compare: string[] })
   }
   return (
     <span className="inline-grid gap-1">
-      <button type="button" className="btn" aria-pressed={inside} aria-label={`${t(inside ? "compareTool.inside" : "compareTool.add")}: ${fullName(car)}`} onClick={toggle}>
-        <Icon name={inside ? "check" : "plus"} />{t(inside ? "compareTool.inside" : "compareTool.add")}
+      <button type="button" className={`btn ${small ? "!min-h-11 !border-line !px-3 text-[0.9375rem]" : ""}`} aria-pressed={inside} aria-label={`${t(inside ? "compareTool.inside" : "compareTool.add")}: ${fullName(car)}`} onClick={toggle}>
+        <Icon name={inside ? "check" : "plus"} />{t(small ? (inside ? "compareTool.insideShort" : "compareTool.go") : inside ? "compareTool.inside" : "compareTool.add")}
       </button>
       <span role="status" className="max-w-60 text-[0.9375rem] font-semibold empty:hidden">{refused && full && !inside ? t("compareTool.full", { n: MAX_COMPARE }) : ""}</span>
     </span>

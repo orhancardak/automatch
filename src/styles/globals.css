@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /* One accent: the green of motorway signs. Amber and red only ever mean "warning" and "error". */
-:root {
-  color-scheme: light dark;
+:root { color-scheme: light dark; }
+:root, .paper {
   --bg: #ffffff;
   --ink: #15211c;
   --muted: #4c5b55;
@@ -16,7 +16,7 @@
   --bad: #a3231c;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root, .paper {
     --bg: #0f1613;
     --ink: #e9f1ed;
     --muted: #a8b8b0;
@@ -70,6 +70,20 @@
     --bg: var(--sign); --ink: #ffffff; --muted: #e2f1ea; --line: #ffffff59; --edge: #ffffffb3; --soft: #ffffff1f;
     --accent: #ffffff; --on-accent: #00482e; --warn: #ffe08a; --bad: #ffd9d4;
   }
+
+  /* An ordinary page surface laid on a sign: the tokens above go back to their page values. */
+  .paper { background: var(--bg); color: var(--ink); border-radius: var(--radius-panel); }
+
+  /* Side views. Paint and glass are tints of the line colour, so they follow the surface they stand on. */
+  .car-paint { fill: color-mix(in srgb, currentColor 13%, var(--bg)); }
+  .car-glass { fill: color-mix(in srgb, currentColor 32%, var(--bg)); }
+  .car-lamp, .car-rim { fill: var(--bg); }
+
+  /* Movement here always follows a changed number. */
+  .bar { display: block; height: 0.5rem; border-radius: 1rem; background: var(--line); overflow: hidden; }
+  .bar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width 0.35s ease; }
+  .dial-arc { transition: stroke-dasharray 0.45s ease; }
+  .dial-hand { transform-origin: 100px 100px; transition: transform 0.45s ease; }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.875rem; padding: 0.55rem 1rem;

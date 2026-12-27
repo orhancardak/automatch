@@ -46,7 +46,8 @@ export function readChoice(params: Reader, prefix = ""): Choice {
   const get = (k: string) => params.get(prefix + k);
   const prefs: ParsedPreferences = {};
   const set = <K extends keyof ParsedPreferences>(k: K, v: ParsedPreferences[K] | undefined) => { if (v !== undefined) prefs[k] = v; };
-  set("budgetTry", whole(get("b"), LIMITS.budget));
+  // "budget" is accepted for links written by hand. The site itself always writes "b".
+  set("budgetTry", whole(get("b") ?? get("budget"), LIMITS.budget));
   set("kmPerYear", whole(get("km"), LIMITS.km));
   set("cityShare", share(get("city")));
   set("people", whole(get("people"), LIMITS.people));
@@ -77,7 +78,7 @@ export function writeChoice({ prefs: p, prices, reliability }: Choice, prefix = 
   const many = (v: readonly string[] | undefined) => (v === undefined ? null : v.length ? v.join(".") : ANY);
   const weights = CRITERIA.map((k) => { const v = p.weights?.[k]; return v === undefined ? "-" : String(clamp(Math.round(v), [0, MAX_WEIGHT])); }).join("");
   const out: Changes = {
-    b: num(p.budgetTry, LIMITS.budget), km: num(p.kmPerYear, LIMITS.km), city: pct(p.cityShare), people: num(p.people, LIMITS.people),
+    b: num(p.budgetTry, LIMITS.budget), budget: null, km: num(p.kmPerYear, LIMITS.km), city: pct(p.cityShare), people: num(p.people, LIMITS.people),
     fuel: many(p.powertrains), gear: many(p.transmissions), body: many(p.bodyTypes),
     charge: p.canCharge === undefined ? null : p.canCharge ? "1" : "0", home: pct(p.homeChargeShare), ev: pct(p.phevElectricShare),
     w: weights === "------" ? null : weights, rel: reliability ? "1" : null,
@@ -126,9 +127,13 @@ export const carryFrom = (params: Reader): Query => compact({ ...writeChoice(rea
 /* ---------- catalogue filters ---------- */
 export const SORTS = ["priceAsc", "priceDesc", "consumption", "boot", "safety"] as const;
 export type Sort = (typeof SORTS)[number];
-export interface Filters { q: string; min?: number; max?: number; fuels: Powertrain[]; bodies: BodyType[]; gears: Transmission[]; seats?: number; make: string; sort: Sort }
+export interface Filters { q: string; min?: number; max?: number; fuels: Powertrain[]; bodies: BodyType[]; gears: Transmission[]; seats?: number; make: string; sort: Sort;
+  /** Most litres per 100 km, smallest boot in litres. */
+  litres?: number; boot?: number }
 export const NO_FILTERS: Filters = { q: "", fuels: [], bodies: [], gears: [], make: "", sort: "priceAsc" };
 const PRICE_RANGE = [0, 100_000_000] as const;
+
+const decimal = (raw: string | null) => (raw && /^\d{1,2}(\.\d)?$/.test(raw) ? Number(raw) : undefined);
 
 export function readFilters(params: Reader): Filters {
   const sort = params.get("sort");
@@ -136,11 +141,12 @@ export function readFilters(params: Reader): Filters {
     q: (params.get("q") ?? "").slice(0, 60), min: whole(params.get("min"), PRICE_RANGE), max: whole(params.get("max"), PRICE_RANGE),
     fuels: list<Powertrain>(params.get("cfuel"), POWERTRAINS) ?? [], bodies: list<BodyType>(params.get("cbody"), BODY_TYPES) ?? [],
     gears: list<Transmission>(params.get("cgear"), TRANSMISSIONS) ?? [], seats: whole(params.get("seats"), LIMITS.people),
+    litres: decimal(params.get("lmax")), boot: whole(params.get("boot"), [0, 5_000]),
     make: (params.get("make") ?? "").slice(0, 40), sort: SORTS.find((s) => s === sort) ?? "priceAsc",
   };
 }
 export const writeFilters = (f: Filters): Changes => ({
   q: f.q.slice(0, 60) || null, min: f.min?.toString() ?? null, max: f.max?.toString() ?? null,
   cfuel: f.fuels.join(".") || null, cbody: f.bodies.join(".") || null, cgear: f.gears.join(".") || null,
-  seats: f.seats?.toString() ?? null, make: f.make || null, sort: f.sort === "priceAsc" ? null : f.sort,
+  seats: f.seats?.toString() ?? null, lmax: f.litres?.toString() ?? null, boot: f.boot?.toString() ?? null, make: f.make || null, sort: f.sort === "priceAsc" ? null : f.sort,
 });

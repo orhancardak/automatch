@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { getPathname, routing } from "@/i18n/routing";
-import type { Car, ModelFile } from "@/lib/engine/types";
+import type { Car, Issue, ModelFile } from "@/lib/engine/types";
 
 /** Set SITE_URL once the domain is known. Canonical links and the sitemap are built from it. */
 export const siteUrl = new URL(process.env.SITE_URL?.trim() || "http://localhost:3000");
@@ -26,13 +26,15 @@ export const lightCar = (c: Car): Car => {
 };
 const blank = { tr: "", en: "" };
 /** Lists need only what links an issue to a car, plus its title. The full record is on the car's own page. */
-export const lightModel = (m: ModelFile): ModelFile => ({
+export const lightIssue = (i: Issue): Issue => ({ ...i, summary: blank, buyerCheck: blank, remedy: null, repairCost: null, frequency: null, sources: [] });
+export const lightModel = (m: ModelFile, withParts = false): ModelFile => ({
   ...m, reliability: [], coverage: {} as ModelFile["coverage"],
-  issues: m.issues.map((i) => ({ ...i, summary: blank, buyerCheck: blank, remedy: null, repairCost: null, frequency: null, sources: [] })),
+  parts: withParts ? m.parts.map((p) => ({ ...p, note: null, sources: [] })) : [],
+  issues: m.issues.map(lightIssue),
   recalls: m.recalls.map((r) => ({ ...r, risk: blank, remedy: blank, sources: [] })),
 });
 
 export function PageHead({ title, lead }: { title: string; lead?: string }) {
-  return <header className="mb-8"><h1>{title}</h1>{lead && <p className="mt-3 max-w-[62ch] text-lg text-muted">{lead}</p>}</header>;
+  return <header className={lead ? "mb-8" : "mb-3"}><h1>{title}</h1>{lead && <p className="mt-3 max-w-[62ch] text-lg text-muted">{lead}</p>}</header>;
 }
 export const Loading = ({ text }: { text: string }) => <p className="py-10 text-muted">{text}</p>;

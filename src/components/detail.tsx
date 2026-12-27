@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
-import { matchModel, ncapAverage } from "@/lib/engine";
-import type { AppliesTo, Car, Issue, MatchedIssue, MatchState, ModelFile, Source } from "@/lib/engine/types";
+import { generationHistory, matchModel, ncapAverage } from "@/lib/engine";
+import type { AppliesTo, Car, Issue, MatchedIssue, MatchedRecall, MatchState, ModelFile, Source } from "@/lib/engine/types";
 import { Icon } from "./icons";
+import { lightIssue } from "./page-parts";
+import { UseTriggers } from "./use-triggers";
 import { useWords } from "./words";
 
 export function SourceLink({ source }: { source: Source }) {
@@ -9,7 +11,7 @@ export function SourceLink({ source }: { source: Source }) {
   return (
     <span>
       <a href={source.url} target="_blank" rel="noopener noreferrer" className="link">{source.title}<Icon name="out" className="ml-1 inline size-3.5" /><span className="sr-only"> ({t("common.newTab")})</span></a>
-      <span className="block text-[0.9375rem] text-muted">{f.list([source.publisher, t("source.market", { v: source.market }), t("source.retrieved", { date: f.date(source.retrievedAt) }), ...(source.publishedAt ? [t("source.published", { date: f.date(source.publishedAt) })] : [])])}</span>
+      <span className="block text-[0.9375rem] text-muted">{f.list([source.publisher, t("source.market", { v: f.region(source.market) }), t("source.retrieved", { date: f.date(source.retrievedAt) }), ...(source.publishedAt ? [t("source.published", { date: f.date(source.publishedAt) })] : [])])}</span>
     </span>
   );
 }
@@ -77,14 +79,18 @@ export function Specs({ car }: { car: Car }) {
   );
 }
 
-function Applies({ a, match }: { a: AppliesTo; match: MatchState }) {
+function Range({ a }: { a: AppliesTo }) {
   const { t, f } = useWords();
   const parts = [
     a.engineCodes.length ? t("applies.engine", { v: f.list(a.engineCodes) }) : null, a.transmissionCodes.length ? t("applies.transmission", { v: f.list(a.transmissionCodes) }) : null,
     a.producedFrom && a.producedTo ? t("applies.between", { from: f.date(a.producedFrom), to: f.date(a.producedTo) }) : a.producedFrom ? t("applies.from", { from: f.date(a.producedFrom) }) : a.producedTo ? t("applies.to", { to: f.date(a.producedTo) }) : t("applies.noDates"),
-    a.markets.length ? t("applies.markets", { v: f.list(a.markets) }) : null,
+    a.markets.length ? t("applies.markets", { v: f.list(a.markets.map(f.region)) }) : null,
   ].filter((x) => x !== null);
-  return <><p>{parts.join(" ")}</p>{match === "unknown" && <p className="font-semibold">{t("applies.unverified")}</p>}</>;
+  return <>{parts.join(" ")}</>;
+}
+function Applies({ a, match }: { a: AppliesTo; match: MatchState }) {
+  const { t } = useWords();
+  return <><p><Range a={a} /></p>{match === "unknown" && <p className="font-semibold">{t("applies.unverified")}</p>}</>;
 }
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return <div className="sm:grid sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4"><dt className="font-semibold">{label}</dt><dd>{children}</dd></div>;
@@ -98,9 +104,10 @@ function IssueItem({ issue: i, match }: MatchedIssue) {
   const status = i.status === "fixed_from" ? (i.fixedFrom ? t("issue.status.fixedFrom", { date: f.date(i.fixedFrom) }) : t("issue.status.fixed")) : t(`issue.status.${i.status}`);
   return (
     <li className="border-t border-line py-5">
-      <h4 className="text-lg font-bold">{i.title[lang]}</h4>
+      <h3>{i.title[lang]}</h3>
       <Applies a={i.appliesTo} match={match} />
       <p className="mt-3">{i.summary[lang]}</p>
+      <UseTriggers issue={lightIssue(i)} />
       <dl className="mt-3 grid gap-2">
         <Fact label={t("issue.severityLabel")}>{t(`issue.severity.${i.severity}`)}</Fact>
         <Fact label={t("issue.evidenceLabel")}>{t(`issue.evidence.${i.evidence}`)}</Fact>
@@ -112,6 +119,63 @@ function IssueItem({ issue: i, match }: MatchedIssue) {
         <Sources sources={i.sources} />
       </dl>
     </li>
+  );
+}
+
+function RecallItem({ recall: r, match }: MatchedRecall) {
+  const { t, f, locale } = useWords(), lang = locale === "en" ? "en" : "tr";
+  return (
+    <li className="border-t border-line py-5">
+      <h3>{r.title[lang]}</h3>
+      <Applies a={r.appliesTo} match={match} />
+      <dl className="mt-3 grid gap-2">
+        <Fact label={t("recall.authority")}>{f.list([r.authority, f.region(r.market), ...(r.number ? [r.number] : []), f.date(r.date)])}</Fact>
+        <Fact label={t("recall.risk")}>{r.risk[lang]}</Fact><Fact label={t("issue.remedy")}>{r.remedy[lang]}</Fact><Sources sources={r.sources} />
+      </dl>
+    </li>
+  );
+}
+
+/** Records of the same generation that do not touch this package. Useful to someone looking at a used one. */
+function History({ car, model }: { car: Car; model: ModelFile | undefined }) {
+  const { t, f, locale } = useWords(), lang = locale === "en" ? "en" : "tr";
+  const { issues, recalls } = generationHistory(car, model);
+  if (!issues.length && !recalls.length) return null;
+  return (
+    <section id="history" aria-labelledby="history-t">
+      <h2 id="history-t">{t("history.title")}</h2>
+      <p className="mt-2 max-w-[70ch]">{t("history.text")}</p>
+      <ul className="mt-4">
+        {issues.map((i) => (
+          <li key={i.id} className="border-t border-line py-3.5">
+            <h3>{i.title[lang]}</h3>
+            <p className="text-muted">{t("history.issue")} <Range a={i.appliesTo} /></p>
+            <details className="disclosure"><summary>{t("history.more")}<span className="sr-only">: {i.title[lang]}</span></summary>
+              <p>{i.summary[lang]}</p>
+              <dl className="mt-3 grid gap-2 pb-2">
+                {i.remedy && <Fact label={t("issue.remedy")}>{i.remedy[lang]}</Fact>}
+                <Fact label={t("issue.buyerCheck")}>{i.buyerCheck[lang]}</Fact>
+                <Fact label={t("issue.evidenceLabel")}>{t(`issue.evidence.${i.evidence}`)}</Fact>
+                <Sources sources={i.sources} />
+              </dl>
+            </details>
+          </li>
+        ))}
+        {recalls.map((r) => (
+          <li key={r.id} className="border-t border-line py-3.5">
+            <h3>{r.title[lang]}</h3>
+            <p className="text-muted">{t("history.recall", { date: f.date(r.date) })} <Range a={r.appliesTo} /></p>
+            <details className="disclosure"><summary>{t("history.more")}<span className="sr-only">: {r.title[lang]}</span></summary>
+              <dl className="grid gap-2 pb-2">
+                <Fact label={t("recall.risk")}>{r.risk[lang]}</Fact><Fact label={t("issue.remedy")}>{r.remedy[lang]}</Fact>
+                <Fact label={t("recall.authority")}>{f.list([r.authority, f.region(r.market), ...(r.number ? [r.number] : [])])}</Fact>
+                <Sources sources={r.sources} />
+              </dl>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -137,21 +201,13 @@ export function KnownIssues({ car, model }: { car: Car; model: ModelFile | undef
         <h2 id="recalls-t">{t("recall.title")}</h2>
         {recalls.length ? (
           <ul className="mt-4">
-            {recalls.map(({ recall: r, match }) => (
-              <li key={r.id} className="border-t border-line py-5">
-                <h3>{r.title[lang]}</h3>
-                <Applies a={r.appliesTo} match={match} />
-                <dl className="mt-3 grid gap-2">
-                  <Fact label={t("recall.authority")}>{f.list([r.authority, r.market, ...(r.number ? [r.number] : []), f.date(r.date)])}</Fact>
-                  <Fact label={t("recall.risk")}>{r.risk[lang]}</Fact><Fact label={t("issue.remedy")}>{r.remedy[lang]}</Fact><Sources sources={r.sources} />
-                </dl>
-              </li>
-            ))}
+            {recalls.map((m) => <RecallItem key={m.recall.id} {...m} />)}
           </ul>
         ) : <p className="mt-3">{t("detail.noRecords")}</p>}
         {scan(recallScan)}
         <p className="mt-4 rounded-panel bg-soft p-5">{t("recall.vin")}</p>
       </section>
+      <History car={car} model={model} />
       {model && model.reliability.length > 0 && (
         <section aria-labelledby="rel-t">
           <h2 id="rel-t">{t("detail.inspection")}</h2>

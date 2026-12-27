@@ -5,15 +5,17 @@ import { compareRanks } from "@/lib/engine";
 import type { ModelFile, RankChange, RankedCar, RankResult } from "@/lib/engine/types";
 import { CarShape } from "./car-shape";
 import { CompareBar, CompareButton } from "./compare-tools";
+import { CriteriaBars, Dial } from "./dial";
 import { KmSlider } from "./fields/driving";
 import { BudgetField } from "./fields/number-field";
 import { WeightsField } from "./fields/options";
 import { Icon } from "./icons";
 import { PreferenceTags } from "./preference-tags";
-import { Breakdown, CostLine, PriceLine, Score, Warnings } from "./score-parts";
+import { Breakdown, CostLine, FactorNote, PriceLine, Score, Warnings } from "./score-parts";
 import { sameChoice, withPref, writeChoice, type Choice, type Query } from "./state/choice";
+import { useReorder } from "./state/use-reorder";
 import { patchUrl, updateUrl, useChoice, useRanking, type Catalog } from "./state/use-choice";
-import { carName, fullName, groupByModel, useWords } from "./words";
+import { carName, fullName, groupByModel, oneCarPerModel, useWords } from "./words";
 
 const PAGE = 10;
 
@@ -65,46 +67,75 @@ export function RelaxButtons({ result, onPick }: { result: RankResult; onPick: (
   );
 }
 
-function ResultCard({ item, others, first, budget, change, changes, models, carry, compare, reliability }: {
-  item: RankedCar; others: RankedCar[]; first: boolean; budget: number; change: RankChange | undefined; changes: Map<string, RankChange> | null; models: ModelFile[]; carry: Query; compare: string[]; reliability: boolean;
-}) {
+interface CardProps {
+  item: RankedCar; place: number; others: RankedCar[]; first: boolean; budget: number; change: RankChange | undefined; models: ModelFile[]; carry: Query; compare: string[]; reliability: boolean;
+}
+function ResultCard({ item, place, others, first, budget, change, models, carry, compare, reliability }: CardProps) {
   const { t, f, fact, fuelOf, criterion, onlyByWeight } = useWords();
   const { car } = item;
   const detail = { pathname: "/cars/[slug]" as const, params: { slug: car.slug }, query: carry };
   const warnings = <Warnings car={car} warnings={item.warnings} models={models} carry={carry} all={reliability} />;
+  const missing = item.missing.length > 0 && <span className="rounded border border-edge px-2 py-0.5 text-[0.9375rem] font-semibold">{t("results.missing")}</span>;
+  const name = (
+    <>
+      <h3 className={first ? "text-3xl font-extrabold leading-tight sm:text-4xl" : "text-2xl font-extrabold leading-tight"}><Link href={detail} className="hover:underline">{carName(car)}</Link></h3>
+      <p className={first ? "text-lg" : ""}>{car.trim}</p>
+      <p className="text-muted">{f.list([String(car.modelYear), fuelOf(car), t(`gear.${car.transmission}`), t(`body.${car.bodyType}`)])}</p>
+      <Movement change={change} />
+    </>
+  );
+  const money = (
+    <dl className="grid grid-cols-1 gap-4 min-[26rem]:grid-cols-2">
+      <div><dt className="text-muted">{t("common.price")}</dt><dd><PriceLine car={car} /></dd></div>
+      <div><dt className="text-muted">{t("cost.label")}</dt><dd><CostLine cost={item.cost} /></dd></div>
+    </dl>
+  );
+  const why = (
+    <div className="grid content-start gap-4">
+      <div>
+        <h4 className="mb-1 font-bold">{t("results.strongest")}</h4>
+        <ul className="grid gap-1.5">
+          {item.strongest.map((k) => (
+            <li key={k}><span className="font-semibold">{criterion(k)}.</span> {fact(car, item.criteria[k], budget)} {onlyByWeight(item.criteria[k]) && t("results.byWeight")}</li>
+          ))}
+        </ul>
+      </div>
+      {item.weakest && <div><h4 className="mb-1 font-bold">{t("results.weakest")}</h4><p><span className="font-semibold">{criterion(item.weakest)}.</span> {fact(car, item.criteria[item.weakest], budget)}</p></div>}
+    </div>
+  );
   return (
-    <li className={first ? "sign mb-2 p-6 sm:p-8" : "border-b border-line py-7"}>
-      <article className="grid gap-5" aria-label={`${t("results.rank", { n: item.rank })}: ${fullName(car)}`}>
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-5 gap-y-3 sm:grid-cols-[7.5rem_minmax(0,1fr)_auto]">
-          <CarShape body={car.bodyType} className="hidden w-full self-center sm:block" />
-          <div>
-            <p className="font-bold text-muted">{t("results.rank", { n: item.rank })}</p>
-            <h3 className="text-2xl font-extrabold leading-tight"><Link href={detail} className="hover:underline">{carName(car)}</Link></h3>
-            <p>{car.trim}</p>
-            <p className="text-muted">{f.list([String(car.modelYear), fuelOf(car), t(`gear.${car.transmission}`), t(`body.${car.bodyType}`)])}</p>
-            <Movement change={change} />
-          </div>
-          <div className="grid justify-items-end gap-2"><Score value={item.total} />{item.missing.length > 0 && <span className="rounded border border-edge px-2 py-0.5 text-[0.9375rem] font-semibold">{t("results.missing")}</span>}</div>
-        </div>
-        {reliability && warnings}
-        <dl className="grid grid-cols-1 gap-4 min-[26rem]:grid-cols-2">
-          <div><dt className="text-muted">{t("common.price")}</dt><dd><PriceLine car={car} /></dd></div>
-          <div><dt className="text-muted">{t("cost.label")}</dt><dd><CostLine cost={item.cost} /></dd></div>
-        </dl>
-        <div className="grid gap-4 md:grid-cols-2">
-          <div>
-            <h4 className="mb-1 font-bold">{t("results.strongest")}</h4>
-            <ul className="grid gap-1.5">
-              {item.strongest.map((k) => (
-                <li key={k}><span className="font-semibold">{criterion(k)}.</span> {fact(car, item.criteria[k], budget)} {onlyByWeight(item.criteria[k]) && t("results.byWeight")}</li>
-              ))}
-            </ul>
-          </div>
-          {item.weakest && <div><h4 className="mb-1 font-bold">{t("results.weakest")}</h4><p><span className="font-semibold">{criterion(item.weakest)}.</span> {fact(car, item.criteria[item.weakest], budget)}</p></div>}
-        </div>
+    <li data-id={car.id} className={first ? "sign mb-2 p-6 sm:p-9" : "border-b border-line bg-bg py-7"}>
+      <article className="grid gap-6" aria-label={`${t("results.rank", { n: place })}: ${fullName(car)}`}>
+        {first ? (
+          <>
+            <div className="grid items-center gap-x-8 gap-y-5 sm:grid-cols-[minmax(0,1fr)_15rem]">
+              <div><p className="text-lg font-bold text-muted">{t("results.rank", { n: place })}</p>{name}<CarShape body={car.bodyType} className="mt-5 w-full max-w-[21rem] max-sm:hidden" /></div>
+              <div className="grid justify-items-center gap-2"><Dial value={item.total} className="w-full max-w-60" />{missing}</div>
+            </div>
+            {reliability && warnings}
+            <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
+              <div className="md:order-2 grid content-start gap-6">{money}{why}</div>
+              <div><h4 className="mb-2 font-bold">{t("results.criteria")}</h4><CriteriaBars item={item} /></div>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-start gap-x-3 sm:grid-cols-[2.25rem_7.5rem_minmax(0,1fr)_auto] sm:gap-x-5">
+              <p className="text-3xl font-extrabold leading-none text-accent"><span aria-hidden="true">{place}</span><span className="sr-only">{t("results.rank", { n: place })}</span></p>
+              <CarShape body={car.bodyType} className="hidden w-full self-center sm:block" />
+              <div>{name}</div>
+              <div className="grid justify-items-end gap-2"><Score value={item.total} />{missing}</div>
+            </div>
+            {reliability && warnings}
+            <div className="grid gap-x-10 gap-y-5 md:grid-cols-2">
+              <div className="grid content-start gap-5">{money}<div className="max-md:hidden"><CriteriaBars item={item} tight /></div></div>
+              {why}
+            </div>
+          </>
+        )}
         {!reliability && warnings}
         <div className="flex flex-wrap items-start gap-3">
-          <Link href={detail} className="btn" aria-label={`${t("common.details")}: ${fullName(car)}`}>{t("common.details")}</Link>
+          <Link href={detail} className={`btn ${first ? "btn-main !min-h-[2.875rem]" : ""}`} aria-label={`${t("common.details")}: ${fullName(car)}`}>{t("common.details")}</Link>
           <CompareButton car={car} compare={compare} />
         </div>
         <div className="grid gap-1">
@@ -114,14 +145,12 @@ function ResultCard({ item, others, first, budget, change, changes, models, carr
               <summary>{t("results.otherPackages", { n: others.length })}</summary>
               <ul className="pt-1">
                 {others.map((o) => (
-                  <li key={o.car.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-3 border-t border-line py-2.5">
-                    <span className="font-bold">{o.rank}.</span>
+                  <li key={o.car.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 border-t border-line py-2.5">
                     <span>
                       <Link href={{ pathname: "/cars/[slug]", params: { slug: o.car.slug }, query: carry }} className="link">{o.car.trim}</Link>
                       <span className="block text-muted">{f.list([fuelOf(o.car), t(`gear.${o.car.transmission}`), o.car.priceTry === null ? "" : f.money(o.car.priceTry)])}</span>
-                      <Movement change={changes?.get(o.car.id)} />
                     </span>
-                    <span className="font-bold">{f.score(o.total)}</span>
+                    <span className="font-bold">{t("scenario.points", { v: f.score(o.total) })}</span>
                   </li>
                 ))}
               </ul>
@@ -149,7 +178,7 @@ function Eliminated({ result, carry }: { result: RankResult; carry: Query }) {
       <ul className="mt-4">
         {result.eliminated.slice(0, count).map(({ car, reasons }) => (
           <li key={car.id} className="grid gap-x-6 gap-y-1 border-t border-line py-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-            <Link href={{ pathname: "/cars/[slug]", params: { slug: car.slug }, query: carry }} className="font-semibold underline-offset-4 hover:underline">{fullName(car)}</Link>
+            <Link href={{ pathname: "/cars/[slug]", params: { slug: car.slug }, query: carry }} className="tap font-semibold underline-offset-4 hover:underline">{fullName(car)}</Link>
             <ul className="grid gap-1">{reasons.map((e) => <li key={e.code}>{reason(car, e)}</li>)}</ul>
           </li>
         ))}
@@ -168,16 +197,19 @@ export function Results({ catalog }: { catalog: Catalog }) {
   const [tuning, setTuning] = useState(false);
   const now = useRanking(catalog, choice), before = useRanking(catalog, base);
   const changed = !sameChoice(base, choice);
-  const changes = useMemo(() => (changed && now && before ? new Map(compareRanks(before, now).map((c) => [c.id, c])) : null), [changed, now, before]);
+  const changes = useMemo(() => (changed && now && before ? new Map(compareRanks(oneCarPerModel(before, now), oneCarPerModel(now)).map((c) => [c.id, c])) : null), [changed, now, before]);
+
+  const groups = useMemo(() => (now ? groupByModel(now.ranked) : []), [now]);
+  const list = useReorder<HTMLOListElement>(groups.map((g) => g.best.car.id).join());
 
   if (!now) return <NeedBudget choice={choice} onReady={setBase} />;
   const save = (c: Choice) => updateUrl(writeChoice(c));
-  const p = now.preferences, groups = groupByModel(now.ranked), top = now.ranked[0];
+  const p = now.preferences, top = now.ranked[0];
   return (
-    <div className="grid gap-10">
+    <div className="grid gap-9">
+      <p role="status" className="-mb-3 max-w-[62ch] text-xl leading-snug">{top ? t.rich(changed ? "results.topNow" : "results.top", { car: carName(top.car), score: f.score(top.total), b: (x) => <strong className="font-extrabold">{x}</strong> }) : t("results.noneShort")}</p>
       <section aria-labelledby="yours">
-        <h2 id="yours" className="!text-xl">{t("results.yours")}</h2>
-        <p className="mb-3 text-muted">{t("results.yoursHint")}</p>
+        <div className="mb-2.5 flex flex-wrap items-baseline gap-x-3"><h2 id="yours" className="!text-xl">{t("results.yours")}</h2><p className="text-muted">{t("results.yoursHint")}</p></div>
         <PreferenceTags choice={choice} onChange={save} />
         {choice.reliability && <p className="mt-4 flex gap-2"><Icon name="warn" className="mt-0.5 size-5" /><span>{t("common.reliabilityNote")}</span></p>}
       </section>
@@ -195,13 +227,12 @@ export function Results({ catalog }: { catalog: Catalog }) {
 
         <section aria-labelledby="list">
           <h2 id="list">{t("results.count", { n: now.ranked.length })}</h2>
-          <p role="status" className="mt-1.5">{top ? t(changed ? "results.topNow" : "results.top", { car: fullName(top.car), score: f.score(top.total) }) : ""}</p>
           {top ? (
             <>
               <p className="mt-1.5 text-muted">{t("cost.only")}</p>
-              <ol className="mt-6">
+              <ol ref={list} className="relative mt-5">
                 {groups.slice(0, count).map((g, i) => (
-                  <ResultCard key={g.best.car.id} item={g.best} others={g.others} first={i === 0} budget={p.budgetTry} change={changes?.get(g.best.car.id)} changes={changes} models={catalog.models} carry={carry} compare={compare} reliability={choice.reliability} />
+                  <ResultCard key={g.best.car.id} item={g.best} place={i + 1} others={g.others} first={i === 0} budget={p.budgetTry} change={changes?.get(g.best.car.id)} models={catalog.models} carry={carry} compare={compare} reliability={choice.reliability} />
                 ))}
               </ol>
               <More left={groups.length - count} onClick={() => setCount(count + PAGE)} />
@@ -212,7 +243,8 @@ export function Results({ catalog }: { catalog: Catalog }) {
               <RelaxButtons result={now} onPick={(patch) => patchUrl(patch)} />
             </div>
           )}
-          <p className="mt-6"><Link href={{ pathname: "/scenario", query: carry }} className="link tap">{t("results.toScenario")}<Icon name="right" className="size-4" /></Link></p>
+          {top && <p className="mt-6 max-w-[75ch] text-muted"><FactorNote file={catalog.assumptions} /></p>}
+          <p className="mt-4"><Link href={{ pathname: "/scenario", query: carry }} className="link tap">{t("results.toScenario")}<Icon name="right" className="size-4" /></Link></p>
         </section>
       </div>
 

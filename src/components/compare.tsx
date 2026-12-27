@@ -1,19 +1,19 @@
 "use client";
 import { useId, useState, type ReactNode } from "react";
 import { Link } from "@/i18n/routing";
-import { matchModel, ncapAverage, runningCost } from "@/lib/engine";
-import { CRITERIA } from "@/lib/engine/domain";
-import type { Car, ModelFile, RankedCar, RunningCost } from "@/lib/engine/types";
+import { matchModel, ncapAverage, partsFor, runningCost } from "@/lib/engine";
+import { CRITERIA, PART_GRADES, PART_KINDS } from "@/lib/engine/domain";
+import type { Car, ModelFile, Part, RankedCar, RunningCost } from "@/lib/engine/types";
 import { CarShape } from "./car-shape";
 import { BudgetField } from "./fields/number-field";
 import { Icon } from "./icons";
 import { PreferenceTags } from "./preference-tags";
-import { PriceLine, useCostNotes } from "./score-parts";
+import { FactorNote, PriceLine, useCostNotes } from "./score-parts";
 import { MAX_COMPARE, withoutBudget, writeChoice, writeCompare } from "./state/choice";
 import { patchUrl, updateUrl, useAssumptions, useChoice, useRanking, type Catalog } from "./state/use-choice";
 import { carName, fullName, useWords } from "./words";
 
-interface Column { car: Car; item: RankedCar | undefined; cost: RunningCost; reasons: string[]; model: ModelFile | undefined }
+interface Column { car: Car; item: RankedCar | undefined; cost: RunningCost; reasons: string[]; model: ModelFile | undefined; parts: Part[] }
 interface Line { key: string; label: string; cell: (c: Column) => ReactNode; value?: (c: Column) => number | null; better?: "low" | "high" }
 
 /** Index of the single best column. Nobody wins when a value is missing or the best is shared. */
@@ -26,7 +26,7 @@ function winner(line: Line, columns: Column[]): number {
 }
 
 export function Compare({ catalog }: { catalog: Catalog }) {
-  const { t, f, criterion, fuelOf, raw, reason } = useWords();
+  const { t, f, criterion, fuelOf, raw, reason, partPrice } = useWords();
   const { choice, compare, carry } = useChoice();
   const ranking = useRanking(catalog, choice);
   const assumptions = useAssumptions(catalog.assumptions, choice.prices);
@@ -34,6 +34,7 @@ export function Compare({ catalog }: { catalog: Catalog }) {
   const picked = compare.flatMap((s) => catalog.cars.find((c) => c.slug === s) ?? []);
   const p = { ...withoutBudget(choice), budgetTry: choice.prefs.budgetTry ?? 1 };
   const columns: Column[] = picked.map((car) => ({
+    parts: partsFor(car, catalog.models.find((m) => m.generationId === car.generationId)),
     car, item: ranking?.ranked.find((r) => r.car.id === car.id), cost: runningCost(car, p, assumptions),
     reasons: ranking?.eliminated.find((e) => e.car.id === car.id)?.reasons.map((e) => reason(car, e)) ?? [],
     model: catalog.models.find((m) => m.generationId === car.generationId),
@@ -54,14 +55,21 @@ export function Compare({ catalog }: { catalog: Catalog }) {
   const sections: { title: string; lines: Line[] }[] = [
     { title: t("compare.sectionScore"), lines: ranking ? [
       { key: "total", label: t("common.score"), better: "high", value: (c) => c.item?.total ?? null, cell: (c) => c.item
-        ? <><span className="text-2xl font-extrabold">{f.score(c.item.total)}</span><span className="block font-normal text-muted">{t("results.rank", { n: c.item.rank })}</span></>
+        ? <span className="text-2xl font-extrabold">{f.score(c.item.total)}</span>
         : <span>{t("compare.eliminated")}</span> },
       ...CRITERIA.map((k) => num(`s-${k}`, criterion(k), (c) => c.item?.criteria[k].score ?? null, (v) => f.score(v), "high", (c) => !!c.item, unscored)),
     ] : [] },
     { title: t("compare.sectionMoney"), lines: [
       { ...num("price", t("common.price"), (c) => c.car.priceTry, f.money, "low"), cell: (c) => <PriceLine car={c.car} small /> },
-      { ...num("cost", t("cost.label"), (c) => c.cost.yearlyTry, f.money, "low"), cell: (c) => c.cost.yearlyTry === null ? no : <><span className="max-sm:text-[0.95rem]">{f.money(c.cost.yearlyTry)}</span>{c.cost.factor === 1 && <span className="block text-[0.9375rem] font-normal text-muted">{t("cost.factoryShort")}</span>}</> },
+      { ...num("cost", t("cost.label"), (c) => c.cost.yearlyTry, f.money, "low"), cell: (c) => c.cost.yearlyTry === null ? no : <><span className="max-sm:text-[0.95rem]">{f.money(c.cost.yearlyTry)}</span><span className="block text-[0.9375rem] font-normal text-muted">{t(c.cost.factor === 1 ? "cost.factoryShort" : "cost.realShort")}</span></> },
     ] },
+    { title: t("part.title"), lines: PART_KINDS.flatMap((kind) => PART_GRADES.flatMap((grade): Line[] => {
+      const of = (c: Column) => c.parts.filter((x) => x.kind === kind && x.grade === grade);
+      if (!columns.some((c) => of(c).length)) return [];
+      return [{ key: `${kind}-${grade}`, label: `${t(`part.kind.${kind}`)}, ${t(`part.gradeInText.${grade}`)}`, cell: (c) => of(c).length
+        ? of(c).map((x, i) => <span key={i} className="block max-sm:text-[0.95rem]">{partPrice(x)}<span className="block text-[0.9375rem] font-normal text-muted">{f.list([t(`part.per.${x.per}`), ...(x.brand ? [x.brand] : [])])}</span></span>)
+        : no }];
+    })) },
     { title: t("compare.sectionUse"), lines: [
       { key: "fuel", label: t("spec.powertrain"), cell: (c) => fuelOf(c.car) },
       num("l", t("spec.fuelCombined"), (c) => c.car.consumption.fuelCombined, (v) => t("unit.fuelPer100", { v: f.n(v, 1) }), columns.some((c) => c.car.powertrain === "phev") ? undefined : "low", liquid),
@@ -99,7 +107,7 @@ export function Compare({ catalog }: { catalog: Catalog }) {
       </section>
       {columns.length > 1 ? (
         <>
-          <p className="text-muted">{t("cost.only")} {t("compare.legend")}</p>
+          <p className="max-w-[85ch] text-muted">{t("cost.only")} <FactorNote file={catalog.assumptions} /> {t("compare.legend")}</p>
           <table role="table" className="block w-full table-fixed border-collapse md:table" style={{ ["--n" as string]: columns.length }}>
             <caption className="sr-only">{t("compare.caption")}</caption>
             <thead role="rowgroup" className="sticky top-0 z-[1] block bg-bg md:table-header-group">
@@ -108,7 +116,7 @@ export function Compare({ catalog }: { catalog: Catalog }) {
                 {columns.map(({ car }) => (
                   <th key={car.id} role="columnheader" scope="col" className="pb-3 pt-2 text-left align-bottom md:pr-4">
                     <CarShape body={car.bodyType} className="mb-2 hidden w-32 md:block" />
-                    <Link href={{ pathname: "/cars/[slug]", params: { slug: car.slug }, query: carry }} className="block text-base font-bold leading-tight underline-offset-4 hover:underline md:text-lg">{carName(car)}</Link>
+                    <Link href={{ pathname: "/cars/[slug]", params: { slug: car.slug }, query: carry }} className="tap text-base font-bold leading-tight underline-offset-4 hover:underline md:text-lg">{carName(car)}</Link>
                     <span className="block font-normal leading-tight text-muted max-md:text-sm">{car.trim}</span>
                   </th>
                 ))}
@@ -134,7 +142,7 @@ export function Compare({ catalog }: { catalog: Catalog }) {
               </tbody>
             ))}
           </table>
-          <p className="text-muted">{t("compare.issuesNote")}</p>
+          <p className="max-w-[85ch] text-muted">{t("compare.issuesNote")}{columns.some((c) => c.parts.length) && ` ${t("compare.partsNote")}`}</p>
           <section aria-labelledby="notes">
             <h2 id="notes" className="!text-xl">{t("compare.how")}</h2>
             <dl className="mt-2">
