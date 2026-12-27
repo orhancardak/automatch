@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@/i18n/routing";
 import type { Car } from "@/lib/engine/types";
 import { Icon } from "./icons";
@@ -29,9 +29,18 @@ export function CompareButton({ car, compare, small }: { car: Car; compare: stri
   );
 }
 
+/** Drops cars that left the catalogue from an old link, so that they neither count nor take up a place. */
+export function useKnownCompare(cars: Car[], compare: string[]) {
+  useEffect(() => {
+    const known = compare.filter((s) => cars.some((c) => c.slug === s));
+    if (known.length < compare.length) updateUrl(writeCompare(known), "replace");
+  }, [cars, compare]);
+}
+
 /** Stays at the bottom while cars are picked. */
 export function CompareBar({ cars, compare, carry }: { cars: Car[]; compare: string[]; carry: Query }) {
   const { t } = useWords();
+  useKnownCompare(cars, compare);
   const picked = compare.flatMap((s) => cars.find((c) => c.slug === s) ?? []);
   if (!picked.length) return null;
   return (

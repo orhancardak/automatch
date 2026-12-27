@@ -4,6 +4,7 @@ import { CRITERIA, POWERTRAINS } from "@/lib/engine/domain";
 import type { AssumptionsFile, Car, ModelFile, RankedCar, RunningCost, Warning } from "@/lib/engine/types";
 import { Icon } from "./icons";
 import type { Query } from "./state/choice";
+import { useChoice } from "./state/use-choice";
 import { priceSource, useWords } from "./words";
 
 export function Score({ value, size = "text-4xl" }: { value: number; size?: string }) {
@@ -92,12 +93,14 @@ export function Breakdown({ car }: { car: RankedCar }) {
 
 export function useWarningText() {
   const { t, f, locale } = useWords();
+  // Nobody may be told "you have no charger" on the strength of a default.
+  const asked = useChoice().choice.prefs.canCharge !== undefined;
   return (w: Warning, model: ModelFile | undefined): string => {
     const lang = locale === "en" ? "en" : "tr";
     switch (w.code) {
       case "DIESEL_SHORT_TRIPS": return t("warning.DIESEL_SHORT_TRIPS", { km: f.n(w.kmPerYear), city: f.percent(w.cityShare) });
-      case "BEV_NO_CHARGER": return t("warning.BEV_NO_CHARGER");
-      case "PHEV_NO_CHARGER": return t("warning.PHEV_NO_CHARGER");
+      case "BEV_NO_CHARGER": return t(asked ? "warning.BEV_NO_CHARGER" : "warning.BEV_ASSUMED");
+      case "PHEV_NO_CHARGER": return t(asked ? "warning.PHEV_NO_CHARGER" : "warning.PHEV_ASSUMED");
       case "KNOWN_ISSUE": return t("warning.KNOWN_ISSUE", { title: model?.issues.find((i) => i.id === w.issueId)?.title[lang] ?? "", severity: t(`issue.severity.${w.severity}`) });
       case "RECALL": return t("warning.RECALL", { title: model?.recalls.find((r) => r.id === w.recallId)?.title[lang] ?? "" });
       case "OLD_PRICE": return t("warning.OLD_PRICE", { date: f.date(w.date), days: w.days });

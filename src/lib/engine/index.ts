@@ -128,7 +128,7 @@ function relaxations(eliminated: EliminatedCar[]): Relaxation[] {
   const out: Relaxation[] = [];
   const add = (code: Relaxation["code"], gain: number, patch: Partial<Preferences>) => { if (gain > 0) out.push({ code, gain, patch }); };
   const prices = only("OVER_BUDGET").map((e) => e.car.priceTry!).sort((x, y) => x - y);
-  const target = prices[Math.min(BUDGET_RELAX.cars, prices.length) - 1];
+  const target = prices.slice(0, BUDGET_RELAX.cars).filter((x) => x <= prices[0]! * BUDGET_RELAX.stretch).at(-1);
   if (target !== undefined) {
     const budgetTry = Math.ceil(target / BUDGET_RELAX.roundTo) * BUDGET_RELAX.roundTo;
     add("OVER_BUDGET", prices.filter((x) => x <= budgetTry).length, { budgetTry });

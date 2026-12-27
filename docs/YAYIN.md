@@ -8,6 +8,7 @@ Bu belge siteyi yayına almayı ve geri almayı anlatır. Yayın yalnızca proje
 
 | Değişken | Zorunlu mu | Varsayılan | Açıklama |
 |---|---|---|---|
+| `SITE_URL` | Canlıda evet | `http://localhost:3000` | Sitenin herkese açık adresi, `https://` ile ve yolsuz. Ayrıntısı aşağıda |
 | `AI_ENABLED` | Hayır | `false` | `true` ya da `false`. `false` iken sitenin tamamı çalışır |
 | `AI_PROVIDER` | Hayır | `anthropic` | `anthropic` ya da `fake`. `fake` testler içindir, canlıda reddedilir |
 | `AI_MODEL` | `AI_ENABLED=true` ise | yok | Model adı |
@@ -18,6 +19,12 @@ Bu belge siteyi yayına almayı ve geri almayı anlatır. Yayın yalnızca proje
 Sunucu açılırken değişkenleri denetler. Biri eksik ya da yanlışsa hangisi olduğunu loga yazar ve açılmaz.
 
 `E2E=1` yalnızca uçtan uca testler içindir, `playwright.config.ts` kendisi ayarlar. Canlı ortama girilmez.
+
+### `SITE_URL`
+
+Kanonik adres, dil bağlantıları (hreflang), `robots.txt` ve `sitemap.xml` bununla kurulur (`src/components/page-parts.tsx`). Sayfalar derleme sırasında üretildiği için değer **derleme anında** okunur. Yalnızca çalışma ortamına girmek yetmez, değiştirince yeniden derlenir.
+
+Boş bırakılırsa derleme hata vermez, ama arama motorlarına `http://localhost:3000` adresi verilir. `https://` olmadan yazılırsa (`ornek.com`) derleme `Invalid URL` hatasıyla durur. Önizleme ortamına da canlı adres yazılır, böylece önizleme sayfaları kanonik olarak canlı siteyi gösterir.
 
 ### `TRUSTED_IP_HEADER` seçimi
 
@@ -32,7 +39,7 @@ Sayaçlar sunucu sürecinin belleğindedir. Sunucusuz (serverless) ortamda her k
 1. Sunucusuz ortamda kalıcı bir sayaç kurulana kadar `AI_ENABLED=false` kalır. Tek süreçli bir sunucuda günlük sınır, süreç yeniden başlayana kadar geçerlidir.
 2. Sağlayıcının kendi panelinde aylık harcama sınırı konur. Kesin tavan budur.
 3. `docs/KARARLAR.md` 3. madde (sağlayıcı ve harcama sınırı) cevaplanır.
-4. Gizlilik sayfasında, yazılan metnin yapay zeka sağlayıcısına gönderildiği yazar. Seçilen modelin veri saklama süresine sağlayıcının belgesinden bakılır. Örneğin Claude Opus 5.6, 30 günlük saklama gerektirir.
+4. Gizlilik sayfasında, yazılan metnin yapay zeka sağlayıcısına gönderildiği yazar. Seçilen modelin veri saklama süresine sağlayıcının belgesinden bakılır. Bazı modeller 30 günlük saklama gerektirir.
 5. Seçilen model yapılandırılmış çıktıyı (`output_config.format`) ve `effort` ayarını desteklemelidir. Desteklemeyen modelde istek hata verir ve site kurallarla cevap vermeyi sürdürür. Logdaki `ai` alanında `http_400` görünür.
 
 ## Yayın adımları
@@ -40,7 +47,7 @@ Sayaçlar sunucu sürecinin belleğindedir. Sunucusuz (serverless) ortamda her k
 1. CI'ın ana dalda yeşil olduğunu gör: `npm run check` ve iki uçtan uca test turu.
 2. Fiyat tarihine bak. Fiyatlar 45 günden eskiyse önce katalog güncellenir.
 3. Bir önceki çalışan sürümün kimliğini not et (sağlayıcının yayın kimliği ya da commit). Geri alırken gerekir.
-4. Ortam değişkenlerini gir. İlk yayında `AI_ENABLED=false`.
+4. Ortam değişkenlerini gir. İlk yayında `AI_ENABLED=false`. `SITE_URL` derlemeden önce girilmiş olmalı.
 5. Sağlayıcının komutları: kurulum `npm ci`, derleme `npm run build`, çalıştırma `npm run start`. Node.js sürümü en az 22.
 6. Önce önizleme adresine yayınla ve aşağıdaki denetimi orada yap.
 7. Onay alınınca canlıya al ve denetimi canlı adreste tekrarla.
@@ -58,6 +65,9 @@ curl -s -X POST https://SITE/api/parse -H 'Content-Type: application/json' -d '{
 
 curl -sI https://SITE/tr | grep -iE 'content-security-policy|strict-transport-security|x-content-type-options|referrer-policy|permissions-policy'
 # beş başlık da görünmeli
+
+curl -s https://SITE/robots.txt | grep Sitemap
+# localhost değil, sitenin kendi adresi görünmeli
 ```
 
 Ardından tarayıcıda `/tr` ve `/en` açılır, anket doldurulup öneriye ulaşılır, konsolda hata olmadığına bakılır.

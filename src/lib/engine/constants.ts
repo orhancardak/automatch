@@ -16,8 +16,8 @@ export const SHORT_TRIPS = { maxKm: 10_000, minCityShare: 0.7 } as const;
 export const HIGH_KM = 30_000;
 export const OLD_PRICE_DAYS = 45;
 
-/** Relaxing the budget suggests the price that unlocks this many more cars, rounded up to a round number. */
-export const BUDGET_RELAX = { cars: 3, roundTo: 50_000 } as const;
+/** Relaxing the budget suggests the price that unlocks up to this many more cars, rounded up. Cars far above the nearest one are not chased. */
+export const BUDGET_RELAX = { cars: 3, roundTo: 50_000, stretch: 1.1 } as const;
 
 export const DEFAULT_WEIGHT = 3;
 export const MAX_WEIGHT = 5;

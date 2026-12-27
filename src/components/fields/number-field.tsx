@@ -26,7 +26,8 @@ export function NumberField({ label, value, onCommit, read, show, range: [min, m
     if (n === undefined || n < min || n > max) { setBad(true); return; }
     setBad(false); setDraft(null); onCommit(n);
   }
-  const message = bad ? error : required;
+  // Goes away while typing. If it went on leaving the box, the page would move under a click on the next button.
+  const message = bad ? error : draft === null ? required : undefined;
   return (
     <div className="grid gap-1.5">
       <label htmlFor={id} className={hideLabel ? "sr-only" : "font-semibold"}>{label}</label>
@@ -43,7 +44,8 @@ export function NumberField({ label, value, onCommit, read, show, range: [min, m
   );
 }
 
-const readWhole = (s: string) => { const d = s.replace(/[\s.,]/g, ""); return /^\d{1,12}$/.test(d) ? Number(d) : undefined; };
+/** Reads thousands separators. "1.500.000,00" is a price with kurus, not a hundred times as much. */
+export const readWhole = (s: string) => { const d = s.replace(/\s/g, "").replace(/(\d{3})[.,]\d{1,2}$/, "$1").replace(/[.,]/g, ""); return /^\d{1,12}$/.test(d) ? Number(d) : undefined; };
 const readDecimal = (s: string) => { const d = s.trim().replace(",", "."); return /^\d{1,4}(\.\d+)?$/.test(d) ? Math.round(Number(d) * 100) / 100 : undefined; };
 
 type FieldProps = { value: number | undefined; onCommit: (v: number | undefined) => void };
@@ -52,7 +54,7 @@ type FieldProps = { value: number | undefined; onCommit: (v: number | undefined)
 export function BudgetField({ value, onCommit, hint, required }: FieldProps & { hint?: ReactNode; required?: string }) {
   const { t, f } = useWords();
   return <NumberField name="budget" label={t("field.budget")} value={value} onCommit={onCommit} show={(v) => f.n(v)} range={LIMITS.budget} unit={t("unit.currency")}
-    read={(s) => readWhole(s) ?? parseText(s).preferences.budgetTry} placeholder={t("field.budgetPlaceholder")} error={t("field.budgetError")} hint={hint} required={required} />;
+    read={(s) => (/^\s*[-−–]/.test(s) ? undefined : readWhole(s) ?? parseText(s).preferences.budgetTry)} placeholder={t("field.budgetPlaceholder")} error={t("field.budgetError")} hint={hint} required={required} />;
 }
 export function KmField({ value, onCommit }: FieldProps) {
   const { t, f } = useWords();

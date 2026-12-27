@@ -30,13 +30,26 @@ function Spec({ car, field, label, value, note }: { car: Car; field: string; lab
   );
 }
 
+type SpecRow = Omit<Parameters<typeof Spec>[0], "car">;
+/** Two or more missing values share one line, so that the known ones are not buried under "No data". */
+function SpecRows({ car, rows }: { car: Car; rows: SpecRow[] }) {
+  const { t } = useWords();
+  const missing = rows.filter((r) => r.value === null), together = missing.length > 1;
+  return (
+    <>
+      {rows.filter((r) => !together || r.value !== null).map((r) => <Spec key={r.field} car={car} {...r} />)}
+      {together && <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-x-4 border-t border-line py-2.5 text-muted"><dt>{t("common.noData")}</dt><dd>{missing.map((r) => <span key={r.field} className="block">{r.label}</span>)}</dd></div>}
+    </>
+  );
+}
+
 export function Specs({ car }: { car: Car }) {
   const { t, f, raw, fuelOf } = useWords();
   const c = car.consumption, liquid = car.powertrain !== "bev", plug = car.powertrain === "bev" || car.powertrain === "phev";
   const show = (v: number | null, text: (v: number) => string) => (v === null ? null : text(v));
   const litres = (v: number) => t("unit.fuelPer100", { v: f.n(v, 1) });
-  const spec = (field: string, label: string, value: ReactNode | null, note?: string) => <Spec key={field} car={car} field={field} label={label} value={value} note={note} />;
-  const groups: [string, ReactNode[]][] = [
+  const spec = (field: string, label: string, value: ReactNode | null, note?: string) => ({ field, label, value, note });
+  const groups: [string, ReturnType<typeof spec>[]][] = [
     [t("detail.groupPrice"), [
       spec("priceTry", car.priceIsCampaign ? t("common.campaign") : t("common.price"), show(car.priceTry, f.money)),
       ...(car.priceIsCampaign ? [spec("listPriceTry", t("spec.listPriceTry"), show(car.listPriceTry, f.money))] : []),
@@ -74,7 +87,7 @@ export function Specs({ car }: { car: Car }) {
   ];
   return (
     <div className="gap-x-12 lg:columns-2">
-      {groups.map(([title, rows]) => <section key={title} className="mb-8 break-inside-avoid"><h3 className="mb-2">{title}</h3><dl>{rows}</dl></section>)}
+      {groups.map(([title, rows]) => <section key={title} className="mb-8 break-inside-avoid"><h3 className="mb-2">{title}</h3><dl><SpecRows car={car} rows={rows} /></dl></section>)}
     </div>
   );
 }

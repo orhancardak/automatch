@@ -7,7 +7,7 @@ import type { Car } from "@/lib/engine/types";
 import { fold } from "@/lib/text/parse";
 import { CarShape } from "./car-shape";
 import { CompareBar, CompareButton } from "./compare-tools";
-import { NumberField } from "./fields/number-field";
+import { NumberField, readWhole } from "./fields/number-field";
 import { Group, Opt } from "./fields/options";
 import { PriceLine } from "./score-parts";
 import { NO_FILTERS, readFilters, SORTS, writeFilters, type Filters, type Query } from "./state/choice";
@@ -61,7 +61,11 @@ export function CatalogStatic({ cars }: { cars: Car[] }) {
 }
 export function Catalog({ cars }: { cars: Car[] }) {
   const { params, compare, carry } = useChoice();
-  const filters = useMemo(() => readFilters(params), [params]);
+  const filters = useMemo(() => {
+    const f = readFilters(params);
+    // An unknown make in a link would empty the list while the box says "All makes".
+    return cars.some((c) => c.make === f.make) ? f : { ...f, make: "" };
+  }, [params, cars]);
   return <View cars={cars} filters={filters} carry={carry} compare={compare} />;
 }
 
@@ -69,7 +73,7 @@ const set = (patch: Partial<Filters>, mode: "push" | "replace" = "push") => upda
 const flip = <T extends string>(all: readonly T[], list: T[], x: T) => all.filter((k) => (k === x ? !list.includes(x) : list.includes(k)));
 
 function View({ cars, filters, carry, compare }: { cars: Car[]; filters: Filters; carry: Query; compare: string[] }) {
-  const { t, f, fuelOf } = useWords();
+  const { t, f, fuelOf, rangeOf } = useWords();
   const id = useId();
   const [open, setOpen] = useState(false), [count, setCount] = useState(PAGE);
   const { list, groups, unknown } = useMemo(() => {
@@ -89,13 +93,13 @@ function View({ cars, filters, carry, compare }: { cars: Car[]; filters: Filters
   const facts = (c: Car) => [
     ...(c.powertrain === "bev" || c.powertrain === "phev" ? [c.consumption.electricCombined === null ? null : t("unit.electricPer100", { v: f.n(c.consumption.electricCombined, 1) })] : []),
     ...(c.powertrain === "bev" ? [] : [consumptionOf(c) === null ? null : t("unit.fuelPer100", { v: f.n(consumptionOf(c)!, 1) })]),
-    c.bootLitres === null ? null : t("catalog.boot", { v: f.n(c.bootLitres) }), c.ncap === null ? null : t("catalog.ncap", { v: f.n(ncapAverage(c)!, 1) }),
+    c.electricRangeKm === null ? null : rangeOf(c),
+    c.bootLitres === null ? null : t("catalog.boot", { v: f.n(c.bootLitres) }), c.ncap === null ? null : t("catalog.ncap", { v: f.n(ncapAverage(c)!, 1), stars: c.ncap.stars }),
   ].filter((x) => x !== null);
   const makes = [...new Set(cars.map((c) => c.make))].sort((a, b) => a.localeCompare(b, "tr"));
   const active = Object.values(writeFilters({ ...filters, q: "", sort: "priceAsc" })).filter((v) => v !== null).length;
   const reset = () => updateUrl({ ...writeFilters(NO_FILTERS) });
-  const read = (s: string) => { const d = s.replace(/[\s.,]/g, ""); return /^\d{1,9}$/.test(d) ? Number(d) : undefined; };
-  const price = (k: "min" | "max") => <NumberField name={k} label={t(k === "min" ? "catalog.min" : "catalog.max")} value={filters[k]} onCommit={(v) => set({ [k]: v })} show={(v) => f.n(v)} read={read} range={[0, 100_000_000]} unit={t("unit.currency")} error={t("field.budgetError")} />;
+  const price = (k: "min" | "max") => <NumberField name={k} label={t(k === "min" ? "catalog.min" : "catalog.max")} value={filters[k]} onCommit={(v) => set({ [k]: v })} show={(v) => f.n(v)} read={readWhole} range={[0, 100_000_000]} unit={t("unit.currency")} error={t("field.budgetError")} />;
 
   return (
     <div className="grid gap-6">

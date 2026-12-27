@@ -33,6 +33,15 @@ describe("more everyday wording", () => {
     ["performans önemli değil", { weights: { performance: 0 } }], ["evde şarj yok", { canCharge: false }], ["I can't charge at home", { canCharge: false }],
     ["DİZEL, YAKITI AZ", { powertrains: ["diesel"], weights: { runningCost: 5 } }], ["Ev almak istiyorum", {}], ["", {}],
   ])("%s", (text, expected) => expect(parseText(text).preferences).toEqual(expected));
+  it.each([
+    ["evde şarj yapamıyorum, 2 milyon", { budgetTry: 2_000_000, canCharge: false }], ["şarj imkanım yok, 2 milyon elektrikli", { budgetTry: 2_000_000, powertrains: ["bev"], canCharge: false }],
+    ["evde şarj edebiliyorum", { canCharge: true }], ["ev veya işte şarj yok", { canCharge: false }], ["1.500.000,00 TL", { budgetTry: 1_500_000 }], ["family of 5, 2.5 million", { budgetTry: 2_500_000, people: 5, weights: { space: 5, safety: 5 } }],
+    ["küçük olmayan şehir arabası", { cityShare: 0.8 }], ["2 million european car", { budgetTry: 2_000_000 }], ["family of 2.5 million", { budgetTry: 2_500_000, weights: { space: 5, safety: 5 } }],
+  ])("%s", (text, expected) => expect(parseText(text).preferences).toEqual(expected));
+  it("does not take another currency for TL", () => {
+    for (const s of ["2 milyon dolar", "bütçem 200 bin euro", "200k usd", "$200,000", "200.000 €"]) { const r = parseText(s); expect(r.preferences.budgetTry, s).toBeUndefined(); expect(r.budgetMissing).toBe(true); expect(r.unknown.length, s).toBeGreaterThan(0); }
+  });
+  it("says that a vague distance was not understood", () => expect(parseText("çok yol yapıyorum, 2 milyon").unknown).toEqual(["çok yol"]));
   it("does not read a down payment or an instalment as the budget", () => {
     const r = parseText("peşinatım 500 bin, aylık 130 bin ödeyebilirim");
     expect(r.preferences.budgetTry).toBeUndefined();

@@ -18,7 +18,8 @@
     "more": "Show {n} more",
     "emptyCatalog": "There are no cars in the catalogue yet. They will appear here once the data is added.",
     "reliabilityNote": "You asked for a trouble-free car. Reliability does not change the score, because the records we have do not cover every model equally. Instead, known issues and recalls come first on every car.",
-    "newTab": "opens in a new tab"
+    "newTab": "opens in a new tab",
+    "range": "{v} range (WLTP)"
   },
   "nav": {
     "label": "Main menu",
@@ -66,7 +67,7 @@
     "currency": "TRY",
     "km": "{v} km",
     "perYearValue": "{v} / year",
-    "outOf100": "{v} / 100",
+    "outOf100": "{v} / 100",
     "litres": "{v} litres",
     "seconds": "{v} s",
     "gramsPerKm": "{v} g/km",
@@ -89,9 +90,9 @@
       "low": "High for your budget: {value}."
     },
     "safety": {
-      "high": "Good Euro NCAP average: {value} ({year} test).",
-      "mid": "Middling Euro NCAP average: {value} ({year} test).",
-      "low": "Low Euro NCAP average: {value} ({year} test)."
+      "high": "Good Euro NCAP average: {value}, {stars, plural, one {# star} other {# stars}} ({year} test).",
+      "mid": "Middling Euro NCAP average: {value}, {stars, plural, one {# star} other {# stars}} ({year} test).",
+      "low": "Low Euro NCAP result: {value}, {stars, plural, one {# star} other {# stars}} ({year} test)."
     },
     "space": {
       "high": "Large boot: {value}.",
@@ -218,7 +219,9 @@
     "RECALL": "Recall: {title}.",
     "OLD_PRICE": "The price is from {date}, {days} days ago. Ask a dealer for the current one.",
     "more": "{n, plural, one {# more note} other {# more notes}}, see details",
-    "details": "See the details"
+    "details": "See the details",
+    "BEV_ASSUMED": "You did not say if you can charge, so we assumed you cannot at home or at work. If that is right, you would depend on public stations.",
+    "PHEV_ASSUMED": "You did not say if you can charge, so we assumed you cannot at home or at work. If that is right, a plug-in hybrid loses its fuel advantage."
   },
   "needBudget": {
     "title": "Start with your budget",
@@ -309,7 +312,7 @@
     },
     "city": {
       "title": "Where do you drive most?",
-      "hint": "If you skip, we count half city, half highway."
+      "hint": "Used for the diesel warning and for issues that depend on use. It also changes the fuel cost of cars with separate city consumption. If you skip it, we assume half and half."
     },
     "people": {
       "title": "How many people usually ride?",
@@ -397,7 +400,7 @@
     "consumptionNote": "Electric cars are measured in kWh, so they come first in their own order. Plug-in hybrids use the figure with an empty battery.",
     "boot": "boot {v} litres",
     "seats": "{n} seats",
-    "ncap": "Euro NCAP {v} / 100",
+    "ncap": "Euro NCAP {stars, plural, one {# star} other {# stars}} ({v} / 100)",
     "unknownHidden": "{n, plural, one {# car is} other {# cars are}} hidden because the value this filter needs is not known.",
     "litresNote": "Low fuel use is for cars measured in litres. Electric cars are not shown here, and plug-in hybrids are judged with an empty battery.",
     "quickLabel": "Quick filters",
@@ -604,7 +607,8 @@
     "after": "Now",
     "points": "{v} points",
     "notListed": "Not listed",
-    "diff": "{v} change"
+    "diff": "{v} change",
+    "cityNote": "City and highway consumption are not published separately for these cars, so this share does not change the yearly amount or the order."
   },
   "notFound": {
     "title": "We could not find this page",

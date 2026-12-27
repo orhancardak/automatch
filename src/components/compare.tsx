@@ -5,6 +5,7 @@ import { matchModel, ncapAverage, partsFor, runningCost } from "@/lib/engine";
 import { CRITERIA, PART_GRADES, PART_KINDS } from "@/lib/engine/domain";
 import type { Car, ModelFile, Part, RankedCar, RunningCost } from "@/lib/engine/types";
 import { CarShape } from "./car-shape";
+import { useKnownCompare } from "./compare-tools";
 import { BudgetField } from "./fields/number-field";
 import { Icon } from "./icons";
 import { PreferenceTags } from "./preference-tags";
@@ -28,6 +29,7 @@ function winner(line: Line, columns: Column[]): number {
 export function Compare({ catalog }: { catalog: Catalog }) {
   const { t, f, criterion, fuelOf, raw, reason, partPrice } = useWords();
   const { choice, compare, carry } = useChoice();
+  useKnownCompare(catalog.cars, compare);
   const ranking = useRanking(catalog, choice);
   const assumptions = useAssumptions(catalog.assumptions, choice.prices);
   const notes = useCostNotes();

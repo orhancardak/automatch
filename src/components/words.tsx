@@ -13,6 +13,8 @@ export const priceSource = (c: Car) => c.sources[c.fieldSources.priceTry ?? -1];
 /** Where a sub-score stands on its own scale, whatever its weight. */
 const GOOD = 65, FAIR = 40;
 const levelOf = (score: number) => (score >= GOOD ? "high" : score >= FAIR ? "mid" : "low");
+/** Few stars are a poor result, however the four percentages average out. */
+const FEW_STARS = 2;
 
 export type TagKey = "budgetTry" | "kmPerYear" | "cityShare" | "people" | "powertrains" | "transmissions" | "bodyTypes" | "canCharge" | "weights";
 
@@ -30,8 +32,11 @@ export function useWords() {
   function fact(car: Car, r: CriterionResult, budget: number): string {
     if (r.raw === null || r.score === null) return t("common.noData");
     if (r.criterion === "emissions" && r.raw === 0) return t("fact.emissions.zero");
-    return t(`fact.${r.criterion}.${levelOf(r.score)}`, { value: raw(r.criterion, r.raw), share: f.percent(r.raw / budget), year: String(car.ncap?.year ?? "") });
+    const level = r.criterion === "safety" && car.ncap && car.ncap.stars <= FEW_STARS ? "low" : levelOf(r.score);
+    return t(`fact.${r.criterion}.${level}`, { stars: car.ncap?.stars ?? 0, value: raw(r.criterion, r.raw), share: f.percent(r.raw / budget), year: String(car.ncap?.year ?? "") });
   }
+  /** Electric range, the first thing to know about an electric car. */
+  const rangeOf = (c: Pick<Car, "electricRangeKm">) => (c.electricRangeKm === null ? "" : t("common.range", { v: t("unit.km", { v: f.n(c.electricRangeKm) }) }));
   /** Said only when a criterion adds much to the total although it scores low. */
   const onlyByWeight = (r: CriterionResult) => r.score !== null && r.score < FAIR && r.weight > DEFAULT_WEIGHT;
 
@@ -73,7 +78,7 @@ export function useWords() {
   }
   /** One price, or the lowest and highest found. */
   const partPrice = (p: Pick<Part, "minTry" | "maxTry">) => (p.minTry === p.maxTry ? f.money(p.minTry) : t("part.range", { min: f.money(p.minTry), max: f.money(p.maxTry) }));
-  return { t, f, locale, partPrice, criterion, fuelOf, raw, fact, onlyByWeight, reason, preference };
+  return { t, f, locale, partPrice, criterion, fuelOf, rangeOf, raw, fact, onlyByWeight, reason, preference };
 }
 export type Words = ReturnType<typeof useWords>;
 

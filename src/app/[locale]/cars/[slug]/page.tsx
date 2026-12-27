@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CarShape } from "@/components/car-shape";
 import { KnownIssues, Specs } from "@/components/detail";
-import { DetailScore } from "@/components/detail-score";
+import { BackToCars, DetailScore } from "@/components/detail-score";
 import { formatters } from "@/components/format";
 import { PartPrices } from "@/components/parts";
 import { lightCar, lightModel, Loading, metaFor } from "@/components/page-parts";
@@ -35,7 +35,7 @@ export default async function Page({ params }: Props) {
   return (
     <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-12 py-8 sm:py-12">
       <div>
-        <p className="mb-4"><Link href="/cars" className="link tap">{t("detail.back")}</Link></p>
+        <p className="mb-4"><Suspense fallback={<Link href="/cars" className="link tap">{t("detail.back")}</Link>}><BackToCars /></Suspense></p>
         <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-14">
           <header>
             <h1>{carName(car)}</h1>

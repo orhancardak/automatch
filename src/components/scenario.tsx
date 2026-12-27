@@ -55,7 +55,7 @@ export function Scenario({ catalog }: { catalog: Catalog }) {
         <section aria-labelledby="assume" className="grid content-start gap-6 rounded-panel bg-soft p-5">
           <h2 id="assume" className="!text-xl">{t("scenario.assumptions")}</h2>
           <KmSlider value={p.kmPerYear} onChange={(v) => set({ kmPerYear: v })} />
-          <CitySlider value={p.cityShare} onChange={(v) => set({ cityShare: v })} />
+          <CitySlider value={p.cityShare} onChange={(v) => set({ cityShare: v })} hint={after.ranked.some((r) => r.cost.usesCityShare) ? undefined : t("scenario.cityNote")} />
           <details className="disclosure" open>
             <summary>{t("scenario.prices")}</summary>
             <div className="grid gap-3 pt-2">

@@ -71,16 +71,16 @@ interface CardProps {
   item: RankedCar; place: number; others: RankedCar[]; first: boolean; budget: number; change: RankChange | undefined; models: ModelFile[]; carry: Query; compare: string[]; reliability: boolean;
 }
 function ResultCard({ item, place, others, first, budget, change, models, carry, compare, reliability }: CardProps) {
-  const { t, f, fact, fuelOf, criterion, onlyByWeight } = useWords();
+  const { t, f, fact, fuelOf, rangeOf, criterion, onlyByWeight } = useWords();
   const { car } = item;
   const detail = { pathname: "/cars/[slug]" as const, params: { slug: car.slug }, query: carry };
   const warnings = <Warnings car={car} warnings={item.warnings} models={models} carry={carry} all={reliability} />;
-  const missing = item.missing.length > 0 && <span className="rounded border border-edge px-2 py-0.5 text-[0.9375rem] font-semibold">{t("results.missing")}</span>;
   const name = (
     <>
       <h3 className={first ? "text-3xl font-extrabold leading-tight sm:text-4xl" : "text-2xl font-extrabold leading-tight"}><Link href={detail} className="hover:underline">{carName(car)}</Link></h3>
       <p className={first ? "text-lg" : ""}>{car.trim}</p>
-      <p className="text-muted">{f.list([String(car.modelYear), fuelOf(car), t(`gear.${car.transmission}`), t(`body.${car.bodyType}`)])}</p>
+      <p className="text-muted">{f.list([String(car.modelYear), fuelOf(car), t(`gear.${car.transmission}`), t(`body.${car.bodyType}`), ...(car.electricRangeKm === null ? [] : [rangeOf(car)])])}</p>
+      {item.missing.length > 0 && <p className="font-semibold">{t("results.missing")}: {f.list(item.missing.map(criterion))}</p>}
       <Movement change={change} />
     </>
   );
@@ -110,7 +110,7 @@ function ResultCard({ item, place, others, first, budget, change, models, carry,
           <>
             <div className="grid items-center gap-x-8 gap-y-5 sm:grid-cols-[minmax(0,1fr)_15rem]">
               <div><p className="text-lg font-bold text-muted">{t("results.rank", { n: place })}</p>{name}<CarShape body={car.bodyType} className="mt-5 w-full max-w-[21rem] max-sm:hidden" /></div>
-              <div className="grid justify-items-center gap-2"><Dial value={item.total} className="w-full max-w-60" />{missing}</div>
+              <div className="grid justify-items-center gap-2"><Dial value={item.total} className="w-full max-w-60" /></div>
             </div>
             {reliability && warnings}
             <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
@@ -124,7 +124,7 @@ function ResultCard({ item, place, others, first, budget, change, models, carry,
               <p className="text-3xl font-extrabold leading-none text-accent"><span aria-hidden="true">{place}</span><span className="sr-only">{t("results.rank", { n: place })}</span></p>
               <CarShape body={car.bodyType} className="hidden w-full self-center sm:block" />
               <div>{name}</div>
-              <div className="grid justify-items-end gap-2"><Score value={item.total} />{missing}</div>
+              <Score value={item.total} />
             </div>
             {reliability && warnings}
             <div className="grid gap-x-10 gap-y-5 md:grid-cols-2">
@@ -244,7 +244,7 @@ export function Results({ catalog }: { catalog: Catalog }) {
             </div>
           )}
           {top && <p className="mt-6 max-w-[75ch] text-muted"><FactorNote file={catalog.assumptions} /></p>}
-          <p className="mt-4"><Link href={{ pathname: "/scenario", query: carry }} className="link tap">{t("results.toScenario")}<Icon name="right" className="size-4" /></Link></p>
+          {top && <p className="mt-4"><Link href={{ pathname: "/scenario", query: carry }} className="link tap">{t("results.toScenario")}<Icon name="right" className="size-4" /></Link></p>}
         </section>
       </div>
 

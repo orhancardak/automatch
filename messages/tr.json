@@ -18,7 +18,8 @@
     "more": "{n} tane daha göster",
     "emptyCatalog": "Katalogda henüz araba yok. Veriler eklenince burada görünecek.",
     "reliabilityNote": "Sorunsuz bir araba istediğini yazdın. Dayanıklılık puanı değiştirmez, çünkü elimizdeki kayıtlar her modeli aynı ölçüde kapsamıyor. Bunun yerine bilinen sorunları ve geri çağırmaları her araçta öne aldık.",
-    "newTab": "yeni sekmede açılır"
+    "newTab": "yeni sekmede açılır",
+    "range": "{v} menzil (WLTP)"
   },
   "nav": {
     "label": "Ana menü",
@@ -66,7 +67,7 @@
     "currency": "TL",
     "km": "{v} km",
     "perYearValue": "{v} / yıl",
-    "outOf100": "{v} / 100",
+    "outOf100": "{v} / 100",
     "litres": "{v} litre",
     "seconds": "{v} sn",
     "gramsPerKm": "{v} g/km",
@@ -89,9 +90,9 @@
       "low": "Bütçene göre yüksek: {value}."
     },
     "safety": {
-      "high": "Euro NCAP ortalaması iyi: {value} ({year} testi).",
-      "mid": "Euro NCAP ortalaması orta: {value} ({year} testi).",
-      "low": "Euro NCAP ortalaması düşük: {value} ({year} testi)."
+      "high": "Euro NCAP ortalaması iyi: {value}, {stars} yıldız ({year} testi).",
+      "mid": "Euro NCAP ortalaması orta: {value}, {stars} yıldız ({year} testi).",
+      "low": "Euro NCAP sonucu düşük: {value}, {stars} yıldız ({year} testi)."
     },
     "space": {
       "high": "Bagajı büyük: {value}.",
@@ -218,7 +219,9 @@
     "RECALL": "Geri çağırma: {title}.",
     "OLD_PRICE": "Fiyat {date} tarihli, {days} gün geçmiş. Güncel fiyatı satıcıdan sor.",
     "more": "{n} uyarı daha var, detaylara bak",
-    "details": "Sorunların ayrıntısı"
+    "details": "Sorunların ayrıntısı",
+    "BEV_ASSUMED": "Şarj imkanını belirtmedin, evde ve işte yok saydık. Gerçekten yoksa hep halka açık istasyona bağlı kalırsın.",
+    "PHEV_ASSUMED": "Şarj imkanını belirtmedin, evde ve işte yok saydık. Gerçekten yoksa plug-in hibritin yakıt avantajı kaybolur."
   },
   "needBudget": {
     "title": "Önce bütçeni yaz",
@@ -309,7 +312,7 @@
     },
     "city": {
       "title": "Daha çok nerede kullanıyorsun?",
-      "hint": "Atlarsan yarı yarıya sayılır."
+      "hint": "Dizel uyarısı ve kullanıma bağlı sorunlar buna bakar. Şehir içi tüketimi ayrı yayımlanan araçta masrafı da değiştirir. Atlarsan yarı yarıya sayılır."
     },
     "people": {
       "title": "Genelde kaç kişi biniyor?",
@@ -397,7 +400,7 @@
     "consumptionNote": "Elektrikliler kWh ile ölçülür, bu yüzden önce ve kendi içinde sıralanır. Plug-in hibritlerde batarya boşkenki tüketim kullanılır.",
     "boot": "bagaj {v} litre",
     "seats": "{n} koltuk",
-    "ncap": "Euro NCAP {v} / 100",
+    "ncap": "Euro NCAP {stars} yıldız ({v} / 100)",
     "unknownHidden": "{n} araç, bu filtre için gereken değeri bilinmediğinden görünmüyor.",
     "litresNote": "Az yakan, litreyle ölçülen arabalar içindir. Elektrikliler burada görünmez, plug-in hibritte batarya boşkenki tüketime bakılır.",
     "quickLabel": "Hızlı filtreler",
@@ -604,7 +607,8 @@
     "after": "Şimdi",
     "points": "{v} puan",
     "notListed": "Listede yok",
-    "diff": "{v} fark"
+    "diff": "{v} fark",
+    "cityNote": "Bu araçların şehir içi ve şehir dışı tüketimi ayrı yayımlanmadığı için bu oran yıllık tutarı ve sırayı değiştirmiyor."
   },
   "notFound": {
     "title": "Bu sayfayı bulamadık",

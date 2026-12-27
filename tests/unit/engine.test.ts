@@ -69,6 +69,11 @@ describe.each(cases.map((p, i) => [i, p] as const))("invariants, SPEC 6, case %i
 });
 
 describe("scoring", () => {
+  it("suggests a budget near the cheapest missing car, not three cars at any price", () => {
+    const at = (...prices: number[]) => rank(prices.map((priceTry, i) => ({ ...A, id: `c${i}`, priceTry })), prefs({ budgetTry: 2_000_000 }), assumptions).relaxations.find((r) => r.code === "OVER_BUDGET");
+    expect(at(3_426_000, 3_734_000, 5_780_000)).toMatchObject({ gain: 2, patch: { budgetTry: 3_750_000 } });
+    expect(at(2_020_000, 2_050_000, 2_100_000, 2_110_000)).toMatchObject({ gain: 3, patch: { budgetTry: 2_100_000 } });
+  });
   it("does not put the thirstier of two equal cars first", () => {
     const thirsty = car({ id: "a-thirsty", consumption: { ...A.consumption, fuelCombined: 7 } }), thrifty = car({ id: "b-thrifty", consumption: { ...A.consumption, fuelCombined: 5 } });
     for (const w of [3, 0]) expect(ids(rank([thirsty, thrifty], prefs({ weights: { ...weights, runningCost: w } }), assumptions).ranked)[0]).toBe("b-thrifty");

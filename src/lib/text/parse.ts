@@ -25,7 +25,7 @@ const SUFFIX = "(?:'?(?:luk|lik|lira|un|in|a|e|u|i|ya|ye|dan|den|nun|nin))?";
 const CURRENCY = "(?:\\s*(?:tl|try|lira|₺)(?:'?[a-z]{1,4})?(?![a-z]))?";
 
 function toNumber(s: string): number {
-  const digits = s.match(/^\d+(?:[.,]\d+)*/)?.[0];
+  const digits = s.match(/^\d+(?:[.,]\d+)*/)?.[0]?.replace(/^(\d{1,3}(?:[.,]\d{3})+)[.,]\d{1,2}$/, "$1");
   if (digits) {
     const v = /^\d{1,3}(?:[.,]\d{3})+$/.test(digits) ? Number(digits.replace(/[.,]/g, "")) : Number(digits.replace(",", "."));
     return /bucuk/.test(s) ? v + 0.5 : v;
@@ -59,7 +59,7 @@ class Reader {
   rest(): string[] {
     const out: string[] = []; let run: string[] = [];
     const flush = () => { if (run.length) out.push(run.join(" ")); run = []; };
-    for (const m of this.input.matchAll(/[^\s,;.!?()]+(?:[.,'][^\s,;.!?()]+)*|[,;.!?()]/g)) {
+    for (const m of this.input.matchAll(/[çcÇC]ok\s+yol(?![\p{L}])|[^\s,;.!?()]+(?:[.,'][^\s,;.!?()]+)*|[,;.!?()]/gu)) {
       const word = m[0], at = m.index;
       if (/^[,;.!?()]$/.test(word) || this.used.slice(at, at + word.length).some(Boolean)) { flush(); continue; }
       if (STOP.has(fold(word))) continue;
@@ -71,7 +71,7 @@ class Reader {
 }
 
 /** Words that carry no preference. Skipping them keeps the "we did not understand" list honest and short. */
-const STOP = new Set(("ve veya ya da ile icin bir bi araba arabasi arabam arac araci araclar otomobil istiyorum istiyoruz isterim lazim ariyorum ariyoruz almak alacagim alacagiz dusunuyorum olsun olan olabilir olur sey bana bize benim bizim ben biz var varim butce butcem butcesi butcemiz param paramiz en fazla cok max maksimum maximum kadar altinda alti ustu civari civarinda yaklasik ortalama tl try lira yil yilda yillik yapiyorum yapiyoruz yaparim yapariz yol kullaniyorum kullaniyoruz kullanim kullanacagim genelde genellikle cogunlukla cogu daha ama fakat hem de da ki mi biraz iyi guzel su bu o gibi olmali olmasi onemli onceligim oncelik tercih ederim ederiz tercihen vites yakit yakitli model sifir yeni kasa " +
+const STOP = new Set(("ve veya ya da ile icin bir bi araba arabasi arabam arac araci araclar otomobil istiyorum istiyoruz isterim lazim ariyorum ariyoruz almak alacagim alacagiz dusunuyorum olsun olan olabilir olur sey bana bize benim bizim ben biz var varim butce butcem butcesi butcemiz param paramiz en fazla cok max maksimum maximum kadar altinda alti ustu civari civarinda yaklasik ortalama tl try lira yil yilda yillik yapiyorum yapiyoruz yaparim yapariz kullaniyorum kullaniyoruz kullanim kullanacagim genelde genellikle cogunlukla cogu daha ama fakat hem de da ki mi biraz iyi guzel su bu o gibi olmali olmasi onemli onceligim oncelik tercih ederim ederiz tercihen vites yakit yakitli model sifir yeni kasa " +
   "i i'm im a an the and or for with want wants need needs looking look am is are my me we our us of to in on at car cars vehicle something please would like budget around about approximately max maximum up under below less than drive driving do year yearly per every mostly usually mainly but also some good nice new that has have which it be should very really important priority prefer one i'd").split(" "));
 
 const FUEL: Record<Powertrain, RegExp> = {
@@ -99,9 +99,9 @@ export function parseText(input: string): ParseResult {
 
   // Down payments and instalments are not a budget. They stay in the "not understood" list.
   const notBudget = /(?:pesinat[a-z]*|taksit[a-z]*|aylik|ayda|kredi[a-z]*|down ?payment|instal?ments?|monthly|deposit)(?:\s+(?:olarak|of))?\s*$/;
-  const notBudgetAfter = /^\s*(?:tl|lira|₺)?\s*(?:pesinat|taksit|kredi|down ?payment|deposit|a month|per month|monthly)/;
+  const notBudgetAfter = /^\s*(?:(?:dolar[a-z]*|(?:euro|avro|usd|eur|gbp|dollars?|pounds?)(?![a-z]))|[$€£]|(?:tl|lira|₺)?\s*(?:pesinat|taksit|kredi|down ?payment|deposit|a month|per month|monthly))/;
 
-  r.eat(new RegExp(`(${N})\\s*(${THOUSAND})?\\s*(km|kilomet[a-z]*|miles?)\\b`), (m, before, after) => {
+  r.eat(new RegExp(`(${N})\\s*(${THOUSAND})?\\s*(km|kilomet[a-z]*|miles?)\\b(?:\\s+yol\\b)?`), (m, before, after) => {
     const near = `${before.slice(-24)} | ${after.slice(0, 20)}`;
     if (/menzil|range/.test(near)) return false;
     let v = toNumber(m[1]!) * (m[2] ? 1000 : 1) * (m[3]!.startsWith("mil") ? MILE_KM : 1);
@@ -115,7 +115,7 @@ export function parseText(input: string): ParseResult {
 
   const amounts: number[] = [];
   const amount = (v: number, before: string, after: string) => {
-    if (v < BUDGET_MIN || v > BUDGET_MAX || notBudget.test(before) || notBudgetAfter.test(after)) return false;
+    if (v < BUDGET_MIN || v > BUDGET_MAX || /[$€£]\s*$/.test(before) || notBudget.test(before) || notBudgetAfter.test(after)) return false;
     amounts.push(v); return true;
   };
   // "1-1,5 milyon": one unit for both ends, the upper end is the budget
@@ -149,14 +149,16 @@ export function parseText(input: string): ParseResult {
   if (bodyTypes) p.bodyTypes = bodyTypes;
 
   r.eat(new RegExp(`(${N})\\s*(?:-\\s*)?(?:kisilik|kisiyiz|kisi|koltuk[a-z]*|seats?|seater|people)\\b`), (m) => { const n = toNumber(m[1]!); if (n < 1 || n > 9) return false; p.people = n; });
+  r.eat(new RegExp(`\\bfamily of (${N})(?![\\w.,]*\\d)`), (m) => { const n = toNumber(m[1]!); if (n < 1 || n > 9) return false; p.people = n; weights.space = TOP; weights.safety = TOP; });
   r.eat(new RegExp(`(${N})\\s*(?:tane\\s+)?(?:cocu[a-z]*|kids?|children|child)\\b`), (m) => { const n = toNumber(m[1]!); if (n < 1 || n > 7) return false; p.people ??= n + 2; });
 
   let city = false, highway = false;
   r.eat(/\b(?:sehirler ?arasi|sehir ?disi|uzun yol[a-z]*|otoyol[a-z]*|otoban[a-z]*|highway|motorway|long (?:trips?|distance|drives?))\b/, () => { highway = true; });
-  r.eat(/\b(?:sehir ?ici[a-z]*|sehirde|trafik[a-z]*|city|in town|urban|commut[a-z]*)\b/, () => { city = true; });
+  r.eat(/\b(?:sehir ?ici[a-z]*|sehirde|sehir (?=arabasi|araci)|trafik[a-z]*|city|in town|urban|commut[a-z]*)\b/, () => { city = true; });
   if (city || highway) p.cityShare = city && highway ? 0.5 : city ? 0.8 : 0.2;
 
-  r.eat(/\b(?:(?:ev(?:de|imde|im)|is(?:te|yerinde|yerimde))\s+sarj[a-z]*(?:\s+(?:imkan[a-z]*|istasyon[a-z]*))?(?:\s+(?:var|yok))?|(?:can't |cannot |can |no )?(?:home charg[a-z]*|charg(?:e|er|ing) at (?:home|work)))\b/, (m) => { p.canCharge = !/yok|can't|cannot|^no |edeme/.test(m[0]); });
+  const noCharger = /yok|yapam|edem|takam|olmaz|olmuyor|can't|cannot|^no |haven't|don't have/;
+  r.eat(/\b(?:(?:(?:ev(?:de|imde|im)?|is(?:te|yerinde|yerimde)?)(?:\s+(?:ya da|veya|ve)\s+(?:ev|is)(?:de|te|imde|yerinde)?)?\s+)?sarj(?:im|imiz)?(?:\s+(?:imkan[a-z]*|istasyon[a-z]*|yeri[a-z]*|cihaz[a-z]*|unitesi|aleti))?\s+(?:var|yok|yapam[a-z]*|yapabil[a-z]*|edem[a-z]*|edebil[a-z]*|olmaz|olmuyor|takam[a-z]*)|(?:ev(?:de|imde|im)|is(?:te|yerinde|yerimde))\s+sarj[a-z]*(?:\s+(?:imkan[a-z]*|istasyon[a-z]*))?|(?:can't |cannot |can |no )?(?:home charg[a-z]*|charg(?:e|er|ing) at (?:home|work)))\b/, (m) => { p.canCharge = !noCharger.test(m[0]); });
 
   r.eat(/\baile[a-z]*|\bfamily\b/, () => { weights.space = TOP; weights.safety = TOP; });
   for (const k of Object.keys(PRIORITY) as Criterion[]) r.eat(PRIORITY[k], (m, before, after) => {

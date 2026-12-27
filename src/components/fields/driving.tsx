@@ -26,9 +26,9 @@ export function CityChoice({ value, onChange, hideLegend }: Props) {
     </div>
   );
 }
-export function CitySlider({ value, onChange }: { value: number; onChange: (v: number) => void }) {
+export function CitySlider({ value, onChange, hint }: { value: number; onChange: (v: number) => void; hint?: string }) {
   const { t, f } = useWords();
-  return <RangeField label={t("field.cityShare")} value={Math.round(value * 100)} min={0} max={100} step={5} show={(v) => f.percent(v / 100)} onCommit={(v) => onChange(v / 100)} />;
+  return <RangeField label={t("field.cityShare")} value={Math.round(value * 100)} min={0} max={100} step={5} hint={hint} show={(v) => f.percent(v / 100)} onCommit={(v) => onChange(v / 100)} />;
 }
 /** Slider steps are fixed; a typed value in between still shows as it is. */
 export function KmSlider({ value, onChange }: { value: number; onChange: (v: number) => void }) {

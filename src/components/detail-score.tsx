@@ -11,6 +11,12 @@ import { withoutBudget } from "./state/choice";
 import { patchUrl, useAssumptions, useChoice, useRanking, type Catalog } from "./state/use-choice";
 import { useWords } from "./words";
 
+/** Keeps the answers and the compared cars on the way back to the list. */
+export function BackToCars() {
+  const { t } = useWords();
+  return <Link href={{ pathname: "/cars", query: useChoice().carry }} className="link tap">{t("detail.back")}</Link>;
+}
+
 /** The same engine call as the results page. A score depends on the car and the preferences only, so one car is enough. */
 export function DetailScore({ catalog }: { catalog: Catalog }) {
   const { t, f, reason, criterion } = useWords();

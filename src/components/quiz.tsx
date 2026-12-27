@@ -49,6 +49,8 @@ export function Quiz({ prices }: { prices: { min: number; max: number } | null }
     const next = withPref(choice, blank);
     save(next); go(next, 1);
   }
+  // The buttons change places between steps, so the second half of a double click would land on another one.
+  const once = (e: { detail: number; preventDefault: () => void }, act?: () => void) => { if (e.detail > 1) e.preventDefault(); else act?.(); };
   const started = Object.keys(choice.prefs).length > 0;
   return (
     <form ref={form} noValidate className="grid gap-7" onSubmit={(e) => { e.preventDefault(); submit(); }}>
@@ -69,9 +71,9 @@ export function Quiz({ prices }: { prices: { min: number; max: number } | null }
         ) : FIELDS[step].map((k) => <PreferenceEditor key={k} field={k} choice={choice} onChange={save} hideLegend={step !== "musts"} />)}
       </div>
       <div className="flex flex-wrap items-center gap-3 border-t border-line pt-6">
-        <button type="submit" className="btn btn-main order-2">{t(last ? "common.showCars" : "quiz.next")}<Icon name="right" /></button>
-        {index > 0 && <button type="button" className="btn order-1" onClick={() => go(choice, -1)}><Icon name="left" />{t("quiz.back")}</button>}
-        {index > 0 && <button type="button" className="btn btn-text order-3" onClick={skip}>{t("quiz.skip")}</button>}
+        <button type="submit" className="btn btn-main order-2" onClick={(e) => once(e)}>{t(last ? "common.showCars" : "quiz.next")}<Icon name="right" /></button>
+        {index > 0 && <button type="button" className="btn order-1" onClick={(e) => once(e, () => go(choice, -1))}><Icon name="left" />{t("quiz.back")}</button>}
+        {index > 0 && <button type="button" className="btn btn-text order-3" onClick={(e) => once(e, skip)}>{t("quiz.skip")}</button>}
         {started && <button type="button" className="btn btn-text order-4 sm:ml-auto" onClick={() => { updateUrl({ ...writeChoice(EMPTY_CHOICE), step: null }); setNeedBudget(false); }}>{t("quiz.restart")}</button>}
       </div>
       {index === 0 && <p className="text-muted">{t("quiz.preferText")} <Link href="/" className="link">{t("quiz.preferTextLink")}</Link></p>}
