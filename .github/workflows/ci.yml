@@ -1,0 +1,49 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Ends with the production build that both test runs below start.
+      - run: npm run check
+      - run: npx playwright install --with-deps chromium
+      - name: End-to-end tests, AI off
+        run: npm run test:e2e
+        env:
+          AI_ENABLED: "false"
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/ai-off
+      # The fake provider answers inside the server, so no test reaches a real model and no key is needed.
+      - name: End-to-end tests, fake AI provider
+        run: npm run test:e2e
+        env:
+          AI_ENABLED: "true"
+          AI_PROVIDER: fake
+          AI_DAILY_LIMIT: "100000"
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/ai-fake
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report
+          if-no-files-found: ignore
+          retention-days: 7
