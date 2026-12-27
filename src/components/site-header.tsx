@@ -23,15 +23,15 @@ function Bar({ carry, all }: { carry: Query; all: Query }) {
   const locale = useLocale(), pathname = usePathname(), route = useParams();
   const [open, setOpen] = useState(false);
   const other = locale === "tr" ? "en" : "tr";
-  const known = PAGES.some((p) => pathname.startsWith(p)) || ["/", "/quiz", "/privacy"].includes(pathname);
+  const known = PAGES.some((p) => pathname.startsWith(p)) || ["/", "/quiz", "/photos", "/privacy"].includes(pathname);
   // Same page and same choices in the other language. An unknown address leads to the home page.
   const here = (known ? { pathname, params: route, query: all } : "/") as Href;
   const compared = carry.cars?.split(".").length ?? 0;
   return (
-    <header className="border-b border-line">
+    <header className="relative z-[2] bg-bg">
       <div className="wrap flex flex-wrap items-center gap-x-4">
-        <Link href={{ pathname: "/", query: carry }} className="tap mr-auto min-h-16 text-xl font-extrabold tracking-tight" onClick={() => setOpen(false)}>
-          <svg viewBox="0 0 32 32" aria-hidden="true" className="size-8 flex-none"><rect width="32" height="32" rx="7" className="fill-sign" /><rect x="2.5" y="2.5" width="27" height="27" rx="5" fill="none" stroke="#fff" strokeWidth="1.6" /><path d="M11 25V16a5 5 0 0 1 5-5h5M17.500 7l4.500 4-4.500 4" fill="none" stroke="#fff" strokeWidth="3" /></svg>
+        <Link href={{ pathname: "/", query: carry }} className="tap mr-auto min-h-16 wide text-xl font-extrabold tracking-tight" onClick={() => setOpen(false)}>
+          <svg viewBox="0 0 32 32" aria-hidden="true" className="size-8 flex-none"><rect width="32" height="32" rx="8" className="fill-ink" /><path d="M6 25L12.500 7M26 25L19.500 7" stroke="var(--bg)" strokeWidth="3" /><path d="M16 25v-5M16 16v-3.500M16 9.500V7" stroke="#ffd60a" strokeWidth="3" /></svg>
           {t("common.siteName")}
         </Link>
         <nav aria-label={t("nav.label")} id="site-nav" className={`order-last w-full pb-3 lg:order-none lg:block lg:w-auto lg:pb-0 ${open ? "" : "hidden"}`}>
@@ -41,8 +41,8 @@ function Bar({ carry, all }: { carry: Query; all: Query }) {
               return (
                 <li key={p} className="border-t border-line lg:border-0">
                   <Link href={{ pathname: p, query: carry }} aria-current={current ? "page" : undefined} onClick={() => setOpen(false)}
-                    className={`tap w-full px-2 font-semibold underline-offset-[6px] hover:underline lg:px-3 ${current ? "text-accent underline decoration-[3px]" : ""}`}>
-                    {t(`nav.${p.slice(1) as "results" | "cars" | "compare" | "scenario" | "method"}`)}
+                    className={`tap w-full px-2 font-semibold lg:px-3`}>
+                    <span className={`underline-offset-[6px] hover:underline ${current ? "underline decoration-lane decoration-4" : ""}`}>{t(`nav.${p.slice(1) as "results" | "cars" | "compare" | "scenario" | "method"}`)}</span>
                     {p === "/compare" && compared > 0 && <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-accent px-1.5 text-sm font-bold text-on-accent">{compared}<span className="sr-only"> {t("nav.selected")}</span></span>}
                   </Link>
                 </li>
@@ -59,4 +59,20 @@ function Bar({ carry, all }: { carry: Query; all: Query }) {
       </div>
     </header>
   );
+}
+
+const FOOTER = [
+  ["nav.footerFind", [["/", "nav.write"], ["/quiz", "nav.quiz"], ["/cars", "nav.cars"], ["/compare", "nav.compare"], ["/scenario", "nav.scenario"]]],
+  ["nav.footerAbout", [["/method", "nav.method"], ["/privacy", "nav.privacy"], ["/photos", "nav.photos"]]],
+] as const;
+/** Takes the answers and the compared cars along, like the menu at the top. */
+export function FooterLinks() {
+  return <Suspense fallback={<FooterLists carry={{}} />}><FooterWithAddress /></Suspense>;
+}
+function FooterWithAddress() { return <FooterLists carry={carryFrom(useLiveParams())} />; }
+function FooterLists({ carry }: { carry: Query }) {
+  const t = useTranslations();
+  return FOOTER.map(([title, links]) => (
+    <nav key={title} aria-label={t(title)}><p className="font-bold">{t(title)}</p><ul className="mt-1">{links.map(([pathname, name]) => <li key={pathname}><Link href={{ pathname, query: carry }} className="tap text-[#dde1e8] underline-offset-4 hover:underline">{t(name)}</Link></li>)}</ul></nav>
+  ));
 }

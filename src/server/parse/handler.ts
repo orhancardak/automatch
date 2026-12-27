@@ -4,6 +4,7 @@ import type { Env } from "../env";
 import { HttpError, json, logRequest, readJson } from "../http";
 import { DailyCap, visitorKey, WindowCounter } from "../limits";
 import { anthropicProvider } from "./anthropic";
+import { READERS } from "./contract";
 import { fakeProvider } from "./fake";
 import type { AiProvider } from "./provider";
 import { AI_TIMEOUT_MS, parsePreferences } from "./service";
@@ -12,7 +13,7 @@ export const BODY_LIMIT = 4 * 1024, TEXT_LIMIT = 500;
 /** Per visitor and minute. Above the first the rules answer alone, above the second the request is refused. */
 export const AI_PER_MINUTE = 10, REQUESTS_PER_MINUTE = 60;
 
-const bodySchema = z.object({ text: z.string().refine((t) => t.trim() !== "") });
+const bodySchema = z.object({ text: z.string().refine((t) => t.trim() !== ""), reader: z.enum(READERS).default("ai") });
 
 /** Null when AI is off. */
 export function createProvider(env: Env): AiProvider | null {
@@ -35,12 +36,13 @@ export function createParseHandler(env: Env, { provider = createProvider(env), t
 
       const body = bodySchema.safeParse(await readJson(request, BODY_LIMIT));
       if (!body.success) throw new HttpError("INVALID_BODY");
-      const { text } = body.data;
+      const { text, reader } = body.data;
       if (text.length > TEXT_LIMIT) throw new HttpError("TEXT_TOO_LONG");
 
-      const allowed = provider !== null && count <= AI_PER_MINUTE && daily.take(now());
+      const wanted = provider !== null && reader === "ai";
+      const allowed = wanted && count <= AI_PER_MINUTE && daily.take(now());
       const { result, ai } = await parsePreferences(text, allowed ? provider : null, timeoutMs);
-      log(200, { source: result.source, ai: provider && !allowed ? "limited" : ai });
+      log(200, { source: result.source, ai: wanted && !allowed ? "limited" : ai });
       return json(result, requestId);
     } catch (error) {
       const known = error instanceof HttpError ? error : new HttpError("INTERNAL");

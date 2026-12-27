@@ -67,14 +67,14 @@ const SPOKES = [0, 72, 144, 216, 288];
 export function CarShape({ body, className = "", small }: { body: BodyType; className?: string; small?: boolean }) {
   const s = SHAPES[body], y = GROUND - s.r;
   if (small) return (
-    <svg viewBox="0 0 240 94" aria-hidden="true" className={`block text-accent ${className}`} fill="currentColor">
+    <svg viewBox="0 0 240 94" aria-hidden="true" className={`block text-ink ${className}`} fill="currentColor">
       <path fillRule="evenodd" d={`${bodyPath(s)}${s.glass}`} />
       <path d={s.pillars} stroke="currentColor" strokeWidth="6" />
       {s.wheels.map((x) => <circle key={x} cx={x} cy={y} r={s.r - 5} fill="none" stroke="currentColor" strokeWidth="8" />)}
     </svg>
   );
   return (
-    <svg viewBox="0 0 240 94" aria-hidden="true" className={`block text-accent ${className}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 240 94" aria-hidden="true" className={`block text-ink ${className}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d={`M2 ${GROUND + 1.5}H238`} strokeWidth="1.500" opacity=".45" />
       <path d={bodyPath(s)} className="car-paint" strokeWidth="2.600" />
       {s.rails && <path d={s.rails} />}

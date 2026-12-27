@@ -6,7 +6,7 @@ import type { Car, Issue, ModelFile } from "@/lib/engine/types";
 /** Set SITE_URL once the domain is known. Canonical links and the sitemap are built from it. */
 export const siteUrl = new URL(process.env.SITE_URL?.trim() || "http://localhost:3000");
 export type Href = Parameters<typeof getPathname>[0]["href"];
-type MetaKey = "home" | "quiz" | "results" | "cars" | "compare" | "scenario" | "method" | "privacy";
+type MetaKey = "home" | "quiz" | "results" | "cars" | "compare" | "scenario" | "method" | "photos" | "privacy";
 
 export const addresses = (href: Href) => Object.fromEntries(routing.locales.map((l) => [l, getPathname({ href, locale: l })]));
 

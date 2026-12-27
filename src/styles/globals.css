@@ -1,33 +1,43 @@
 @import "tailwindcss";
 
-/* One accent: the green of motorway signs. Amber and red only ever mean "warning" and "error". */
-:root { color-scheme: light dark; }
+/*
+ * The page itself is black on white. Colour comes from the cars: every fuel has one hue (--hue), and the stage a car
+ * stands on takes the hue of its fuel. Yellow is the lane marking: the next step. Amber and red mean warning and error.
+ */
+@property --hue { syntax: "<color>"; inherits: true; initial-value: #2350e0; }
+:root { color-scheme: light dark; --hue: #2350e0; }
+[data-fuel="petrol"] { --hue: #c2371c; }
+[data-fuel="diesel"] { --hue: #44536a; }
+[data-fuel="lpg"] { --hue: #8a5700; }
+[data-fuel="hybrid"] { --hue: #0a7a4d; }
+[data-fuel="phev"] { --hue: #08737d; }
+[data-fuel="bev"] { --hue: #2350e0; }
 :root, .paper {
   --bg: #ffffff;
-  --ink: #15211c;
-  --muted: #4c5b55;
-  --line: #d3dcd7;
-  --edge: #6f7f78;
-  --soft: #eff4f1;
-  --sign: #00633f;
-  --accent: #00633f;
+  --ink: #10141c;
+  --muted: #525b69;
+  --line: #dde1e8;
+  --edge: #76808f;
+  --soft: #f2f4f7;
+  --accent: #10141c;
   --on-accent: #ffffff;
   --warn: #855400;
   --bad: #a3231c;
+  --tint: 11%;
 }
 @media (prefers-color-scheme: dark) {
   :root, .paper {
-    --bg: #0f1613;
-    --ink: #e9f1ed;
-    --muted: #a8b8b0;
-    --line: #2f3e37;
-    --edge: #7f9088;
-    --soft: #19241f;
-    --sign: #004d31;
-    --accent: #5fd6a0;
-    --on-accent: #06231a;
+    --bg: #0d1016;
+    --ink: #eef1f6;
+    --muted: #a7b0be;
+    --line: #2a313d;
+    --edge: #828d9d;
+    --soft: #171c25;
+    --accent: #eef1f6;
+    --on-accent: #0d1016;
     --warn: #f3bd4e;
     --bad: #ff9f94;
+    --tint: 30%;
   }
 }
 
@@ -38,21 +48,23 @@
   --color-line: var(--line);
   --color-edge: var(--edge);
   --color-soft: var(--soft);
-  --color-sign: var(--sign);
+  --color-hue: var(--hue);
+  --color-lane: #ffd60a;
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --color-warn: var(--warn);
   --color-bad: var(--bad);
-  --font-sans: var(--font-overpass), var(--font-overpass-ext), "Segoe UI", system-ui, sans-serif;
-  --radius-field: 0.5rem;
-  --radius-panel: 1rem;
+  --font-sans: var(--font-archivo), var(--font-archivo-ext), "Segoe UI", system-ui, sans-serif;
+  --radius-field: 0.625rem;
+  --radius-panel: 1.25rem;
 }
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; scroll-padding-bottom: 6rem; }
   body { background: var(--bg); color: var(--ink); font-size: 1.0625rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
-  h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.015em; text-wrap: balance; }
-  h2 { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem); line-height: 1.2; font-weight: 800; text-wrap: balance; }
+  h1, h2, .wide { font-stretch: 118%; }
+  h1 { font-size: clamp(2rem, 1.35rem + 2.9vw, 3.5rem); line-height: 1.04; font-weight: 800; letter-spacing: -0.025em; text-wrap: balance; }
+  h2 { font-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.15rem); line-height: 1.12; font-weight: 800; letter-spacing: -0.015em; text-wrap: balance; }
   h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 700; }
   button, [role="button"], summary, label:has(input) { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
@@ -60,18 +72,36 @@
 }
 
 @layer components {
-  .wrap { width: 100%; max-width: 75rem; margin-inline: auto; padding-inline: 1.25rem; }
+  .wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.25rem; }
   .prose-narrow { max-width: 44rem; }
 
-  /* A motorway sign. Everything inside reads white on green, so the tokens are remapped here. */
-  .sign {
-    background: var(--sign); color: #ffffff; border-radius: 1.25rem;
-    box-shadow: inset 0 0 0 0.3rem var(--sign), inset 0 0 0 0.5rem #ffffff;
-    --bg: var(--sign); --ink: #ffffff; --muted: #e2f1ea; --line: #ffffff59; --edge: #ffffffb3; --soft: #ffffff1f;
-    --accent: #ffffff; --on-accent: #00482e; --warn: #ffe08a; --bad: #ffd9d4;
+  /* The surface a car is shown on. Everything inside reads white on the hue, so the tokens are remapped here. */
+  .stage {
+    background: var(--hue); color: #ffffff; transition: --hue 0.7s ease;
+    --bg: var(--hue); --ink: #ffffff; --muted: #ffffffe0; --line: #ffffff52; --edge: #ffffffb8; --soft: #ffffff21;
+    --accent: #ffd60a; --on-accent: #10141c; --warn: #ffe58a; --bad: #ffe0dc;
   }
+  /* The same surface, quiet: for lists with many cars. */
+  .tint { background: color-mix(in oklab, var(--hue) var(--tint), var(--bg)); }
+  .fuel-dot { display: inline-block; flex: none; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--hue); }
+  .stage .fuel-dot { background: #ffffff; }
 
-  /* An ordinary page surface laid on a sign: the tokens above go back to their page values. */
+  /* Photos have no ground of their own: a soft contact shadow puts them on one. */
+  .car-photo { position: relative; display: block; }
+  .car-photo::before { content: ""; position: absolute; left: 5%; right: 4%; bottom: -1%; height: 13%; border-radius: 50%; background: radial-gradient(closest-side, #0000008c, #00000000); }
+  .car-photo img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+
+  /* The road under the hero car. The lane moves only when a new car arrives. */
+  .road { background: #14171d; }
+  .lane { display: block; height: 0.4rem; background: repeating-linear-gradient(90deg, #ffd60a 0 4.5rem, #ffd60a00 4.5rem 8rem); }
+  .arrive { animation: arrive 0.75s cubic-bezier(0.16, 0.9, 0.3, 1) both; }
+  .lane-move { animation: lane 0.75s cubic-bezier(0.16, 0.9, 0.3, 1) both; }
+  .rise { animation: rise 0.35s ease-out both; }
+  @keyframes arrive { from { transform: translateX(-34%); opacity: 0; } }
+  @keyframes lane { from { background-position-x: 24rem; } to { background-position-x: 0; } }
+  @keyframes rise { from { transform: translateY(0.5rem); opacity: 0; } }
+
+  /* An ordinary page surface laid on a stage: the tokens above go back to their page values. */
   .paper { background: var(--bg); color: var(--ink); border-radius: var(--radius-panel); }
 
   /* Side views. Paint and glass are tints of the line colour, so they follow the surface they stand on. */
@@ -80,23 +110,27 @@
   .car-lamp, .car-rim { fill: var(--bg); }
 
   /* Movement here always follows a changed number. */
+  .road :focus-visible { outline-color: #ffd60a; }
+
   .bar { display: block; height: 0.5rem; border-radius: 1rem; background: var(--line); overflow: hidden; }
-  .bar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width 0.35s ease; }
+  .bar > span { display: block; height: 100%; border-radius: inherit; background: var(--bar, var(--accent)); transition: width 0.35s ease; }
   .dial-arc { transition: stroke-dasharray 0.45s ease; }
   .dial-hand { transform-origin: 100px 100px; transition: transform 0.45s ease; }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.875rem; padding: 0.55rem 1rem;
-    border: 2px solid var(--edge); border-radius: var(--radius-field); font-weight: 700; font-size: 1rem; line-height: 1.2; text-align: center;
+    border: 2px solid var(--edge); border-radius: var(--radius-field); font-weight: 700; font-size: 1rem; line-height: 1.2; text-align: center; transition: background-color 0.15s, transform 0.15s;
   }
+  .btn:active { transform: scale(0.98); }
   .btn:hover { background: var(--soft); }
   .btn[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); }
   .btn-main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); min-height: 3.125rem; padding-inline: 1.35rem; font-size: 1.0625rem; }
   .btn-main:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); }
-  .sign .btn-main:hover { background: #dff0e8; }
+  .stage .btn-main:hover { background: #ffe45c; }
   .btn-text { border-color: transparent; padding-inline: 0.35rem; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
 
   .link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .stage .link { color: #ffffff; }
   .link:hover { text-decoration-thickness: 2px; }
   .tap { display: inline-flex; align-items: center; min-height: 2.75rem; gap: 0.4rem; }
 
@@ -138,6 +172,11 @@
   .disclosure > summary::-webkit-details-marker { display: none; }
   .disclosure > summary::before { content: ""; width: 0.5rem; height: 0.5rem; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(-45deg); flex: none; margin-inline: 0.15rem; }
   .disclosure[open] > summary::before { transform: rotate(45deg); }
+
+  .faq > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding-block: 0.75rem; font-size: 1.1875rem; font-weight: 700; line-height: 1.3; list-style: none; }
+  .faq > summary::-webkit-details-marker { display: none; }
+  .faq > summary svg { flex: none; transition: transform 0.2s; }
+  .faq[open] > summary svg { transform: rotate(45deg); }
 
   .cell-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
   .cell-table th, .cell-table td { padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }

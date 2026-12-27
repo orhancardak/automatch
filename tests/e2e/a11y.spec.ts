@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { cars, expect, isPhone, open, test } from "./helpers";
 
 const slug = cars.find((c) => c.powertrain === "phev")!.slug, two = cars.slice(0, 2).map((c) => c.slug).join("."), q = "b=2500000&km=20000";
-for (const url of ["/tr", "/en", "/tr/anket?b=2000000&step=musts", "/en/quiz?b=2000000&step=weights", `/tr/oneriler?${q}`, `/en/results?${q}`, "/tr/oneriler?b=200000", "/tr/arabalar", "/en/cars", `/tr/arabalar/${slug}?${q}`, `/tr/karsilastir?${q}&cars=${two}`, `/tr/senaryo?${q}&s_km=40000`, "/tr/yontem", "/en/privacy"]) {
+for (const url of ["/tr", "/en", "/tr/anket?b=2000000&step=musts", "/en/quiz?b=2000000&step=weights", `/tr/oneriler?${q}`, `/en/results?${q}`, "/tr/oneriler?b=200000", "/tr/arabalar", "/en/cars", `/tr/arabalar/${slug}?${q}`, `/tr/karsilastir?${q}&cars=${two}`, `/tr/senaryo?${q}&s_km=40000`, "/tr/yontem", "/en/privacy", "/tr/fotograflar"]) {
   test(`accessible and no wider than the screen: ${url}`, async ({ page }) => {
     await open(page, url);
     await expect(page.locator("h1")).toHaveCount(1);

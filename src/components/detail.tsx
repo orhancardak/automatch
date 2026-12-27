@@ -86,7 +86,7 @@ export function Specs({ car }: { car: Car }) {
     ]],
   ];
   return (
-    <div className="gap-x-12 lg:columns-2">
+    <div className="gap-x-12">
       {groups.map(([title, rows]) => <section key={title} className="mb-8 break-inside-avoid"><h3 className="mb-2">{title}</h3><dl><SpecRows car={car} rows={rows} /></dl></section>)}
     </div>
   );

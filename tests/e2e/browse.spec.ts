@@ -44,7 +44,7 @@ test("cars picked in the catalogue are compared, a fourth is refused", async ({ 
   for (let i = 1; i <= 3; i++) { await add.first().click(); await expect(page.getByText(`${i} araç seçildi`)).toBeVisible(); }
   await add.first().click();
   await expect(page.getByText(/^En fazla 3 araç karşılaştırılır/)).toBeVisible();
-  await page.getByRole("link", { name: "Karşılaştır", exact: true }).last().click();
+  await page.getByRole("region", { name: "Karşılaştırma için seçilenler" }).getByRole("link", { name: "Karşılaştır", exact: true }).click();
   await expect(page).toHaveURL(/\/tr\/karsilastir/);
   await expect(page.getByRole("heading", { name: "Araçlar (3 / 3)" })).toBeVisible();
   expect(param(page, "b")).toBe("6000000");

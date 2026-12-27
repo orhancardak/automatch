@@ -10,7 +10,7 @@ Kullanıcı bütçesini, nasıl kullandığını ve neye önem verdiğini söyle
 
 | Sayfa | TR adres | EN adres | İçerik |
 |---|---|---|---|
-| Ana sayfa | `/tr` | `/en` | Metin kutusu ve anket seçeneği |
+| Ana sayfa | `/tr` | `/en` | Canlı metin kutusu (kurallarla ya da yapay zekayla), dört seçimlik oyun, bütçe kaydırıcısı, markalar, sık sorulanlar |
 | Anket | `/tr/anket` | `/en/quiz` | En fazla 7 adım |
 | Öneriler | `/tr/oneriler` | `/en/results` | Sıralı araçlar, puan, neden, elenenler |
 | Katalog | `/tr/arabalar` | `/en/cars` | Tüm araçlar, filtre, sıralama |
@@ -173,6 +173,8 @@ Bütçe 1.500.000 TL. Ağırlıklar: price 4, runningCost 5, safety 3, space 2, 
 | 40.000 | 144.000 | 52,74 | 64.000 | 55,32 | B |
 
 ## 5. Serbest metin
+
+Metni kimin okuyacağını kullanıcı seçer. "Kurallarla" varsayılandır, tarayıcıda çalışır ve metni hiçbir yere göndermez. "Yapay zekayla" seçilirse metin `/api/parse` adresine `reader: "ai"` ile gider. Yapay zeka kapalıysa arayüz bunu söyler ve kurallara döner.
 
 Metin tercihlere çevrilir, kullanıcıya düzenlenebilir etiketler olarak gösterilir ve ancak ondan sonra sıralama yapılır. Anlaşılmayan kısım gizlenmez: "Şunu anlayamadık: ..." yazar. Bütçe yazılmadıysa sorulur, tahmin edilmez.
 

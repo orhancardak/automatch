@@ -4,7 +4,7 @@ import { Link } from "@/i18n/routing";
 import { matchModel, ncapAverage, partsFor, runningCost } from "@/lib/engine";
 import { CRITERIA, PART_GRADES, PART_KINDS } from "@/lib/engine/domain";
 import type { Car, ModelFile, Part, RankedCar, RunningCost } from "@/lib/engine/types";
-import { CarShape } from "./car-shape";
+import { CarPhoto } from "./car-photo";
 import { useKnownCompare } from "./compare-tools";
 import { BudgetField } from "./fields/number-field";
 import { Icon } from "./icons";
@@ -117,7 +117,7 @@ export function Compare({ catalog }: { catalog: Catalog }) {
                 <th role="columnheader" scope="col" className="hidden w-[22%] md:table-cell"><span className="sr-only">{t("compare.feature")}</span></th>
                 {columns.map(({ car }) => (
                   <th key={car.id} role="columnheader" scope="col" className="pb-3 pt-2 text-left align-bottom md:pr-4">
-                    <CarShape body={car.bodyType} className="mb-2 hidden w-32 md:block" />
+                    <span data-fuel={car.powertrain} className="tint mb-3 hidden rounded-field px-3 pb-3 pt-4 md:block"><CarPhoto car={car} className="mx-auto w-full max-w-56" sizes="14rem" /></span>
                     <Link href={{ pathname: "/cars/[slug]", params: { slug: car.slug }, query: carry }} className="tap text-base font-bold leading-tight underline-offset-4 hover:underline md:text-lg">{carName(car)}</Link>
                     <span className="block font-normal leading-tight text-muted max-md:text-sm">{car.trim}</span>
                   </th>
@@ -135,7 +135,7 @@ export function Compare({ catalog }: { catalog: Catalog }) {
                       {columns.map((c, i) => (
                         <td key={c.car.id} role="cell" className="font-semibold [overflow-wrap:anywhere] md:py-3 md:pr-4 md:align-top">
                           {line.cell(c)}
-                          {best === i && <span className="mt-0.5 flex w-fit items-center gap-1 text-[0.9375rem] font-bold text-accent"><Icon name="check" className="size-4" />{t("compare.better")}</span>}
+                          {best === i && <span className="mt-0.5 flex w-fit items-center gap-1 text-[0.9375rem] font-bold"><Icon name="check" className="size-4" />{t("compare.better")}</span>}
                         </td>
                       ))}
                     </tr>

@@ -4,7 +4,7 @@ import { Link } from "@/i18n/routing";
 import { compareRanks } from "@/lib/engine";
 import { POWERTRAINS } from "@/lib/engine/domain";
 import type { ModelFile, Powertrain, RankChange, RankedCar, RankResult } from "@/lib/engine/types";
-import { CarShape } from "./car-shape";
+import { CarPhoto } from "./car-photo";
 import { CompareBar, CompareButton } from "./compare-tools";
 import { CriteriaBars, Dial } from "./dial";
 import { KmSlider } from "./fields/driving";
@@ -79,7 +79,7 @@ function ResultCard({ item, place, others, first, budget, change, models, carry,
   const warnings = <Warnings car={car} warnings={item.warnings} models={models} carry={carry} all={reliability} />;
   const name = (
     <>
-      <h3 className={first ? "text-3xl font-extrabold leading-tight sm:text-4xl" : "text-2xl font-extrabold leading-tight"}><Link href={detail} className="hover:underline">{carName(car)}</Link></h3>
+      <h3 className={first ? "wide text-3xl font-extrabold leading-none tracking-tight sm:text-4xl" : "wide text-2xl font-extrabold leading-tight"}><Link href={detail} className="hover:underline">{carName(car)}</Link></h3>
       <p className={first ? "text-lg" : ""}>{car.trim}</p>
       <p className="text-muted">{f.list([String(car.modelYear), fuelOf(car), t(`gear.${car.transmission}`), t(`body.${car.bodyType}`), ...(car.electricRangeKm === null ? [] : [rangeOf(car)])])}</p>
       {item.missing.length > 0 && <p className="font-semibold">{t("results.missing")}: {f.list(item.missing.map(criterion))}</p>}
@@ -106,14 +106,15 @@ function ResultCard({ item, place, others, first, budget, change, models, carry,
     </div>
   );
   return (
-    <li data-id={car.id} className={first ? "sign mb-2 p-6 sm:p-9" : "border-b border-line bg-bg py-7"}>
+    <li data-id={car.id} data-fuel={car.powertrain} className={first ? "stage mb-6 overflow-hidden rounded-panel p-6 sm:p-9" : "border-b border-line bg-bg py-8"}>
       <article className="grid gap-6" aria-label={`${t("results.rank", { n: place })}: ${fullName(car)}`}>
         {first ? (
           <>
-            <div className="grid items-center gap-x-8 gap-y-5 sm:grid-cols-[minmax(0,1fr)_15rem]">
-              <div><p className="text-lg font-bold text-muted">{t("results.rank", { n: place })}</p>{name}<CarShape body={car.bodyType} className="mt-5 w-full max-w-[21rem] max-sm:hidden" /></div>
-              <div className="grid justify-items-center gap-2"><Dial value={item.total} className="w-full max-w-60" /></div>
+            <div className="grid items-start gap-x-8 gap-y-5 sm:grid-cols-[minmax(0,1fr)_13rem]">
+              <div><p className="text-lg font-bold text-muted">{t("results.rank", { n: place })}</p>{name}</div>
+              <Dial value={item.total} className="w-full max-w-52 max-sm:mx-auto" />
             </div>
+            <div key={car.id} className="arrive -mx-2 sm:-mt-10"><CarPhoto car={car} eager className="mx-auto w-full max-w-2xl" sizes="(min-width: 64rem) 42rem, 92vw" /></div>
             {reliability && warnings}
             <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
               <div className="md:order-2 grid content-start gap-6">{money}{why}</div>
@@ -122,9 +123,9 @@ function ResultCard({ item, place, others, first, budget, change, models, carry,
           </>
         ) : (
           <>
-            <div className="grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-start gap-x-3 sm:grid-cols-[2.25rem_7.5rem_minmax(0,1fr)_auto] sm:gap-x-5">
-              <p className="text-3xl font-extrabold leading-none text-accent"><span aria-hidden="true">{place}</span><span className="sr-only">{t("results.rank", { n: place })}</span></p>
-              <CarShape body={car.bodyType} className="hidden w-full self-center sm:block" />
+            <div className="grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-start gap-x-3 sm:grid-cols-[2.25rem_13rem_minmax(0,1fr)_auto] sm:gap-x-5">
+              <p className="wide text-3xl font-black leading-none"><span aria-hidden="true">{place}</span><span className="sr-only">{t("results.rank", { n: place })}</span></p>
+              <div className="tint rounded-field px-3 pb-3 pt-4 max-sm:order-last max-sm:col-span-full max-sm:mt-4"><CarPhoto car={car} className="mx-auto w-full max-w-72" sizes="(min-width: 40rem) 13rem, 75vw" /></div>
               <div>{name}</div>
               <Score value={item.total} />
             </div>
@@ -241,6 +242,7 @@ export function Results({ catalog }: { catalog: Catalog }) {
                   <button type="button" className="btn" onClick={() => patchUrl({ powertrains: unplugged })}>{t("results.hidePlugIns")}</button>
                 </div>
               )}
+              <p className="mt-1.5 text-muted">{t("common.photoNote")}</p>
               <ol ref={list} className="relative mt-5">
                 {groups.slice(0, count).map((g, i) => (
                   <ResultCard key={g.best.car.id} item={g.best} place={i + 1} others={g.others} first={i === 0} budget={p.budgetTry} change={changes?.get(g.best.car.id)} models={catalog.models} carry={carry} compare={compare} reliability={choice.reliability} />

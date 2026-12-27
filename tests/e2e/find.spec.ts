@@ -1,3 +1,4 @@
+import type { Page } from "@playwright/test";
 import { cars, cheapest, expect, isPhone, open, order, param, results, slide, test } from "./helpers";
 
 for (const l of [
@@ -47,53 +48,106 @@ test("the budget box reads real amounts and refuses the rest", async ({ page }) 
   }
 });
 
+const ask = (page: Page) => page.locator("main textarea");
+
 for (const l of [
-  { at: "/tr", text: "1,5 milyon bütçem var otomatik suv", read: "Yazdığımı oku", budget: "en fazla 1.500.000 TL", gear: "Otomatik", show: "Arabaları göster" },
-  { at: "/en", text: "I have a 1.5 million budget, automatic SUV", read: "Read my text", budget: "up to TRY 1,500,000", gear: "Automatic", show: "Show the cars" },
+  { at: "/tr", text: "1,5 milyon bütçem var otomatik suv", budget: "Bütçe: en fazla 1.500.000 TL", gear: "Vites: Otomatik", body: "Gövde: SUV", show: "Arabaları göster" },
+  { at: "/en", text: "I have a 1.5 million budget, automatic SUV", budget: "Budget: up to TRY 1,500,000", gear: "Gearbox: Automatic", body: "Body type: SUV", show: "Show the cars" },
 ]) {
-  test(`free text becomes preferences, ${l.at}`, async ({ page }) => {
+  test(`free text becomes preferences while it is typed, ${l.at}`, async ({ page }) => {
+    const sent: string[] = [];
+    page.on("request", (r) => { if (r.url().includes("/api/")) sent.push(r.url()); });
     await open(page, l.at);
-    await page.getByRole("textbox").first().fill(l.text);
-    await page.getByRole("button", { name: l.read }).click();
-    await expect(page.getByRole("button", { name: l.budget })).toBeVisible();
-    await expect(page.getByRole("button", { name: `: ${l.gear}` })).toBeVisible();
-    await expect(page.getByRole("button", { name: ": SUV" })).toBeVisible();
+    await ask(page).fill(l.text);
+    for (const name of [l.budget, l.gear, l.body]) await expect(page.getByRole("listitem").filter({ hasText: name })).toBeVisible();
     expect(page.url()).not.toContain("1500000");
     await page.getByRole("button", { name: l.show }).click();
     await expect.poll(() => [param(page, "b"), param(page, "gear"), param(page, "body")]).toEqual(["1500000", "automatic", "suv"]);
+    expect(sent, "the rules read the text in the browser").toEqual([]);
   });
 }
 
+test("the car on the home page is the one the results put first", async ({ page }) => {
+  await open(page, "/tr");
+  await ask(page).fill("2,5 milyon bütçe, benzinli, yılda 30 bin km");
+  const front = page.locator("main section").first().getByRole("link").first();
+  await expect(page.getByText("Şu an önde")).toBeVisible();
+  const name = await front.innerText();
+  await page.getByRole("button", { name: "Arabaları göster" }).click();
+  await expect(results(page).first().getByRole("heading", { level: 3 })).toHaveText(name);
+});
+
 test("text without a budget asks for it, and shows what was not understood", async ({ page }) => {
   await open(page, "/tr");
-  await page.getByRole("textbox").first().fill("ucuz bir şey, asdfgh");
-  await page.getByRole("button", { name: "Yazdığımı oku" }).click();
-  await expect(page.getByText("“asdfgh”")).toBeVisible();
+  await ask(page).fill("ucuz bir şey, asdfgh");
   await page.getByRole("button", { name: "Arabaları göster" }).click();
+  await expect(page.getByText("“asdfgh”")).toBeVisible();
+  await page.getByRole("button", { name: "Önerilere geç" }).click();
   await expect(page.getByText("Devam etmek için bütçeni yaz.")).toBeVisible();
   await page.locator("input[name=budget]").fill("2 milyon");
   await page.locator("input[name=budget]").blur();
-  await page.getByRole("button", { name: "Arabaları göster" }).click();
+  await page.getByRole("button", { name: "Önerilere geç" }).click();
   await expect(page).toHaveURL(/\/tr\/oneriler\?.*b=2000000/);
 });
 
+test("AI can be picked only where it is switched on", async ({ page }) => {
+  await open(page, "/tr");
+  await page.getByRole("radio", { name: "Yapay zekayla" }).click();
+  await expect(page.getByText("Yapay zeka bu sitede şu an açık değil.")).toBeVisible();
+  await expect(page.getByRole("radio", { name: "Kurallarla" })).toBeChecked();
+});
+
+test("with AI the visitor sees and settles what was read", async ({ page }) => {
+  await page.route("**/api/health", (r) => r.fulfill({ json: { aiEnabled: true } }));
+  let body: unknown;
+  await page.route("**/api/parse", (r) => { body = r.request().postDataJSON(); return r.fulfill({ json: { preferences: { budgetTry: 2_000_000, people: 5 }, unknown: [], budgetMissing: false, wantsReliability: false, source: "ai", conflicts: [{ field: "budgetTry", rules: 2_000_000, ai: 2_500_000 }] } }); });
+  await open(page, "/tr");
+  await page.getByRole("radio", { name: "Yapay zekayla" }).check();
+  await ask(page).fill("2 milyon, zorlarsam 2,5");
+  await page.getByRole("button", { name: "Arabaları göster" }).click();
+  await page.getByRole("radio", { name: "2.500.000 TL" }).check();
+  expect(body).toEqual({ text: "2 milyon, zorlarsam 2,5", reader: "ai" });
+  await page.getByRole("button", { name: "Önerilere geç" }).click();
+  await expect.poll(() => [param(page, "b"), param(page, "people")]).toEqual(["2500000", "5"]);
+});
+
 test("the text box still works when the server cannot answer", async ({ page, quiet }) => {
+  await page.route("**/api/health", (r) => r.fulfill({ json: { aiEnabled: true } }));
   await page.route("**/api/parse", (r) => r.abort());
   await open(page, "/tr");
-  await page.getByRole("textbox").first().fill("2 milyon, dizel olmasın");
-  await page.getByRole("button", { name: "Yazdığımı oku" }).click();
+  await page.getByRole("radio", { name: "Yapay zekayla" }).check();
+  await ask(page).fill("2 milyon, dizel olmasın");
+  await page.getByRole("button", { name: "Arabaları göster" }).click();
+  await expect(page.getByText("Yapay zeka cevap veremedi")).toBeVisible();
   await expect(page.getByRole("button", { name: "en fazla 2.000.000 TL" })).toBeVisible();
   expect(quiet.splice(0).join()).toContain("ERR_FAILED"); // the request we broke on purpose
 });
 
-test("the home slider reorders the example", async ({ page }) => {
+test("the home sliders reorder the cards", async ({ page }) => {
   await open(page, "/tr");
-  const list = page.locator("section:has(> div input[type=range]) ol > li"), ids = () => list.evaluateAll((x) => x.map((e) => (e as HTMLElement).dataset.id));
-  await slide(page, "Yılda kaç km yapıyor?", 5_000);
+  const list = page.locator("section[aria-labelledby=shelf] ol > li"), ids = () => list.evaluateAll((x) => x.map((e) => (e as HTMLElement).dataset.id));
+  await expect(list).toHaveCount(4);
+  await slide(page, "Yılda", 5_000);
   const low = await ids();
-  await slide(page, "Yılda kaç km yapıyor?", 40_000);
+  await slide(page, "Yılda", 50_000);
   await expect.poll(ids).not.toEqual(low);
-  await expect(list).toHaveCount(5);
+  await slide(page, "Bütçe", 3_500_000);
+  await page.getByRole("link", { name: /^Uyan \d+ modelin hepsi/ }).click();
+  await expect.poll(() => [param(page, "b"), param(page, "km")]).toEqual(["3500000", "50000"]);
+});
+
+test("four picks turn into preferences, and a pick can be taken back", async ({ page }) => {
+  await open(page, "/tr");
+  const duel = page.locator("section[aria-labelledby=duel]"), pick = (name: RegExp) => duel.getByRole("button", { name }).click();
+  await pick(/Yüksekten bakayım/);
+  await duel.getByRole("button", { name: "Geri" }).click();
+  await pick(/Her boşluğa sığsın/);
+  await pick(/Güvenliğe gitsin/);
+  await pick(/İkisi de olur/);
+  await pick(/Anahtarı bırakır çıkarım/);
+  await duel.getByRole("link", { name: /^Uyan \d+ modeli gör/ }).click();
+  await expect.poll(() => [param(page, "body"), param(page, "fuel"), param(page, "w")]).toEqual(["hatchback", "petrol.diesel.lpg.hybrid", "3-5---"]);
+  await expect(results(page).first()).toBeVisible();
 });
 
 test("every eliminated car says why, and the two lists add up to the catalogue", async ({ page }) => {

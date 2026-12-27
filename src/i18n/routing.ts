@@ -12,6 +12,7 @@ export const routing = defineRouting({
     "/compare": { tr: "/karsilastir", en: "/compare" },
     "/scenario": { tr: "/senaryo", en: "/scenario" },
     "/method": { tr: "/yontem", en: "/method" },
+    "/photos": { tr: "/fotograflar", en: "/photos" },
     "/privacy": { tr: "/gizlilik", en: "/privacy" },
   },
 });

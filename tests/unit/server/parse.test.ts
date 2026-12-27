@@ -23,6 +23,20 @@ let log: ReturnType<typeof vi.spyOn>;
 beforeEach(() => { log = vi.spyOn(console, "log").mockImplementation(() => {}); });
 afterEach(() => vi.restoreAllMocks());
 
+describe("who reads the text", () => {
+  const ask = (reader: unknown) => post(JSON.stringify({ text: "2 milyon", reader }));
+  it("leaves the AI alone when the visitor picked the rules", async () => {
+    const provider = answering(empty), POST = createParseHandler(on, { provider });
+    expect((await read(await POST(ask("rules")))).body.source).toBe("rules");
+    expect(provider.extract).not.toHaveBeenCalled();
+    expect((await read(await POST(ask("ai")))).body.source).toBe("ai");
+    expect(provider.extract).toHaveBeenCalledTimes(1);
+  });
+  it("refuses an unknown reader", async () => {
+    expect(await read(await createParseHandler(on)(ask("oracle")))).toMatchObject({ status: 400, body: { error: { code: "INVALID_BODY" } } });
+  });
+});
+
 describe("POST /api/parse with AI off", () => {
   const POST = createParseHandler(off);
   it("returns the rules result", async () => {

@@ -19,7 +19,8 @@
     "emptyCatalog": "Katalogda henüz araba yok. Veriler eklenince burada görünecek.",
     "reliabilityNote": "Sorunsuz bir araba istediğini yazdın. Dayanıklılık puanı değiştirmez, çünkü elimizdeki kayıtlar her modeli aynı ölçüde kapsamıyor. Bulduğumuz sorunlar, geri çağırmalar ve henüz bakamadıklarımız her aracın kendi sayfasında yazıyor. Kartta uyarı görmemen aracın sorunsuz olduğu anlamına gelmez.",
     "newTab": "yeni sekmede açılır",
-    "range": "{v} menzil (WLTP)"
+    "range": "{v} menzil (WLTP)",
+    "photoNote": "Fotoğraf modeli gösterir. Renk, jant ve donanım bu paketten farklı olabilir."
   },
   "nav": {
     "label": "Ana menü",
@@ -33,7 +34,13 @@
     "privacy": "Gizlilik",
     "selected": "araç seçili",
     "otherLanguage": "View this page in English",
-    "footer": "Fiyatlar değişir. Karar vermeden önce yetkili satıcıdan güncel fiyatı iste."
+    "footer": "Fiyatlar değişir. Karar vermeden önce yetkili satıcıdan güncel fiyatı iste.",
+    "write": "Yazarak bul",
+    "quiz": "Anketle bul",
+    "photos": "Fotoğraflar",
+    "footerFind": "Araba bul",
+    "footerAbout": "Site hakkında",
+    "footerMarks": "Marka adları ve logolar sahiplerine aittir. Bu site hiçbir markanın resmi sitesi değildir."
   },
   "fuel": {
     "petrol": "Benzin",
@@ -229,13 +236,10 @@
     "quiz": "Sorularla ilerle"
   },
   "home": {
-    "title": "Sana uyan arabayı bul",
-    "lead": "Bütçeni ve nasıl kullandığını yaz. Arabaları puanlayalım, nedenini de gösterelim.",
+    "title": "İhtiyacını yaz, arabanı bul.",
+    "lead": "Bütçeni, yolunu, aileni, takıntılarını anlat. Sen yazarken önündeki araba değişir.",
     "label": "Nasıl bir araba arıyorsun?",
-    "placeholder": "Örneğin: 2,2 milyona otomatik aile arabası, yılda 20 bin km",
-    "empty": "Önce birkaç kelime yaz ya da sorularla ilerle.",
-    "textNote": "Türkçe ya da İngilizce yazabilirsin. Yazdığın metin adres çubuğuna konmaz.",
-    "submit": "Yazdığımı oku",
+    "empty": "Önce birkaç kelime yaz ya da bir örneğe dokun.",
     "reading": "Okunuyor...",
     "understood": "Anladıklarımız",
     "nothing": "Bu metinden bir tercih çıkaramadık",
@@ -250,37 +254,14 @@
     },
     "budgetAsk": "Metinde bütçe görmedik.",
     "editHint": "Yanlış olana dokunup düzelt. Söylemediklerin için varsayılan değerler geçerli.",
-    "quiz": "Sorularla ilerle",
-    "catalog": "{n} arabanın hepsini gör",
-    "howTitle": "Nasıl çalışır",
-    "how": {
-      "score": {
-        "title": "Puan formülden gelir",
-        "text": "Fiyat, yakıt, güvenlik, bagaj, hızlanma ve egzoz salımı. Ağırlıkları sen verirsin."
-      },
-      "reasons": {
-        "title": "Elenenler de görünür",
-        "text": "Bir araba listede yoksa hangi koşula takıldığı, değeri ve sınırıyla yazar."
-      },
-      "sources": {
-        "title": "Her değerin kaynağı var",
-        "text": "Fiyatın ve teknik değerin nereden, hangi tarihte alındığını açıp görebilirsin."
-      }
-    },
+    "catalog": "{n} modelin hepsini gör",
+    "howTitle": "Nasıl çalışır?",
     "examplesTitle": "Ya da bir örneğe dokun",
     "examples": {
       "a": "2,5 milyona otomatik SUV, yılda 25 bin km",
       "b": "Şehir içinde kullanacağım, 2 milyon bütçem var, az yaksın",
       "c": "Evde şarjım var, 2,4 milyona elektrikli istiyorum",
       "d": "7 kişilik aile arabası, 6 milyona kadar"
-    },
-    "live": {
-      "title": "Canlı örnek",
-      "person": "Bütçesi {budget} olan biri. En çok {high} önemli, {none} önemsiz.",
-      "slider": "Yılda kaç km yapıyor?",
-      "top": "İlk sırada {car} var, {score} puan. Kaydır, sıranın nasıl değiştiğini gör.",
-      "fuel": "{fuel}, yılda {v}",
-      "all": "Bu örneğin tüm listesini aç"
     },
     "bodies": "Gövdesine göre bak",
     "bodyText": {
@@ -289,6 +270,50 @@
       "suv": "Yüksek oturuşlu",
       "wagon": "Uzun tavanlı, geniş bagajlı",
       "mpv": "Yüksek tavanlı, ferah kabinli"
+    },
+    "reader": {
+      "legend": "Metni kim okusun?",
+      "rules": "Kurallarla",
+      "ai": "Yapay zekayla",
+      "rulesNote": "Metnini tarayıcındaki hazır kurallar okur, hiçbir yere gönderilmez.",
+      "aiNote": "Metnin yapay zeka hizmetine gönderilir, tercihlerini o da okur. Kişisel bilgi yazma. Puanı yine formül verir.",
+      "asking": "Yapay zeka açık mı, bakıyoruz...",
+      "off": "Yapay zeka bu sitede şu an açık değil. Metnini kurallar okuyacak."
+    },
+    "aiFailed": "Yapay zeka cevap veremedi, metnini hazır kurallar okudu.",
+    "toResults": "Önerilere geç",
+    "brands": "{n} marka, tek liste",
+    "stats": "{makes} markadan {models} model, {cars} paket.",
+    "toMethod": "Formülü gör",
+    "how": {
+      "write": {
+        "title": "Anlatırsın",
+        "text": "Kendi cümlenle yaz, dört soruluk oyunu oyna ya da ankete geç. Anladığımızı etiket olarak gösteririz, yanlışsa düzeltirsin."
+      },
+      "score": {
+        "title": "Formül puanlar",
+        "text": "Fiyat, yakıt, güvenlik, bagaj, hızlanma ve egzoz salımı. Hangisinin ne kadar sayılacağını sen seçersin."
+      },
+      "reasons": {
+        "title": "Nedenini görürsün",
+        "text": "Puanın nereden geldiği kartta açılır. Elenen araba da hangi koşula takıldığıyla yazar."
+      },
+      "sources": {
+        "title": "Kaynağına bakarsın",
+        "text": "Fiyatın ve teknik değerin nereden, hangi tarihte alındığı araç sayfasındadır. Bulamadığımıza “Veri yok” yazarız."
+      }
+    },
+    "live": {
+      "understood": "Anladığım",
+      "reliable": "Sorunsuz olsun",
+      "nothing": "Henüz bir tercih yakalayamadım. Bütçe, km, yakıt ya da kişi sayısı yazmayı dene.",
+      "noBudget": "Bütçeni de yaz, puan görünsün.",
+      "top": "Şu an önde",
+      "example": "Örneğe göre önde",
+      "yearly": "yılda {v}",
+      "count": "{total} paketten {n} tanesi uyuyor",
+      "pause": "Örnekleri durdur",
+      "play": "Örnekleri oynat"
     }
   },
   "quiz": {
@@ -657,14 +682,14 @@
     "dataCount": "Katalogda {cars} araç, sorun ve geri çağırma dosyası olan {models} model var.",
     "dataDate": "En yeni fiyatın tarihi: {date}.",
     "aiTitle": "Yapay zeka ne yapar",
-    "aiText": "Açıksa yalnızca yazdığın metni tercihlere çevirmeye yardım eder. Puanı, sırayı ve elemeyi vermez. Kapalıyken metni hazır kurallar okur ve site aynı çalışır."
+    "aiText": "Ana sayfada “Yapay zekayla” seçersen, yalnızca yazdığın metni tercihlere çevirmeye yardım eder. Puanı, sırayı ve elemeyi vermez. Kapalıyken ya da “Kurallarla” seçiliyken metni hazır kurallar okur ve site aynı çalışır."
   },
   "privacy": {
     "title": "Gizlilik",
     "lead": "Üyelik yok. Hangi bilginin nereye gittiği aşağıda.",
     "text": {
       "title": "Yazdığın metin",
-      "text": "Ana sayfaya yazdığın metin, tercihlere çevrilmesi için sunucumuza gönderilir. Metni kaydetmeyiz, günlüklere yazmayız ve adres çubuğuna koymayız. Yapay zeka açıksa metin, okunması için yapay zeka sağlayıcısına da iletilir. Bu yüzden ad, telefon gibi kişisel bilgi yazma. Metni neyin okuduğu sonuçta yazar."
+      "text": "“Kurallarla” seçiliyken yazdığın metin tarayıcında okunur ve bize gönderilmez. “Yapay zekayla” seçersen metin sunucumuza, oradan da okunması için yapay zeka sağlayıcısına iletilir. Bu yüzden ad, telefon gibi kişisel bilgi yazma. İki durumda da metni kaydetmeyiz, günlüklere yazmayız ve adres çubuğuna koymayız."
     },
     "address": {
       "title": "Seçimlerin",
@@ -681,7 +706,7 @@
   },
   "meta": {
     "home": {
-      "title": "AutoMatch: sana uyan arabayı bul",
+      "title": "AutoMatch: ihtiyacını yaz, arabanı bul",
       "description": "Bütçeni ve nasıl kullandığını yaz. Türkiye'de satılan sıfır arabalar puanlanır, neden uyduğu ve neden elendiği gösterilir."
     },
     "quiz": {
@@ -712,7 +737,11 @@
       "title": "Gizlilik",
       "description": "Hangi bilgi nereye gider."
     },
-    "car": "Tüketim, bagaj, güvenlik, bilinen sorunlar ve hepsinin kaynağı."
+    "car": "Tüketim, bagaj, güvenlik, bilinen sorunlar ve hepsinin kaynağı.",
+    "photos": {
+      "title": "Fotoğraflar ve logolar",
+      "description": "Sitedeki araç fotoğraflarının sahipleri ve lisansları."
+    }
   },
   "criterionInText": {
     "price": "fiyat",
@@ -793,5 +822,102 @@
       "set": "1 takım",
       "service": "1 bakım"
     }
+  },
+  "duel": {
+    "title": "Hangisi sana yakın?",
+    "lead": "Ne yazacağını bilmiyorsan dört seçim yeter. Her seçim bir tercihine dönüşür.",
+    "progress": "Seçim {n} / {total}",
+    "finished": "Bitti",
+    "both": "İkisi de olur",
+    "result": "Seçimlerine göre önde",
+    "none": "Bu bütçeye seçimlerinin hepsine uyan araba yok. Bütçeyi artır ya da baştan seç.",
+    "budget": "Bütçen",
+    "all": "Uyan {n} modeli gör",
+    "again": "Baştan seç",
+    "length": "{v} metre boyunda",
+    "accel": "0-100 km/sa {v}",
+    "size": {
+      "ask": "Sokakta park yeri arıyorsun.",
+      "a": "Her boşluğa sığsın",
+      "aText": "Hatchback bakarız",
+      "b": "Yüksekten bakayım",
+      "bText": "SUV bakarız"
+    },
+    "money": {
+      "ask": "Elinde biraz fazladan para kaldı.",
+      "a": "Cebimde kalsın",
+      "aText": "Fiyat daha çok sayılır",
+      "b": "Güvenliğe gitsin",
+      "bText": "Çarpışma testi daha çok sayılır"
+    },
+    "pace": {
+      "ask": "Yeşil yandı.",
+      "a": "Acelem yok, az yaksın",
+      "aText": "Yakıt masrafı daha çok sayılır",
+      "b": "Önce ben kalkayım",
+      "bText": "Hızlanma daha çok sayılır"
+    },
+    "plug": {
+      "ask": "Eve ya da işe vardın.",
+      "a": "Fişe takarım",
+      "aText": "Elektrikli bakarız, şarjın var sayarız",
+      "b": "Anahtarı bırakır çıkarım",
+      "bText": "Fişe takılmayanlara bakarız"
+    },
+    "yearly": "yakıta yılda {v}"
+  },
+  "shelf": {
+    "title": "Bu paraya ne alınır?",
+    "lead": "Kaydır, kartlar yer değiştirsin. Burada bütün öncelikler eşit sayılır.",
+    "budget": "Bütçe",
+    "km": "Yılda",
+    "all": "Uyan {n} modelin hepsi"
+  },
+  "faq": {
+    "title": "Sıkça sorulanlar",
+    "score": {
+      "q": "Puanı yapay zeka mı veriyor?",
+      "a": "Hayır. Puan, sıra ve yıllık yakıt her zaman aynı formülden çıkar. Yapay zekayı seçersen yalnızca yazdığın cümleyi tercihlere çevirmeye yardım eder."
+    },
+    "readers": {
+      "q": "“Kurallarla” ile “Yapay zekayla” arasındaki fark ne?",
+      "a": "Kurallar bütçe, km, yakıt, vites ve kişi sayısı gibi açık yazılmış bilgileri yakalar ve tarayıcında çalışır. Yapay zeka dolaylı anlatımları da çözmeye çalışır, bunun için metnin bir yapay zeka hizmetine gider. İkisinde de anladığımızı görür ve düzeltebilirsin."
+    },
+    "privacy": {
+      "q": "Yazdıklarım saklanıyor mu?",
+      "a": "Hayır. Kurallarla okununca metnin tarayıcından çıkmaz. Yapay zekayı seçersen okunması için gönderilir, ama biz kaydetmeyiz ve günlüklere yazmayız. Üyelik de yok."
+    },
+    "prices": {
+      "q": "Fiyatlar güncel mi?",
+      "a": "Her fiyatın kaynağı ve alındığı tarih araç sayfasında yazar. Fiyatlar sık değişir, kampanyalar biter. Karar vermeden önce yetkili satıcıdan doğrula."
+    },
+    "missing": {
+      "q": "Beğendiğim araba neden listede yok?",
+      "a": "İki nedeni olabilir. Bir koşuluna takılmıştır: önerilerin altındaki “Elenenler” bölümünde nedeni yazar. Ya da henüz katalogda değildir: güvenilir kaynağını bulamadığımız aracı eklemiyoruz."
+    },
+    "cost": {
+      "q": "Yıllık masrafa neler dahil?",
+      "a": "Yalnızca yakıt ve elektrik. Vergi, sigorta ve bakım dahil değil. Bulabildiğimiz yedek parça fiyatları araç sayfasında ayrıca durur."
+    },
+    "issues": {
+      "q": "Kronik sorunlar nereden geliyor?",
+      "a": "Kaynağı, etkilenen motoru ve üretim aralığı belli olan kayıtlardan. Forumda okunmuş ama doğrulanamamış şikayetleri yayımlamıyoruz. Kayıt görmemen o aracın sorunsuz olduğu anlamına gelmez."
+    },
+    "used": {
+      "q": "İkinci el arabalar da var mı?",
+      "a": "Hayır, yalnızca Türkiye’de satılan sıfır arabalar var. Yine de araç sayfasında aynı neslin eski kayıtlarını bulabilirsin, ikinci el bakarken işine yarar."
+    },
+    "free": {
+      "q": "Siteyi kullanmak ücretli mi?",
+      "a": "Hayır. Ödeme, üyelik ya da reklam yok."
+    }
+  },
+  "photos": {
+    "title": "Fotoğraflar ve logolar",
+    "lead": "Araç fotoğrafları Wikimedia Commons’tan, serbest lisanslarla alındı.",
+    "changed": "Fotoğrafların arka planını sildik, boyutunu küçülttük. Değiştirilmiş halleri de aynı lisansla paylaşılır. Fotoğraf modeli gösterir: renk, jant ve donanım baktığın paketten farklı olabilir. Fotoğrafı olmayan modelde gövde tipinin çizimi görünür.",
+    "original": "özgün fotoğraf",
+    "marksTitle": "Marka logoları",
+    "marks": "Logolar Simple Icons derlemesinden alındı ve yalnızca aracın üreticisini belirtir. Marka hakları sahiplerine aittir. Bu site markalarla bağlantılı değildir."
   }
 }

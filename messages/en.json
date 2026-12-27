@@ -19,7 +19,8 @@
     "emptyCatalog": "There are no cars in the catalogue yet. They will appear here once the data is added.",
     "reliabilityNote": "You asked for a trouble-free car. Reliability does not change the score, because the records we have do not cover every model equally. The issues and recalls we found, and what we have not checked yet, are on each car's own page. No warning on a card does not mean the car is trouble-free.",
     "newTab": "opens in a new tab",
-    "range": "{v} range (WLTP)"
+    "range": "{v} range (WLTP)",
+    "photoNote": "The photo shows the model. Colour, wheels and equipment may differ from this version."
   },
   "nav": {
     "label": "Main menu",
@@ -33,7 +34,13 @@
     "privacy": "Privacy",
     "selected": "selected",
     "otherLanguage": "Bu sayfayı Türkçe aç",
-    "footer": "Prices change. Ask an authorised dealer for the current price before you decide."
+    "footer": "Prices change. Ask an authorised dealer for the current price before you decide.",
+    "write": "Find by writing",
+    "quiz": "Find by quiz",
+    "photos": "Photos",
+    "footerFind": "Find a car",
+    "footerAbout": "About the site",
+    "footerMarks": "Brand names and logos belong to their owners. This is not the official site of any brand."
   },
   "fuel": {
     "petrol": "Petrol",
@@ -229,13 +236,10 @@
     "quiz": "Answer the questions instead"
   },
   "home": {
-    "title": "Find the car that fits you",
-    "lead": "Tell us your budget and how you drive. We score the cars and show you why.",
-    "label": "What kind of car are you looking for?",
-    "placeholder": "For example: automatic family car under 2.2 million, 20k km a year",
-    "empty": "Write a few words first, or answer the questions instead.",
-    "textNote": "You can write in Turkish or English. Your text is never put in the page address.",
-    "submit": "Read my text",
+    "title": "Say what you need. Meet your car.",
+    "lead": "Tell us about your budget, your roads, your family, your quirks. The car changes while you type.",
+    "label": "What kind of car are you after?",
+    "empty": "Write a few words first, or tap an example.",
     "reading": "Reading...",
     "understood": "What we understood",
     "nothing": "We could not find a preference in that",
@@ -250,37 +254,14 @@
     },
     "budgetAsk": "We did not see a budget in your text.",
     "editHint": "Tap anything that is wrong to fix it. Defaults apply to whatever you did not mention.",
-    "quiz": "Answer questions",
-    "catalog": "See all {n} cars",
+    "catalog": "See all {n} models",
     "howTitle": "How it works",
-    "how": {
-      "score": {
-        "title": "The score is a formula",
-        "text": "Price, fuel, safety, boot, acceleration and tailpipe emissions. You set the weights."
-      },
-      "reasons": {
-        "title": "You see what was left out",
-        "text": "If a car is missing from the list, we show which condition it failed, with the value and the limit."
-      },
-      "sources": {
-        "title": "Every value has a source",
-        "text": "Open any price or figure to see where it came from and when."
-      }
-    },
     "examplesTitle": "Or tap an example",
     "examples": {
       "a": "Automatic SUV under 2.5 million, 25k km a year",
       "b": "Mostly city, budget 2 million, fuel efficient",
       "c": "I can charge at home, electric, up to 2.4 million",
       "d": "Family car with 7 seats, up to 6 million"
-    },
-    "live": {
-      "title": "Live example",
-      "person": "Someone with a budget of {budget}. What matters most: {high}. What does not: {none}.",
-      "slider": "How many km a year?",
-      "top": "{car} comes first with {score} points. Move the slider and watch the order change.",
-      "fuel": "{fuel}, {v} a year",
-      "all": "Open the full list for this example"
     },
     "bodies": "Browse by shape",
     "bodyText": {
@@ -289,6 +270,50 @@
       "suv": "High seating position",
       "wagon": "Long roof, big boot",
       "mpv": "Tall roof, roomy cabin"
+    },
+    "reader": {
+      "legend": "Who should read your text?",
+      "rules": "Rules",
+      "ai": "AI",
+      "rulesNote": "Ready-made rules in your browser read the text. It is not sent anywhere.",
+      "aiNote": "Your text goes to an AI service, which reads your preferences too. Leave personal details out. The formula still gives the score.",
+      "asking": "Checking whether AI is available...",
+      "off": "AI is not switched on for this site right now. The rules will read your text."
+    },
+    "aiFailed": "AI could not answer, so the ready-made rules read your text.",
+    "toResults": "See my matches",
+    "brands": "{n} makes, one list",
+    "stats": "{cars} versions of {models} models from {makes} makes.",
+    "toMethod": "See the formula",
+    "how": {
+      "write": {
+        "title": "You tell us",
+        "text": "Write it your way, play the four-pick game or take the quiz. We show what we understood as tags, and you fix what is wrong."
+      },
+      "score": {
+        "title": "A formula scores",
+        "text": "Price, fuel, safety, boot, acceleration and tailpipe emissions. You choose how much each one counts."
+      },
+      "reasons": {
+        "title": "You see why",
+        "text": "Every card opens up to show where its score came from. Cars that drop out say which condition stopped them."
+      },
+      "sources": {
+        "title": "You check the source",
+        "text": "The car page says where each price and figure came from and when. If we could not find a value, it says “No data”."
+      }
+    },
+    "live": {
+      "understood": "What I understood",
+      "reliable": "Trouble-free",
+      "nothing": "No preference caught yet. Try a budget, a distance, a fuel or a number of people.",
+      "noBudget": "Add your budget to see scores.",
+      "top": "In front right now",
+      "example": "In front for the example",
+      "yearly": "{v} a year",
+      "count": "{n} of {total} versions fit",
+      "pause": "Pause the examples",
+      "play": "Play the examples"
     }
   },
   "quiz": {
@@ -657,14 +682,14 @@
     "dataCount": "The catalogue has {cars, plural, one {# car} other {# cars}}, and {models, plural, one {# model has} other {# models have}} an issue and recall file.",
     "dataDate": "The newest price is from {date}.",
     "aiTitle": "What AI does",
-    "aiText": "When it is on, it only helps turn your text into preferences. It does not decide scores, order or what is left out. When it is off, fixed rules read your text and the site works the same."
+    "aiText": "If you choose “AI” on the home page, it only helps turn your text into preferences. It does not give scores, order cars or filter them out. When it is off, or when “Rules” is selected, ready-made rules read the text and the site works the same."
   },
   "privacy": {
     "title": "Privacy",
     "lead": "There are no accounts. Here is what goes where.",
     "text": {
       "title": "The text you type",
-      "text": "The text you type on the home page is sent to our server to be turned into preferences. We do not store it, log it or put it in the page address. If AI is on, the text is also passed to the AI provider to be read, so please do not include personal details such as a name or phone number. The result tells you what read your text."
+      "text": "With “Rules”, your text is read in your browser and is not sent to us. If you choose “AI”, the text goes to our server and from there to the AI provider to be read, so leave out personal details such as your name or phone number. Either way we do not store the text, write it to our logs or put it in the address bar."
     },
     "address": {
       "title": "Your choices",
@@ -681,7 +706,7 @@
   },
   "meta": {
     "home": {
-      "title": "AutoMatch: find the car that fits you",
+      "title": "AutoMatch: say what you need, meet your car",
       "description": "Describe your budget and how you drive. New cars sold in Turkey are scored, with the reasons they fit or were left out."
     },
     "quiz": {
@@ -712,7 +737,11 @@
       "title": "Privacy",
       "description": "What information goes where."
     },
-    "car": "Consumption, boot, safety, known issues and the source of each."
+    "car": "Consumption, boot, safety, known issues and the source of each.",
+    "photos": {
+      "title": "Photos and logos",
+      "description": "Authors and licences of the car photos on this site."
+    }
   },
   "criterionInText": {
     "price": "price",
@@ -793,5 +822,102 @@
       "set": "per set",
       "service": "per service"
     }
+  },
+  "duel": {
+    "title": "Which one is more you?",
+    "lead": "Not sure what to write? Four picks are enough. Each one becomes a preference.",
+    "progress": "Pick {n} of {total}",
+    "finished": "Done",
+    "both": "Either is fine",
+    "result": "In front for your picks",
+    "none": "No car fits all your picks at this budget. Raise it, or pick again.",
+    "budget": "Your budget",
+    "all": "See the {n} models that fit",
+    "again": "Pick again",
+    "length": "{v} metres long",
+    "accel": "0-100 km/h in {v}",
+    "size": {
+      "ask": "You are looking for a parking spot.",
+      "a": "Fits any gap",
+      "aText": "We look at hatchbacks",
+      "b": "I want to sit high",
+      "bText": "We look at SUVs"
+    },
+    "money": {
+      "ask": "There is some money left over.",
+      "a": "I keep it",
+      "aText": "Price counts for more",
+      "b": "It goes to safety",
+      "bText": "Crash tests count for more"
+    },
+    "pace": {
+      "ask": "The light turns green.",
+      "a": "No rush, burn less",
+      "aText": "Fuel cost counts for more",
+      "b": "I go first",
+      "bText": "Acceleration counts for more"
+    },
+    "plug": {
+      "ask": "You arrive at home or work.",
+      "a": "I plug in",
+      "aText": "We look at electric cars and assume you can charge",
+      "b": "I drop the keys and go",
+      "bText": "We look at cars without a plug"
+    },
+    "yearly": "{v} a year on fuel"
+  },
+  "shelf": {
+    "title": "What does this money buy?",
+    "lead": "Move the sliders and the cards change places. All priorities count the same here.",
+    "budget": "Budget",
+    "km": "Per year",
+    "all": "All {n} models that fit"
+  },
+  "faq": {
+    "title": "Common questions",
+    "score": {
+      "q": "Does AI give the score?",
+      "a": "No. The score, the order and the yearly fuel cost always come from the same formula. If you choose AI, it only helps turn your sentence into preferences."
+    },
+    "readers": {
+      "q": "What is the difference between “Rules” and “AI”?",
+      "a": "Rules catch things you state plainly, such as budget, distance, fuel, gearbox and number of people, and they run in your browser. AI also tries to work out what you hint at, and for that your text goes to an AI service. Either way you see what was understood and can fix it."
+    },
+    "privacy": {
+      "q": "Do you keep what I write?",
+      "a": "No. With rules, your text never leaves your browser. With AI, it is sent to be read, but we do not store it or write it to our logs. There are no accounts either."
+    },
+    "prices": {
+      "q": "Are the prices up to date?",
+      "a": "Each car page shows where the price came from and on which date. Prices change often and campaigns end. Check with a dealer before you decide."
+    },
+    "missing": {
+      "q": "Why is the car I like not on the list?",
+      "a": "There are two possible reasons. It may have failed one of your conditions, and then the section under your matches says which one. Or it is not in the catalogue yet, because we only add cars we have found reliable sources for."
+    },
+    "cost": {
+      "q": "What does the yearly cost include?",
+      "a": "Only fuel and electricity. Tax, insurance and servicing are not included. Spare part prices we could find are listed separately on the car page."
+    },
+    "issues": {
+      "q": "Where do the known issues come from?",
+      "a": "From records with a source, the engine affected and the production range. We do not publish forum complaints we could not confirm. Seeing no record does not mean the car is trouble-free."
+    },
+    "used": {
+      "q": "Are used cars included?",
+      "a": "No, only new cars sold in Türkiye. Car pages do list earlier records for the same generation, which help if you are looking at a used one."
+    },
+    "free": {
+      "q": "Does the site cost anything?",
+      "a": "No. There are no payments, accounts or ads."
+    }
+  },
+  "photos": {
+    "title": "Photos and logos",
+    "lead": "The car photos come from Wikimedia Commons under free licences.",
+    "changed": "We removed the backgrounds and made the photos smaller. The changed versions are shared under the same licences. A photo shows the model: colour, wheels and equipment can differ from the version you are viewing. Models without a photo show a drawing of their body type.",
+    "original": "original photo",
+    "marksTitle": "Brand logos",
+    "marks": "The logos come from the Simple Icons collection and only name the maker of a car. Trademarks belong to their owners. This site is not affiliated with the brands."
   }
 }

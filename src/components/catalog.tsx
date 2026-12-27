@@ -5,7 +5,8 @@ import { ncapAverage } from "@/lib/engine";
 import { BODY_TYPES, POWERTRAINS, TRANSMISSIONS } from "@/lib/engine/domain";
 import type { Car } from "@/lib/engine/types";
 import { fold } from "@/lib/text/parse";
-import { CarShape } from "./car-shape";
+import { BrandMark } from "./brand-mark";
+import { CarPhoto } from "./car-photo";
 import { CompareBar, CompareButton } from "./compare-tools";
 import { NumberField, readWhole } from "./fields/number-field";
 import { Group, Opt } from "./fields/options";
@@ -14,7 +15,7 @@ import { NO_FILTERS, readFilters, SORTS, writeFilters, type Filters, type Query 
 import { updateUrl, useChoice } from "./state/use-choice";
 import { carName, fullName, useWords } from "./words";
 
-const PAGE = 20;
+const PAGE = 18;
 const plain = (s: string) => fold(s).normalize("NFD").replace(/\p{M}/gu, "");
 
 function matches(car: Car, f: Filters, words: string[]) {
@@ -151,27 +152,31 @@ function View({ cars, filters, carry, compare }: { cars: Car[]; filters: Filters
           {!cars.length ? <p className="mt-4">{t("common.emptyCatalog")}</p> : !list.length && (
             <div className="mt-4 grid justify-items-start gap-3"><p>{t("catalog.none")}</p><button type="button" className="btn" onClick={reset}>{t("catalog.clear")}</button></div>
           )}
-          <ul className="mt-3">
+          <ul className="mt-5 grid items-start gap-x-5 gap-y-9 sm:grid-cols-2 xl:grid-cols-3">
             {groups.slice(0, count).map(([c, ...others]) => c && (
-              <li key={carName(c)} className="grid gap-x-6 gap-y-1 border-t border-line py-4 sm:grid-cols-[8.5rem_minmax(0,1fr)_auto]">
-                <CarShape body={c.bodyType} className="hidden w-full self-center sm:block" />
-                <div>
-                  <h3><Link href={{ pathname: "/cars/[slug]", params: { slug: c.slug }, query: carry }} className="text-xl underline-offset-4 hover:underline">{carName(c)}<span className="block text-base font-normal">{c.trim}</span></Link></h3>
-                  <p className="text-muted">{f.list([String(c.modelYear), fuelOf(c), t(`gear.${c.transmission}`), t(`body.${c.bodyType}`), t("catalog.seats", { n: c.seats })])}</p>
-                  <p>{f.list(facts(c))}</p>
-                </div>
-                <div className="flex flex-wrap items-start justify-between gap-3 max-sm:mt-2 sm:flex-col sm:items-end sm:justify-start sm:text-right"><div><PriceLine car={c} /></div><CompareButton car={c} compare={compare} /></div>
+              <li key={carName(c)} data-fuel={c.powertrain} className="grid min-w-0 gap-3">
+                <Link href={{ pathname: "/cars/[slug]", params: { slug: c.slug }, query: carry }} className="group grid gap-3 rounded-panel outline-offset-4">
+                  <span className="tint relative flex aspect-[1.6/1] items-end justify-center overflow-hidden rounded-panel px-4 pb-5 pt-9">
+                    <BrandMark make={c.make} className="absolute left-4 top-3 h-7 w-10 text-muted" />
+                    <CarPhoto car={c} className="max-h-full w-full transition-transform duration-300 group-hover:scale-[1.05]" sizes="(min-width: 80rem) 17rem, (min-width: 40rem) 40vw, 88vw" />
+                  </span>
+                  <h3 className="wide text-xl leading-tight underline-offset-4 group-hover:underline">{carName(c)}<span className="block text-base font-normal text-muted">{c.trim}, {c.modelYear}</span></h3>
+                </Link>
+                <div><PriceLine car={c} /></div>
+                <p className="flex items-baseline gap-2 leading-snug"><span className="fuel-dot" /><span>{f.list([fuelOf(c), t(`gear.${c.transmission}`), t(`body.${c.bodyType}`), t("catalog.seats", { n: c.seats })])}</span></p>
+                <p className="leading-snug text-muted">{f.list(facts(c))}</p>
+                <div><CompareButton car={c} compare={compare} /></div>
                 {others.length > 0 && (
-                  <details className="disclosure sm:col-span-2 sm:col-start-2">
+                  <details className="disclosure">
                     <summary>{t("catalog.others", { n: others.length })}<span className="sr-only">: {carName(c)}</span></summary>
                     <ul className="pb-1">
                       {others.map((o) => (
-                        <li key={o.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 border-t border-line py-2">
+                        <li key={o.id} className="grid gap-1.5 border-t border-line py-2.5">
                           <div>
                             <Link href={{ pathname: "/cars/[slug]", params: { slug: o.slug }, query: carry }} className="link">{o.trim}</Link>
                             <p className="leading-snug text-muted">{f.list([fuelOf(o), t(`gear.${o.transmission}`), ...facts(o)])}</p>
                           </div>
-                          <div className="grid justify-items-end gap-1"><span className="whitespace-nowrap font-bold">{o.priceTry === null ? <span className="font-normal text-muted">{t("common.priceUnknown")}</span> : f.money(o.priceTry)}</span><CompareButton car={o} compare={compare} small /></div>
+                          <div className="flex flex-wrap items-center justify-between gap-2"><span className="whitespace-nowrap font-bold">{o.priceTry === null ? <span className="font-normal text-muted">{t("common.priceUnknown")}</span> : f.money(o.priceTry)}</span><CompareButton car={o} compare={compare} small /></div>
                         </li>
                       ))}
                     </ul>
@@ -180,7 +185,7 @@ function View({ cars, filters, carry, compare }: { cars: Car[]; filters: Filters
               </li>
             ))}
           </ul>
-          {groups.length > count && <button type="button" className="btn mt-5" onClick={() => setCount(count + PAGE)}>{t("catalog.moreModels", { n: groups.length - count })}</button>}
+          {groups.length > count && <button type="button" className="btn mt-9" onClick={() => setCount(count + PAGE)}>{t("catalog.moreModels", { n: groups.length - count })}</button>}
         </section>
       </div>
       <CompareBar cars={cars} compare={compare} carry={carry} />

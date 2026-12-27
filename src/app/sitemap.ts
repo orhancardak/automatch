@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { addresses, siteUrl, type Href } from "@/components/page-parts";
 import { cars } from "@/server/catalog";
 
-const PAGES: Href[] = ["/", "/quiz", "/cars", "/compare", "/scenario", "/method", "/privacy"];
+const PAGES: Href[] = ["/", "/quiz", "/cars", "/compare", "/scenario", "/method", "/photos", "/privacy"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const hrefs: Href[] = [...PAGES, ...cars.map((c): Href => ({ pathname: "/cars/[slug]", params: { slug: c.slug } }))];
